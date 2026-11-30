@@ -1,1 +1,1025 @@
 
+/* ============================================================
+   MEDORA PRIVATE CLINIC
+   Cybersecurity Risk Management — Portfolio Case Study
+
+   Dependencies:
+   style.css
+   exavigil.css
+
+   Dedicated project design:
+   medora.css
+============================================================ */
+
+/* 01 — THEME */
+
+.md-page {
+  --accent: #35c5b9;
+  --accent2: #78cbd0;
+  --md-teal: #008984;
+  --md-red: #d65b60;
+  --md-amber: #e7af45;
+  --md-blue: #287c93;
+
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
+}
+
+html[data-theme="light"] .md-page {
+  --accent: #007f78;
+  --accent2: #246d73;
+  --md-teal: #007f78;
+}
+
+.md-page .xp-document,
+.md-page .xp-chapter,
+.md-page .xp-layout {
+  min-width: 0;
+}
+
+.md-page section[id] {
+  scroll-margin-top: 115px;
+}
+
+.md-page img {
+  max-width: 100%;
+}
+
+.md-page :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.md-page .xp-reading-progress {
+  background: var(--accent);
+}
+
+/* 02 — HEADER */
+
+.md-page .md-nav {
+  gap: 0;
+}
+
+.md-page .md-nav .nav-link {
+  font-size: 10px;
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+
+.md-page .md-nav .nav-link.active,
+.md-page .md-nav .nav-link:hover {
+  color: var(--text);
+}
+
+.md-page .xp-rail-link {
+  line-height: 1.55;
+}
+
+.md-page .xp-rail-link.is-current {
+  border-left-color: var(--accent);
+  background: rgba(53, 197, 185, .055);
+}
+
+.md-page .xp-rail-link.is-current span {
+  color: var(--accent);
+}
+
+/* 03 — HERO */
+
+.md-hero {
+  background:
+    radial-gradient(
+      ellipse at 82% 43%,
+      rgba(53, 197, 185, .09),
+      transparent 58%
+    ),
+    var(--bg2);
+}
+
+.md-hero .xp-hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  gap: clamp(32px, 5vw, 75px);
+}
+
+.md-page .md-hero-title {
+  font-size: clamp(60px, 7vw, 112px);
+  letter-spacing: -.075em;
+}
+
+.md-hero-title span {
+  color: var(--accent);
+}
+
+.md-hero .xp-hero-subtitle {
+  font-size: clamp(21px, 2.2vw, 31px);
+  max-width: 610px;
+}
+
+.md-hero .xp-hero-description {
+  max-width: 600px;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.md-hero .xp-eyebrow {
+  color: var(--accent2);
+}
+
+.md-hero .xp-live-dot {
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(53, 197, 185, .4);
+}
+
+.md-case-label {
+  display: inline-block;
+  margin-top: 23px;
+  padding-top: 13px;
+  border-top: 1px solid var(--stroke);
+
+  font-family: "DM Mono", monospace;
+  color: var(--subtle);
+  font-size: 10px;
+  letter-spacing: .07em;
+}
+
+/* 04 — COVER */
+
+.md-cover {
+  margin: 0;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-top: 2px solid var(--accent);
+  min-width: 0;
+}
+
+.md-cover .md-image-link {
+  display: block;
+  background: #fff;
+  overflow: hidden;
+}
+
+.md-cover img {
+  width: 100%;
+  height: min(540px, 48vw);
+  min-height: 340px;
+  display: block;
+  object-fit: contain;
+  background: #fff;
+}
+
+.md-cover figcaption {
+  font-family: "DM Mono", monospace;
+  color: var(--subtle);
+  font-size: 9px;
+  line-height: 1.7;
+  letter-spacing: .04em;
+  padding: 12px 3px 2px;
+}
+
+.md-hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--stroke);
+
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: .08em;
+  color: var(--subtle);
+}
+
+/* 05 — DOCUMENT TYPOGRAPHY */
+
+.md-page .xp-chapter-lead {
+  max-width: 950px;
+  line-height: 1.9;
+}
+
+.md-page .xp-overview-heading {
+  letter-spacing: -.04em;
+}
+
+.md-page .xp-overview-block > p {
+  max-width: 920px;
+  line-height: 1.95;
+}
+
+.md-page .xp-engineering-question {
+  border-left-color: var(--accent);
+}
+
+.md-page .xp-engineering-question p {
+  font-weight: 700;
+}
+
+.md-page .xp-overview-conclusion {
+  border-top-color: var(--accent);
+}
+
+/* 06 — METRIC CARDS */
+
+.md-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin: 28px 0 42px;
+}
+
+.md-stat {
+  min-width: 0;
+  padding: 23px 20px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-top: 2px solid var(--accent);
+}
+
+.md-stat strong {
+  display: block;
+  font-size: clamp(29px, 3.1vw, 45px);
+  font-weight: 800;
+  letter-spacing: -.065em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.md-stat span {
+  display: block;
+  margin-top: 11px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.md-stat-high {
+  border-top-color: var(--md-red);
+}
+
+.md-stat-medium {
+  border-top-color: var(--md-amber);
+}
+
+.md-stat-low {
+  border-top-color: var(--md-blue);
+}
+
+/* 07 — DOMAIN CARDS */
+
+.md-domain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin: 25px 0 38px;
+}
+
+.md-domain {
+  min-width: 0;
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  transition: border-color .2s ease;
+}
+
+.md-domain:hover {
+  border-color: var(--accent);
+}
+
+.md-domain > span,
+.md-insight > span,
+.md-control-grid article > span {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: .05em;
+  color: var(--accent2);
+}
+
+.md-domain h4 {
+  font-size: 18px;
+  letter-spacing: -.035em;
+  margin: 15px 0 8px;
+}
+
+.md-domain p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.85;
+  margin: 0 0 12px;
+}
+
+.md-domain small {
+  color: var(--subtle);
+  font-size: 10px;
+}
+
+/* 08 — FIGURES */
+
+.md-page .md-figure {
+  margin: 33px 0 43px;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+}
+
+.md-page .md-figure .xp-figure-heading {
+  padding: 20px 23px;
+}
+
+.md-page .md-figure .xp-figure-heading h3 {
+  font-size: clamp(15px, 1.6vw, 19px);
+}
+
+.md-page .md-figure .xp-figure-image-link {
+  display: block;
+  padding: clamp(8px, 1.8vw, 21px);
+  background: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+.md-page .md-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  margin: 0 auto;
+  transition: opacity .2s ease;
+}
+
+.md-page .md-figure .md-image-link:hover img {
+  opacity: .94;
+}
+
+.md-page .md-figure figcaption {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.9;
+  padding: 17px 23px;
+}
+
+.md-two-figures {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  min-width: 0;
+}
+
+/* 09 — PROCESS */
+
+.md-process {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  margin: 30px 0 42px;
+}
+
+.md-process > div {
+  padding: 19px 13px 22px;
+  min-width: 0;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+}
+
+.md-process span {
+  display: block;
+  color: var(--accent);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+.md-process strong {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.md-process small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+  margin-top: 8px;
+}
+
+/* 10 — METHODOLOGY FORMULAS */
+
+.md-formula-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin: 24px 0 35px;
+}
+
+.md-formula {
+  min-width: 0;
+  padding: 27px 25px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-left: 3px solid var(--accent);
+}
+
+.md-formula > span {
+  display: block;
+  font-family: "DM Mono", monospace;
+  color: var(--accent2);
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+
+.md-formula strong {
+  display: block;
+  font-size: clamp(16px, 1.6vw, 21px);
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -.035em;
+}
+
+.md-formula p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+/* 11 — DATA TABLES */
+
+.md-table-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  margin: 25px 0 35px;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  -webkit-overflow-scrolling: touch;
+}
+
+.md-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.md-table caption {
+  padding: 15px 18px;
+  color: var(--accent2);
+  background: var(--panel);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: .04em;
+  text-align: left;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.md-table th {
+  padding: 15px 16px;
+  background: var(--bg2);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 800;
+  border-bottom: 1px solid var(--stroke);
+  white-space: nowrap;
+}
+
+.md-table td {
+  padding: 15px 16px;
+  font-size: 11px;
+  line-height: 1.75;
+  color: var(--muted);
+  border-bottom: 1px solid var(--stroke-soft);
+  vertical-align: top;
+}
+
+.md-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.md-table tbody tr:hover {
+  background: rgba(53, 197, 185, .045);
+}
+
+.md-table td:first-child {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.md-table td:nth-child(3) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 12 — RISK DISTRIBUTION */
+
+.md-bars {
+  display: grid;
+  gap: 22px;
+  margin: 27px 0 40px;
+  padding: 29px 26px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+}
+
+.md-bar-row {
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr) 85px;
+  gap: 17px;
+  align-items: center;
+}
+
+.md-bar-row > span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.md-bar-row > strong {
+  text-align: right;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.md-bar-track {
+  height: 12px;
+  background: var(--stroke);
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.md-bar {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.md-high {
+  background: #d65b60;
+}
+
+.md-medium {
+  background: #e4ad43;
+}
+
+.md-low {
+  background: #35b8b4;
+}
+
+/* 13 — NOTES AND ASSESSMENT LIMITATIONS */
+
+.md-note {
+  margin: 30px 0 45px;
+  padding: 23px 26px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-left: 3px solid var(--accent);
+}
+
+.md-note strong {
+  display: block;
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+.md-note p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.md-note-warning {
+  border-left-color: var(--md-amber);
+}
+
+/* 14 — ENGINEERING INSIGHTS */
+
+.md-insight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin: 30px 0 42px;
+}
+
+.md-insight {
+  padding: 27px;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-top: 2px solid var(--accent);
+}
+
+.md-insight h4 {
+  font-size: 19px;
+  margin: 18px 0 11px;
+  letter-spacing: -.04em;
+}
+
+.md-insight p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.85;
+  margin: 0;
+}
+
+/* 15 — ISO CONTROL GRID */
+
+.md-control-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 25px 0 42px;
+}
+
+.md-control-grid article {
+  min-width: 0;
+  padding: 23px 20px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+}
+
+.md-control-grid h4 {
+  font-size: 15px;
+  letter-spacing: -.03em;
+  margin: 17px 0 9px;
+}
+
+.md-control-grid p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* 16 — APPROVAL AND GOVERNANCE */
+
+.md-approval-panel {
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-top: 2px solid var(--accent);
+  padding: 29px;
+  margin: 28px 0 43px;
+}
+
+.md-approval-panel > span {
+  display: block;
+  font-family: "DM Mono", monospace;
+  color: var(--accent2);
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+
+.md-approval-panel h4 {
+  color: var(--text);
+  font-size: 22px;
+  letter-spacing: -.045em;
+  margin: 15px 0;
+}
+
+.md-approval-panel > p {
+  max-width: 800px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 27px;
+}
+
+.md-approval-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  border-top: 1px solid var(--stroke);
+  padding: 15px 0;
+}
+
+.md-approval-meta span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.md-approval-meta strong {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: .02em;
+  color: var(--text);
+  text-align: right;
+}
+
+/* 17 — CHAPTER NAVIGATION */
+
+.md-next {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 23px 25px;
+  margin-top: 48px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.md-next:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.md-next > span:first-child {
+  grid-column: 1;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  color: var(--accent2);
+}
+
+.md-next strong {
+  grid-column: 1;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -.025em;
+}
+
+.md-next > span:last-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--accent);
+  font-size: 24px;
+}
+
+/* 18 — FINAL CHAPTER */
+
+.md-final-principle {
+  margin: 28px 0 35px;
+  padding: 25px 22px;
+  text-align: center;
+  border: 1px solid var(--stroke);
+  border-top: 2px solid var(--accent);
+  color: var(--text);
+  background: var(--panel);
+
+  font-family: "DM Mono", monospace;
+  font-size: clamp(11px, 1.2vw, 15px);
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.9;
+}
+
+.md-final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 28px;
+}
+
+/* 19 — FOOTER */
+
+.md-footer {
+  border-top: 1px solid var(--stroke);
+  background: var(--bg2);
+}
+
+.md-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 27px;
+  padding-bottom: 27px;
+}
+
+.md-footer span {
+  color: var(--subtle);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+
+/* 20 — IMAGE FAILURE */
+
+.md-image-error {
+  display: grid;
+  place-items: center;
+  min-height: 130px;
+  padding: 28px;
+  color: var(--muted);
+  background: var(--bg2);
+  text-align: center;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.md-image-unavailable {
+  pointer-events: none;
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* 21 — LIGHTBOX */
+
+.md-lightbox {
+  width: min(96vw, 1700px);
+  max-width: none;
+  max-height: 94vh;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+}
+
+.md-lightbox::backdrop {
+  background: rgba(0, 0, 0, .88);
+}
+
+.md-lightbox-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 20px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--stroke);
+}
+
+.md-lightbox-toolbar > span {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.md-lightbox-toolbar button {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--stroke);
+  background: transparent;
+  color: var(--text);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+}
+
+.md-lightbox-toolbar button:hover {
+  border-color: var(--accent);
+}
+
+.md-lightbox-body {
+  padding: 10px;
+  overflow: auto;
+  max-height: calc(94vh - 65px);
+  background: #f7fafc;
+  text-align: center;
+}
+
+.md-lightbox-body img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(94vh - 90px);
+  object-fit: contain;
+  margin: auto;
+}
+
+/* 22 — RESPONSIVE */
+
+@media (max-width: 1180px) {
+  .md-page .md-nav .nav-link {
+    font-size: 9px;
+    padding-inline: 6px;
+  }
+
+  .md-control-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1060px) {
+  .md-page .md-nav {
+    gap: 3px;
+  }
+
+  .md-page .md-nav .nav-link {
+    font-size: 12px;
+    padding: 12px;
+  }
+
+  .md-hero .xp-hero-grid {
+    grid-template-columns: 1fr 0.8fr;
+  }
+
+  .md-process {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .md-hero .xp-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 45px;
+  }
+
+  .md-page .md-hero-title {
+    font-size: clamp(46px, 10.8vw, 76px);
+  }
+
+  .md-cover img {
+    height: auto;
+    max-height: 520px;
+    min-height: 0;
+  }
+
+  .md-hero-bottom {
+    font-size: 9px;
+  }
+
+  .md-hero-bottom span:last-child {
+    display: none;
+  }
+
+  .md-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md-domain-grid,
+  .md-formula-grid,
+  .md-insight-grid,
+  .md-control-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .md-process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md-page .md-figure .xp-figure-heading {
+    padding: 17px 16px;
+  }
+
+  .md-page .md-figure figcaption {
+    padding: 16px;
+  }
+
+  .md-note,
+  .md-approval-panel {
+    padding: 21px;
+  }
+}
+
+@media (max-width: 480px) {
+  .md-stat-grid {
+    gap: 8px;
+  }
+
+  .md-stat {
+    padding: 18px 14px;
+  }
+
+  .md-bar-row {
+    grid-template-columns: 55px minmax(0, 1fr) 65px;
+    gap: 9px;
+  }
+
+  .md-bar-row > strong {
+    font-size: 9px;
+  }
+
+  .md-bars {
+    padding: 23px 14px;
+  }
+
+  .md-process {
+    gap: 8px;
+  }
+
+  .md-process > div {
+    padding: 17px 12px;
+  }
+
+  .md-approval-meta {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .md-approval-meta strong {
+    text-align: left;
+  }
+
+  .md-lightbox-toolbar {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-page *,
+  .md-page *::before,
+  .md-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
