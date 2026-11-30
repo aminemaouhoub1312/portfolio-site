@@ -1,1 +1,1421 @@
 
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c0f">
+
+  <meta name="description"
+    content="MEDORA Private Clinic cybersecurity risk management case study. ISO 27001, ISO 27002 and ISO 27005 risk assessment, treatment and governance.">
+
+  <title>MEDORA — Cybersecurity Risk Management | Amine Maouhoub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared portfolio design -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/exavigil.css">
+
+  <!-- MEDORA project design -->
+  <link rel="stylesheet" href="../assets/css/medora.css?v=1">
+
+  <script defer src="../assets/js/main.js"></script>
+  <script defer src="../assets/js/medora.js?v=1"></script>
+</head>
+
+<body class="xp-page md-page">
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="site-grain" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="topbar" id="top">
+
+    <a class="brand" href="../index.html#projects"
+       aria-label="Return to portfolio">
+      <span class="brand-symbol">AM<span class="brand-dot">.</span></span>
+      <span class="brand-text">
+        <strong>AMINE MAOUHOUB</strong>
+        <small>PROJECT / MEDORA</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menu-toggle"
+            type="button" aria-controls="nav"
+            aria-expanded="false"
+            aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav md-nav" id="nav" aria-label="Project navigation">
+      <a class="nav-link active" href="#overview">Overview</a>
+      <a class="nav-link" href="#methodology">Methodology</a>
+      <a class="nav-link" href="#risk-register">Risk Register</a>
+      <a class="nav-link" href="#threat-analysis">Threats</a>
+      <a class="nav-link" href="#risk-treatment">Treatment</a>
+      <a class="nav-link" href="#iso-controls">ISO Controls</a>
+      <a class="nav-link" href="#governance">Governance</a>
+      <a class="nav-link" href="#roadmap">Roadmap</a>
+    </nav>
+
+    <button class="theme-toggle" id="theme-toggle"
+            type="button" aria-label="Switch to light mode"
+            title="Toggle color theme">
+      <svg class="theme-icon-sun" width="19" height="19"
+           viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.7"
+           stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+      <svg class="theme-icon-moon" width="19" height="19"
+           viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.7"
+           stroke-linecap="round" aria-hidden="true">
+        <path d="M20.6 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11.1 11.1Z"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="xp-reading-progress" id="xp-reading-progress"
+       aria-hidden="true"></div>
+
+  <main id="main-content">
+
+    <!-- PROJECT HERO -->
+    <div class="xp-hero md-hero">
+      <div class="xp-shell xp-hero-grid">
+
+        <div class="xp-hero-copy">
+          <a class="xp-back-link" href="../index.html#projects">
+            <span aria-hidden="true">←</span> BACK TO PROJECTS
+          </a>
+
+          <div class="xp-eyebrow">
+            <span class="xp-live-dot" aria-hidden="true"></span>
+            CYBERSECURITY GOVERNANCE / RISK MANAGEMENT
+          </div>
+
+          <h1 class="xp-hero-title md-hero-title">
+            MEDORA<span>.</span>
+          </h1>
+
+          <p class="xp-hero-subtitle">
+            Private Clinic<br>
+            Cybersecurity Risk Management
+          </p>
+
+          <p class="xp-hero-description">
+            A structured cybersecurity risk assessment case study
+            for a private healthcare environment, covering clinical
+            information systems, medical technology, infrastructure,
+            risk treatment and information security governance.
+          </p>
+
+          <div class="xp-hero-tags">
+            <span>ISO/IEC 27001</span>
+            <span>ISO/IEC 27002</span>
+            <span>ISO/IEC 27005</span>
+            <span>HEALTHCARE SECURITY</span>
+            <span>RISK ASSESSMENT</span>
+          </div>
+
+          <div class="xp-hero-actions">
+            <a class="xp-button xp-button-primary" href="#overview">
+              Explore Documentation <span aria-hidden="true">↘</span>
+            </a>
+            <a class="xp-button xp-button-outline"
+               href="../index.html#projects">
+              All Projects <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <p class="md-case-label">
+            ENGINEERING CASE STUDY · BASELINE ASSESSMENT
+          </p>
+        </div>
+
+        <figure class="md-cover">
+          <a class="md-image-link"
+             href="../assets/img/projects/medora/medora-cover.png"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Open MEDORA cover image">
+            <img src="../assets/img/projects/medora/medora-cover.png"
+                 alt="Conceptual illustration of MEDORA Private Clinic in Tangier"
+                 fetchpriority="high">
+          </a>
+          <figcaption>
+            MEDORA / PRIVATE CLINIC · CONCEPTUAL CASE-STUDY VISUAL
+          </figcaption>
+        </figure>
+
+      </div>
+
+      <div class="xp-shell md-hero-bottom">
+        <span>ISMS / RISK / CONTROLS / GOVERNANCE</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+      </div>
+    </div>
+
+    <!-- DOCUMENTATION -->
+    <div class="xp-shell xp-layout">
+
+      <aside class="xp-rail">
+        <span class="xp-rail-label">PROJECT INDEX / 08</span>
+
+        <nav aria-label="Documentation chapters">
+          <a class="xp-rail-link is-current" href="#overview">
+            <span>01</span> Executive Overview
+          </a>
+          <a class="xp-rail-link" href="#methodology">
+            <span>02</span> Risk Methodology
+          </a>
+          <a class="xp-rail-link" href="#risk-register">
+            <span>03</span> Risk Register
+          </a>
+          <a class="xp-rail-link" href="#threat-analysis">
+            <span>04</span> Threat Analysis
+          </a>
+          <a class="xp-rail-link" href="#risk-treatment">
+            <span>05</span> Risk Treatment
+          </a>
+          <a class="xp-rail-link" href="#iso-controls">
+            <span>06</span> ISO Controls / SoA
+          </a>
+          <a class="xp-rail-link" href="#governance">
+            <span>07</span> Governance
+          </a>
+          <a class="xp-rail-link" href="#roadmap">
+            <span>08</span> Roadmap &amp; Impact
+          </a>
+        </nav>
+
+        <a class="xp-rail-back" href="../index.html#projects">
+          ← ALL PROJECTS
+        </a>
+      </aside>
+
+      <article class="xp-document">
+
+        <!-- CHAPTER 01 -->
+        <section class="xp-chapter xp-reveal" id="overview"
+                 aria-labelledby="md-title-01">
+
+          <div class="xp-chapter-label">
+            <span>01</span> EXECUTIVE OVERVIEW / ISMS SCOPE
+          </div>
+
+          <h2 id="md-title-01">
+            Executive Overview
+            <span>&amp; ISMS Scope</span>
+          </h2>
+
+          <p class="xp-chapter-lead">
+            Establishing a healthcare-focused information security
+            risk baseline aligned with ISO/IEC 27001:2022,
+            ISO/IEC 27002:2022 and ISO/IEC 27005:2022.
+          </p>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">1.1 / PROJECT CONTEXT</span>
+            <h3 class="xp-overview-heading">The Healthcare Security Challenge</h3>
+
+            <p>
+              MEDORA is a private-clinic case study representing
+              a healthcare environment dependent on electronic
+              health records, connected medical equipment,
+              clinical applications and supporting IT services.
+            </p>
+
+            <p>
+              Cybersecurity incidents in this environment may
+              affect sensitive patient information, diagnostic
+              integrity, clinical service availability and
+              continuity of care.
+            </p>
+
+            <p>
+              The assessment examines how relevant threats,
+              system weaknesses and business consequences can
+              be translated into documented risks, selected
+              controls and management decisions.
+            </p>
+          </div>
+
+          <div class="xp-engineering-question">
+            <span>CORE RISK MANAGEMENT QUESTION</span>
+            <p>
+              How can a healthcare organization identify,
+              prioritize and treat cyber risks while protecting
+              patient information, clinical safety and
+              essential service continuity?
+            </p>
+          </div>
+
+          <div class="md-stat-grid">
+            <div class="md-stat">
+              <strong>30</strong><span>Risk scenarios</span>
+            </div>
+            <div class="md-stat">
+              <strong>03</strong><span>ISO references</span>
+            </div>
+            <div class="md-stat">
+              <strong>05</strong><span>Assessment domains</span>
+            </div>
+            <div class="md-stat">
+              <strong>2025</strong><span>Source baseline</span>
+            </div>
+          </div>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">1.2 / INFORMATION SECURITY SCOPE</span>
+            <h3 class="xp-overview-heading">ISMS Scope &amp; Risk Governance</h3>
+
+            <p>
+              The assessment covers clinical systems,
+              medical technology, identity and network
+              infrastructure, security operations and
+              organizational dependencies.
+            </p>
+          </div>
+
+          <div class="md-domain-grid">
+            <article class="md-domain">
+              <span>01 / CLINICAL</span>
+              <h4>Clinical Systems</h4>
+              <p>EHR, patient portal and telemedicine.</p>
+              <small>Confidentiality, integrity, availability</small>
+            </article>
+            <article class="md-domain">
+              <span>02 / MEDICAL</span>
+              <h4>Medical Technology</h4>
+              <p>MRI, connected vital signs, LIMS and HVAC.</p>
+              <small>Patient safety and service continuity</small>
+            </article>
+            <article class="md-domain">
+              <span>03 / INFRASTRUCTURE</span>
+              <h4>IT &amp; Identity</h4>
+              <p>Active Directory, PKI, VPN, SD-WAN and switching.</p>
+              <small>Privileged access and connectivity</small>
+            </article>
+            <article class="md-domain">
+              <span>04 / OPERATIONS</span>
+              <h4>Cyber Operations</h4>
+              <p>SIEM, EDR, WAF, backups and cloud services.</p>
+              <small>Detection, recovery and response</small>
+            </article>
+            <article class="md-domain">
+              <span>05 / GOVERNANCE</span>
+              <h4>Risk Management</h4>
+              <p>Risk ownership, treatment, control mapping and review.</p>
+              <small>Accountability and traceability</small>
+            </article>
+          </div>
+
+          <figure class="xp-overview-figure md-figure">
+            <div class="xp-figure-heading">
+              <div>
+                <span>FIGURE 01 / SECURITY CONTEXT</span>
+                <h3>ISMS Scope &amp; Risk Governance</h3>
+              </div>
+              <a class="xp-figure-open"
+                 href="../assets/img/projects/medora/medora-01-isms-scope.png"
+                 target="_blank" rel="noopener noreferrer">
+                VIEW FULL SIZE ↗
+              </a>
+            </div>
+            <a class="xp-figure-image-link md-image-link"
+               href="../assets/img/projects/medora/medora-01-isms-scope.png"
+               target="_blank" rel="noopener noreferrer">
+              <img src="../assets/img/projects/medora/medora-01-isms-scope.png"
+                   alt="MEDORA ISMS scope, information security context and ISO standard responsibilities"
+                   loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              Figure 01. Scope definition, healthcare system
+              dependencies and complementary roles of the
+              three ISO standards.
+            </figcaption>
+          </figure>
+
+          <div class="md-note">
+            <strong>Assessment boundary</strong>
+            <p>
+              The case study documents an information security
+              assessment baseline. It does not represent an
+              independently certified ISMS or verified clinic audit.
+            </p>
+          </div>
+
+          <a class="md-next" href="#methodology">
+            <span>NEXT CHAPTER / 02</span>
+            <strong>Risk Assessment Methodology</strong>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+
+        <!-- CHAPTER 02 -->
+        <section class="xp-chapter xp-reveal" id="methodology"
+                 aria-labelledby="md-title-02">
+
+          <div class="xp-chapter-label">
+            <span>02</span> RISK METHODOLOGY / ISO 27005
+          </div>
+
+          <h2 id="md-title-02">
+            Risk Assessment
+            <span>Methodology</span>
+          </h2>
+
+          <p class="xp-chapter-lead">
+            A documented qualitative 5 × 5 assessment model
+            using impact, likelihood, inherent risk,
+            residual exposure and treatment decisions.
+          </p>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">2.1 / RISK IDENTIFICATION</span>
+            <h3 class="xp-overview-heading">Asset-Based Risk Assessment</h3>
+            <p>
+              Risk scenarios are organized around an asset,
+              a threat event, an associated vulnerability and
+              a potential operational consequence.
+            </p>
+            <p>
+              The process considers healthcare confidentiality,
+              data integrity, clinical operations, patient
+              safety and business continuity.
+            </p>
+          </div>
+
+          <div class="md-process">
+            <div><span>01</span><strong>Asset</strong><small>Identify system</small></div>
+            <div><span>02</span><strong>Threat</strong><small>Define event</small></div>
+            <div><span>03</span><strong>Weakness</strong><small>Identify exposure</small></div>
+            <div><span>04</span><strong>Score</strong><small>Impact × likelihood</small></div>
+            <div><span>05</span><strong>Treat</strong><small>Decide response</small></div>
+          </div>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">2.2 / RISK SCORING</span>
+            <h3 class="xp-overview-heading">Inherent &amp; Residual Risk</h3>
+          </div>
+
+          <div class="md-formula-grid">
+            <div class="md-formula">
+              <span>INHERENT RISK</span>
+              <strong>Impact × Likelihood</strong>
+              <p>Risk before considering the assessed controls.</p>
+            </div>
+            <div class="md-formula">
+              <span>RESIDUAL RISK</span>
+              <strong>Residual Impact × Residual Likelihood</strong>
+              <p>Remaining exposure after documented controls.</p>
+            </div>
+          </div>
+
+          <figure class="xp-overview-figure md-figure">
+            <div class="xp-figure-heading">
+              <div>
+                <span>FIGURE 02 / RISK SCORING</span>
+                <h3>Risk Assessment Methodology</h3>
+              </div>
+              <a class="xp-figure-open"
+                 href="../assets/img/projects/medora/medora-02-risk-methodology.png"
+                 target="_blank" rel="noopener noreferrer">
+                VIEW FULL SIZE ↗
+              </a>
+            </div>
+            <a class="xp-figure-image-link md-image-link"
+               href="../assets/img/projects/medora/medora-02-risk-methodology.png"
+               target="_blank" rel="noopener noreferrer">
+              <img src="../assets/img/projects/medora/medora-02-risk-methodology.png"
+                   alt="MEDORA five by five risk assessment matrix and qualitative risk bands"
+                   loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              Figure 02. Assessment scoring model and risk
+              treatment bands retained from the case-study
+              methodology.
+            </figcaption>
+          </figure>
+
+          <div class="md-table-wrap">
+            <table class="md-table">
+              <caption>Qualitative risk scoring bands</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Band</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Treatment guidance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Low</td><td>1–5</td>
+                  <td>Maintain controls and monitor.</td>
+                </tr>
+                <tr>
+                  <td>Medium</td><td>6–9</td>
+                  <td>Manage and improve existing controls.</td>
+                </tr>
+                <tr>
+                  <td>High</td><td>10–15</td>
+                  <td>Formal risk treatment plan.</td>
+                </tr>
+                <tr>
+                  <td>Extreme</td><td>16–25</td>
+                  <td>Immediate risk reduction.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="md-note">
+            <strong>Methodological limitation</strong>
+            <p>
+              This is a qualitative baseline. The supplied
+              material does not establish external statistical
+              calibration of likelihood or impact estimates.
+              Recorded management priorities are reviewed
+              separately from calculated score bands.
+            </p>
+          </div>
+
+          <a class="md-next" href="#risk-register">
+            <span>NEXT CHAPTER / 03</span>
+            <strong>Cybersecurity Risk Register</strong>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+
+        <!-- CHAPTER 03 -->
+        <section class="xp-chapter xp-reveal" id="risk-register"
+                 aria-labelledby="md-title-03">
+
+          <div class="xp-chapter-label">
+            <span>03</span> RISK ANALYSIS / ASSESSMENT RESULTS
+          </div>
+
+          <h2 id="md-title-03">
+            Cybersecurity Risk
+            <span>Register &amp; Prioritization</span>
+          </h2>
+
+          <p class="xp-chapter-lead">
+            Consolidation of 30 identified scenarios,
+            including clinical system compromise,
+            infrastructure exposure, malware,
+            privilege escalation and service disruption.
+          </p>
+
+          <div class="md-stat-grid">
+            <div class="md-stat">
+              <strong>30</strong><span>Total scenarios</span>
+            </div>
+            <div class="md-stat md-stat-high">
+              <strong>07</strong><span>High priority</span>
+            </div>
+            <div class="md-stat md-stat-medium">
+              <strong>15</strong><span>Medium priority</span>
+            </div>
+            <div class="md-stat md-stat-low">
+              <strong>08</strong><span>Low priority</span>
+            </div>
+          </div>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">3.1 / EXECUTIVE RISK VIEW</span>
+            <h3 class="xp-overview-heading">Residual Priority Distribution</h3>
+            <p>
+              The executive baseline identifies seven
+              high-priority scenarios, with the remaining
+              risks distributed across medium and low
+              management priorities.
+            </p>
+          </div>
+
+          <div class="md-bars" aria-label="Risk priority distribution">
+            <div class="md-bar-row">
+              <span>High</span>
+              <div class="md-bar-track"><div class="md-bar md-high" style="width:23.33%"></div></div>
+              <strong>7 / 23%</strong>
+            </div>
+            <div class="md-bar-row">
+              <span>Medium</span>
+              <div class="md-bar-track"><div class="md-bar md-medium" style="width:50%"></div></div>
+              <strong>15 / 50%</strong>
+            </div>
+            <div class="md-bar-row">
+              <span>Low</span>
+              <div class="md-bar-track"><div class="md-bar md-low" style="width:26.67%"></div></div>
+              <strong>8 / 27%</strong>
+            </div>
+          </div>
+
+          <figure class="xp-overview-figure md-figure">
+            <div class="xp-figure-heading">
+              <div>
+                <span>FIGURE 03 / EXECUTIVE DASHBOARD</span>
+                <h3>MEDORA Risk Overview</h3>
+              </div>
+              <a class="xp-figure-open"
+                 href="../assets/img/projects/medora/medora-03-risk-overview.png"
+                 target="_blank" rel="noopener noreferrer">
+                VIEW FULL SIZE ↗
+              </a>
+            </div>
+            <a class="xp-figure-image-link md-image-link"
+               href="../assets/img/projects/medora/medora-03-risk-overview.png"
+               target="_blank" rel="noopener noreferrer">
+              <img src="../assets/img/projects/medora/medora-03-risk-overview.png"
+                   alt="MEDORA executive dashboard presenting thirty scenarios and their residual priorities"
+                   loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              Figure 03. Executive management overview
+              of the source risk-priority distribution.
+            </figcaption>
+          </figure>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">3.2 / ASSESSMENT REGISTER</span>
+            <h3 class="xp-overview-heading">Detailed Risk Records</h3>
+            <p>
+              Each risk record captures the scenario,
+              inherent impact and likelihood, calculated
+              scores, residual exposure, assigned priority
+              and proposed management decision.
+            </p>
+          </div>
+
+          <div class="md-two-figures">
+            <figure class="xp-overview-figure md-figure">
+              <div class="xp-figure-heading">
+                <div>
+                  <span>FIGURE 04-A / RISK REGISTER</span>
+                  <h3>Risk Scenarios 01–15</h3>
+                </div>
+                <a class="xp-figure-open"
+                   href="../assets/img/projects/medora/medora-04a-risk-register.png"
+                   target="_blank" rel="noopener noreferrer">
+                  VIEW ↗
+                </a>
+              </div>
+              <a class="xp-figure-image-link md-image-link"
+                 href="../assets/img/projects/medora/medora-04a-risk-register.png"
+                 target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/projects/medora/medora-04a-risk-register.png"
+                     alt="MEDORA risk register scenarios one through fifteen"
+                     loading="lazy" decoding="async">
+              </a>
+              <figcaption>
+                Figure 04-A. First 15 scenarios with risk
+                scores, priorities and decisions.
+              </figcaption>
+            </figure>
+
+            <figure class="xp-overview-figure md-figure">
+              <div class="xp-figure-heading">
+                <div>
+                  <span>FIGURE 04-B / RISK REGISTER</span>
+                  <h3>Risk Scenarios 16–30</h3>
+                </div>
+                <a class="xp-figure-open"
+                   href="../assets/img/projects/medora/medora-04b-risk-register.png"
+                   target="_blank" rel="noopener noreferrer">
+                  VIEW ↗
+                </a>
+              </div>
+              <a class="xp-figure-image-link md-image-link"
+                 href="../assets/img/projects/medora/medora-04b-risk-register.png"
+                 target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/projects/medora/medora-04b-risk-register.png"
+                     alt="MEDORA risk register scenarios sixteen through thirty"
+                     loading="lazy" decoding="async">
+              </a>
+              <figcaption>
+                Figure 04-B. Remaining 15 risk scenarios
+                and their assessment results.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">3.3 / MANAGEMENT PRIORITIES</span>
+            <h3 class="xp-overview-heading">High-Priority Risk Scenarios</h3>
+            <p>
+              The following seven scenarios carry
+              a High management priority in the
+              supplied register.
+            </p>
+          </div>
+
+          <div class="md-table-wrap">
+            <table class="md-table">
+              <caption>Source-assigned high priorities</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Scenario</th>
+                  <th scope="col">Residual score</th>
+                  <th scope="col">Decision</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>01</td><td>Patient portal SQL injection</td><td>8</td><td>Improve</td></tr>
+                <tr><td>03</td><td>Unauthorized EHR access</td><td>10</td><td>Mitigate</td></tr>
+                <tr><td>04</td><td>MRI scanner denial of service</td><td>10</td><td>Mitigate</td></tr>
+                <tr><td>05</td><td>Ransomware against backups</td><td>8</td><td>Monitor</td></tr>
+                <tr><td>06</td><td>Active Directory privilege escalation</td><td>10</td><td>Mitigate</td></tr>
+                <tr><td>29</td><td>Prolonged power outage</td><td>10</td><td>Mitigate</td></tr>
+                <tr><td>30</td><td>Java zero-day exposure</td><td>8</td><td>Improve</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="md-note md-note-warning">
+            <strong>Risk register reconciliation finding</strong>
+            <p>
+              The baseline labels several score-8
+              scenarios as High although the
+              documented 5 × 5 matrix places scores
+              6–9 in Medium. These source-assigned
+              management priorities are retained
+              rather than silently recalculated.
+              The scoring policy and priority overrides
+              require documented reconciliation.
+            </p>
+          </div>
+
+          <a class="md-next" href="#threat-analysis">
+            <span>NEXT CHAPTER / 04</span>
+            <strong>Threat Scenarios &amp; Exposure</strong>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+
+        <!-- CHAPTER 04 -->
+        <section class="xp-chapter xp-reveal" id="threat-analysis"
+                 aria-labelledby="md-title-04">
+
+          <div class="xp-chapter-label">
+            <span>04</span> THREAT SCENARIOS / CYBER EXPOSURE
+          </div>
+
+          <h2 id="md-title-04">
+            Threat Scenario
+            <span>Analysis</span>
+          </h2>
+
+          <p class="xp-chapter-lead">
+            Linking relevant assets, credible threat
+            events, potential vulnerabilities and
+            operational consequences to support
+            risk identification and treatment.
+          </p>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">4.1 / ASSET AND THREAT CONTEXT</span>
+            <h3 class="xp-overview-heading">Security Threat Identification</h3>
+            <p>
+              The scenario analysis considers
+              external attackers, insider threats,
+              compromised systems, malicious software,
+              configuration weaknesses and operational
+              failures affecting healthcare assets.
+            </p>
+            <p>
+              Threat conditions are described as
+              assessment scenarios. They should not
+              be interpreted as confirmed security
+              incidents or proven vulnerabilities
+              without supporting technical evidence.
+            </p>
+          </div>
+
+          <figure class="xp-overview-figure md-figure">
+            <div class="xp-figure-heading">
+              <div>
+                <span>FIGURE 05-A / THREAT REGISTER</span>
+                <h3>Threat Scenario Analysis — 01–06</h3>
+              </div>
+              <a class="xp-figure-open"
+                 href="../assets/img/projects/medora/medora-05a-threat-scenarios.png"
+                 target="_blank" rel="noopener noreferrer">
+                VIEW FULL SIZE ↗
+              </a>
+            </div>
+            <a class="xp-figure-image-link md-image-link"
+               href="../assets/img/projects/medora/medora-05a-threat-scenarios.png"
+               target="_blank" rel="noopener noreferrer">
+              <img src="../assets/img/projects/medora/medora-05a-threat-scenarios.png"
+                   alt="Threat scenarios for patient portal, telemedicine, EHR, MRI, backups and Active Directory"
+                   loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              Figure 05-A. Clinical application,
+              infrastructure and backup threat
+              scenarios derived from the risk register.
+            </figcaption>
+          </figure>
+
+          <figure class="xp-overview-figure md-figure">
+            <div class="xp-figure-heading">
+              <div>
+                <span>FIGURE 05-B / THREAT REGISTER</span>
+                <h3>Threat Scenario Analysis — 07–12</h3>
+              </div>
+              <a class="xp-figure-open"
+                 href="../assets/img/projects/medora/medora-05b-threat-scenarios.png"
+                 target="_blank" rel="noopener noreferrer">
+                VIEW FULL SIZE ↗
+              </a>
+            </div>
+            <a class="xp-figure-image-link md-image-link"
+               href="../assets/img/projects/medora/medora-05b-threat-scenarios.png"
+               target="_blank" rel="noopener noreferrer">
+              <img src="../assets/img/projects/medora/medora-05b-threat-scenarios.png"
+                   alt="Threat scenarios covering PKI, VoIP, medical devices, cloud email, CCTV and WAF"
+                   loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              Figure 05-B. Extended threat scenarios
+              addressing cryptography, connected devices,
+              communications and monitoring controls.
+            </figcaption>
+          </figure>
+
+          <div class="md-insight-grid">
+            <article class="md-insight">
+              <span>CLINICAL SAFETY</span>
+              <h4>Operational Consequences</h4>
+              <p>
+                Availability and integrity failures
+                can interrupt diagnostic and clinical
+                workflows, not only IT services.
+              </p>
+            </article>
+            <article class="md-insight">
+              <span>SECURITY ENGINEERING</span>
+              <h4>Attack Surface Understanding</h4>
+              <p>
+                Scenario analysis helps connect
+                technical weaknesses with business
+                impact and candidate controls.
+              </p>
+            </article>
+          </div>
+
+          <a class="md-next" href="#risk-treatment">
+            <span>NEXT CHAPTER / 05</span>
+            <strong>Risk Treatment &amp; Priorities</strong>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+
+        <!-- CHAPTER 05 -->
+        <section class="xp-chapter xp-reveal" id="risk-treatment"
+                 aria-labelledby="md-title-05">
+
+          <div class="xp-chapter-label">
+            <span>05</span> RISK TREATMENT / MANAGEMENT RESPONSE
+          </div>
+
+          <h2 id="md-title-05">
+            Risk Treatment
+            <span>&amp; Priority Actions</span>
+          </h2>
+
+          <p class="xp-chapter-lead">
+            Translating assessed risks into proposed
+            mitigation measures, accountable owners,
+            target dates and verifiable deliverables.
+          </p>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">5.1 / TREATMENT PLANNING</span>
+            <h3 class="xp-overview-heading">Risk Treatment Strategy</h3>
+            <p>
+              Each risk is associated with a management
+              response, including acceptance, improvement,
+              mitigation or monitoring.
+            </p>
+            <p>
+              Treatment actions address identity protection,
+              secure configuration, application security,
+              network segmentation, resilient backups,
+              medical-device security and recovery planning.
+            </p>
+          </div>
+
+          <div class="md-process">
+            <div><span>01</span><strong>Prioritize</strong><small>Residual exposure</small></div>
+            <div><span>02</span><strong>Select</strong><small>Mitigation controls</small></div>
+            <div><span>03</span><strong>Assign</strong><small>Risk owner</small></div>
+            <div><span>04</span><strong>Implement</strong><small>Action plan</small></div>
+            <div><span>05</span><strong>Verify</strong><small>Evidence and review</small></div>
+          </div>
+
+          <figure class="xp-overview-figure md-figure">
+            <div class="xp-figure-heading">
+              <div>
+                <span>FIGURE 06 / TREATMENT PROGRAMME</span>
+                <h3>Risk Treatment Plan — Priority Actions</h3>
+              </div>
+              <a class="xp-figure-open"
+                 href="../assets/img/projects/medora/medora-06-treatment-plan.png"
+                 target="_blank" rel="noopener noreferrer">
+                VIEW FULL SIZE ↗
+              </a>
+            </div>
+            <a class="xp-figure-image-link md-image-link"
+               href="../assets/img/projects/medora/medora-06-treatment-plan.png"
+               target="_blank" rel="noopener noreferrer">
+              <img src="../assets/img/projects/medora/medora-06-treatment-plan.png"
+                   alt="MEDORA priority risk treatment plan with owners, decisions and baseline dates"
+                   loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              Figure 06. Risk treatment baseline,
+              including proposed controls, assigned
+              responsibilities and historical target dates.
+            </figcaption>
+          </figure>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">5.2 / SELECTED TREATMENTS</span>
+            <h3 class="xp-overview-heading">Priority Engineering Actions</h3>
+          </div>
+
+          <div class="md-table-wrap">
+            <table class="md-table">
+              <caption>Selected baseline treatment assignments</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Risk</th>
+                  <th scope="col">Owner</th>
+                  <th scope="col">Engineering action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>PT-01</td>
+                  <td>DevOps Lead</td>
+                  <td>WAF virtual patching and secure coding.</td>
+                </tr>
+                <tr>
+                  <td>EHR-03</td>
+                  <td>Health-IT</td>
+                  <td>MFA, IAM audit and access review.</td>
+                </tr>
+                <tr>
+                  <td>MRI-04</td>
+                  <td>Biomedical Engineering</td>
+                  <td>Dedicated VLAN and network segmentation.</td>
+                </tr>
+                <tr>
+                  <td>BKP-05</td>
+                  <td>Backup Administrator</td>
+                  <td>Immutable storage and restore exercises.</td>
+                </tr>
+                <tr>
+                  <td>AD-06</td>
+                  <td>CISO</td>
+                  <td>Privileged access review and LAPS.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="md-note">
+            <strong>Implementation evidence</strong>
+            <p>
+              Assigned actions and historical dates
+              document the proposed treatment programme.
+              Completion requires change records,
+              test results, implementation evidence
+              and updated residual risk assessments.
+            </p>
+          </div>
+
+          <a class="md-next" href="#iso-controls">
+            <span>NEXT CHAPTER / 06</span>
+            <strong>ISO Controls &amp; Applicability</strong>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+
+        <!-- CHAPTER 06 -->
+        <section class="xp-chapter xp-reveal" id="iso-controls"
+                 aria-labelledby="md-title-06">
+
+          <div class="xp-chapter-label">
+            <span>06</span> ISO 27001 / ISO 27002 / CONTROL ALIGNMENT
+          </div>
+
+          <h2 id="md-title-06">
+            ISO Security Controls
+            <span>&amp; Statement of Applicability</span>
+          </h2>
+
+          <p class="xp-chapter-lead">
+            Mapping the identified risks to relevant
+            information security controls and documenting
+            the basis for control selection and review.
+          </p>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">6.1 / CONTROL MAPPING</span>
+            <h3 class="xp-overview-heading">Risk-to-Control Traceability</h3>
+            <p>
+              ISO/IEC 27002:2022 provides a catalogue
+              of information security controls used
+              to inform risk treatment decisions.
+            </p>
+            <p>
+              The mapping connects healthcare risk
+              scenarios to relevant access management,
+              network security, secure coding,
+              vulnerability management, logging,
+              backup and continuity controls.
+            </p>
+          </div>
+
+          <figure class="xp-overview-figure md-figure">
+            <div class="xp-figure-heading">
+              <div>
+                <span>FIGURE 07 / CONTROL MAPPING</span>
+                <h3>ISO/IEC 27002:2022 — Control Alignment</h3>
+              </div>
+              <a class="xp-figure-open"
+                 href="../assets/img/projects/medora/medora-07-iso27002-mapping.png"
+                 target="_blank" rel="noopener noreferrer">
+                VIEW FULL SIZE ↗
+              </a>
+            </div>
+            <a class="xp-figure-image-link md-image-link"
+               href="../assets/img/projects/medora/medora-07-iso27002-mapping.png"
+               target="_blank" rel="noopener noreferrer">
+              <img src="../assets/img/projects/medora/medora-07-iso27002-mapping.png"
+                   alt="MEDORA mapping of selected cybersecurity risks to ISO 27002 controls"
+                   loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              Figure 07. Illustrative risk-to-control
+              mapping requiring reconciliation with
+              the approved Statement of Applicability.
+            </figcaption>
+          </figure>
+
+          <div class="md-control-grid">
+            <article><span>5.15 / 5.18</span><h4>Access Control</h4><p>Authorization and access rights.</p></article>
+            <article><span>8.2 / 8.5</span><h4>Identity Security</h4><p>Privileged access and authentication.</p></article>
+            <article><span>8.20 / 8.22</span><h4>Network Security</h4><p>Network protection and segregation.</p></article>
+            <article><span>8.13 / 5.30</span><h4>Resilience</h4><p>Backups and ICT continuity readiness.</p></article>
+            <article><span>8.15 / 8.16</span><h4>Monitoring</h4><p>Logging and monitoring activities.</p></article>
+            <article><span>8.26 / 8.28</span><h4>Application Security</h4><p>Application requirements and secure coding.</p></article>
+          </div>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">6.2 / CONTROL SELECTION</span>
+            <h3 class="xp-overview-heading">Statement of Applicability</h3>
+            <p>
+              ISO/IEC 27001 requires organizations
+              to determine necessary controls,
+              compare them against Annex A and
+              document inclusion or exclusion
+              justifications through a Statement
+              of Applicability.
+            </p>
+            <p>
+              The working extract identifies
+              relevant controls, associated
+              risk drivers and evidence to inspect.
+              It does not establish implementation
+              or effectiveness by itself.
+            </p>
+          </div>
+
+          <figure class="xp-overview-figure md-figure">
+            <div class="xp-figure-heading">
+              <div>
+                <span>FIGURE 08 / APPLICABILITY</span>
+                <h3>Statement of Applicability — Working Extract</h3>
+              </div>
+              <a class="xp-figure-open"
+                 href="../assets/img/projects/medora/medora-08-soa.png"
+                 target="_blank" rel="noopener noreferrer">
+                VIEW FULL SIZE ↗
+              </a>
+            </div>
+            <a class="xp-figure-image-link md-image-link"
+               href="../assets/img/projects/medora/medora-08-soa.png"
+               target="_blank" rel="noopener noreferrer">
+              <img src="../assets/img/projects/medora/medora-08-soa.png"
+                   alt="Working extract of ISO 27001 Statement of Applicability and supporting evidence requirements"
+                   loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              Figure 08. Working applicability extract
+              with selected control references and
+              proposed evidence inspection requirements.
+            </figcaption>
+          </figure>
+
+          <div class="md-note">
+            <strong>Audit requirement</strong>
+            <p>
+              Applicability does not mean implemented
+              or effective. A complete approved SoA,
+              control ownership, implementation status,
+              exclusion justifications and objective
+              evidence are required before a compliance
+              or certification conclusion.
+            </p>
+          </div>
+
+          <a class="md-next" href="#governance">
+            <span>NEXT CHAPTER / 07</span>
+            <strong>Governance &amp; Accountability</strong>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+
+        <!-- CHAPTER 07 -->
+        <section class="xp-chapter xp-reveal" id="governance"
+                 aria-labelledby="md-title-07">
+
+          <div class="xp-chapter-label">
+            <span>07</span> GOVERNANCE / RISK OWNERSHIP / APPROVAL
+          </div>
+
+          <h2 id="md-title-07">
+            Governance
+            <span>&amp; Management Accountability</span>
+          </h2>
+
+          <p class="xp-chapter-lead">
+            Establishing clear responsibilities for
+            risk decisions, treatment implementation,
+            clinical safety oversight and management review.
+          </p>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">7.1 / ACCOUNTABILITY FRAMEWORK</span>
+            <h3 class="xp-overview-heading">Risk Ownership &amp; Responsibilities</h3>
+            <p>
+              Risk management requires coordination
+              between clinical leadership, the CISO,
+              application and infrastructure teams,
+              biomedical engineering, SecOps and
+              business continuity functions.
+            </p>
+            <p>
+              Accountability must be supported by
+              documented decisions, assigned owners,
+              treatment progress and independent
+              verification of control effectiveness.
+            </p>
+          </div>
+
+          <figure class="xp-overview-figure md-figure">
+            <div class="xp-figure-heading">
+              <div>
+                <span>FIGURE 09 / GOVERNANCE MODEL</span>
+                <h3>Treatment Ownership &amp; Accountability</h3>
+              </div>
+              <a class="xp-figure-open"
+                 href="../assets/img/projects/medora/medora-09-accountability.png"
+                 target="_blank" rel="noopener noreferrer">
+                VIEW FULL SIZE ↗
+              </a>
+            </div>
+            <a class="xp-figure-image-link md-image-link"
+               href="../assets/img/projects/medora/medora-09-accountability.png"
+               target="_blank" rel="noopener noreferrer">
+              <img src="../assets/img/projects/medora/medora-09-accountability.png"
+                   alt="MEDORA management responsibilities covering clinical, security, biomedical and continuity teams"
+                   loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              Figure 09. Case-study governance model
+              showing assigned risk management functions,
+              responsibilities and expected records.
+            </figcaption>
+          </figure>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">7.2 / RISK ACCEPTANCE</span>
+            <h3 class="xp-overview-heading">Management Review &amp; Risk Sign-off</h3>
+            <p>
+              Formal acceptance of residual risks
+              requires approval by appropriately
+              authorized management personnel.
+              Acceptance decisions should identify
+              the risk, rationale, owner, review date
+              and any required conditions.
+            </p>
+          </div>
+
+          <div class="md-approval-panel">
+            <span>RISK ACCEPTANCE / EVIDENCE STATUS</span>
+            <h4>Independent approval verification required</h4>
+            <p>
+              A review register is part of the case-study
+              material. Authentic management authorization
+              has not been independently established.
+              Consequently, no approval or signature is
+              represented here as verified audit evidence.
+            </p>
+            <div class="md-approval-meta">
+              <span>Risk decision register</span>
+              <strong>CASE-STUDY BASELINE</strong>
+            </div>
+            <div class="md-approval-meta">
+              <span>Verified management sign-off</span>
+              <strong>NOT ESTABLISHED</strong>
+            </div>
+            <div class="md-approval-meta">
+              <span>Next required step</span>
+              <strong>AUTHENTICATE APPROVAL RECORDS</strong>
+            </div>
+          </div>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">7.3 / AUDIT TRAIL</span>
+            <h3 class="xp-overview-heading">Governance Evidence Requirements</h3>
+            <p>
+              An auditable process connects risk
+              identification, treatment decisions,
+              accountable owners, approvals,
+              implemented safeguards, test results
+              and periodic reassessment.
+            </p>
+          </div>
+
+          <div class="md-process">
+            <div><span>01</span><strong>Review</strong><small>Assess residual risk</small></div>
+            <div><span>02</span><strong>Decide</strong><small>Accept or treat</small></div>
+            <div><span>03</span><strong>Authorize</strong><small>Management approval</small></div>
+            <div><span>04</span><strong>Record</strong><small>Preserve evidence</small></div>
+            <div><span>05</span><strong>Reassess</strong><small>Monitor changes</small></div>
+          </div>
+
+          <a class="md-next" href="#roadmap">
+            <span>NEXT CHAPTER / 08</span>
+            <strong>Implementation Roadmap &amp; Impact</strong>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+
+        <!-- CHAPTER 08 -->
+        <section class="xp-chapter xp-reveal" id="roadmap"
+                 aria-labelledby="md-title-08">
+
+          <div class="xp-chapter-label">
+            <span>08</span> IMPLEMENTATION ROADMAP / ENGINEERING IMPACT
+          </div>
+
+          <h2 id="md-title-08">
+            Implementation Roadmap
+            <span>&amp; Engineering Impact</span>
+          </h2>
+
+          <p class="xp-chapter-lead">
+            Consolidating risk treatment milestones,
+            assessment outcomes, governance limitations
+            and the evidence required to advance
+            toward a verified security management process.
+          </p>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">8.1 / BASELINE MILESTONES</span>
+            <h3 class="xp-overview-heading">Risk Treatment Programme</h3>
+            <p>
+              The source plan contains historical
+              2025 milestones for privileged access,
+              biomedical network segmentation,
+              application security, identity review
+              and resilient backups.
+            </p>
+            <p>
+              These dates describe the planning
+              baseline, not confirmed implementation
+              or completion status.
+            </p>
+          </div>
+
+          <figure class="xp-overview-figure md-figure">
+            <div class="xp-figure-heading">
+              <div>
+                <span>FIGURE 10 / BASELINE ROADMAP</span>
+                <h3>Risk Treatment Milestones</h3>
+              </div>
+              <a class="xp-figure-open"
+                 href="../assets/img/projects/medora/medora-12-roadmap.png"
+                 target="_blank" rel="noopener noreferrer">
+                VIEW FULL SIZE ↗
+              </a>
+            </div>
+            <a class="xp-figure-image-link md-image-link"
+               href="../assets/img/projects/medora/medora-12-roadmap.png"
+               target="_blank" rel="noopener noreferrer">
+              <img src="../assets/img/projects/medora/medora-12-roadmap.png"
+                   alt="MEDORA risk treatment baseline roadmap with milestones from June to October 2025"
+                   loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              Figure 10. Historical treatment milestones
+              from June to October 2025. Actual
+              completion remains to be verified.
+            </figcaption>
+          </figure>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">8.2 / ENGINEERING RESULTS</span>
+            <h3 class="xp-overview-heading">What the Assessment Establishes</h3>
+          </div>
+
+          <div class="md-insight-grid">
+            <article class="md-insight">
+              <span>01 / RISK VISIBILITY</span>
+              <h4>Structured Risk Baseline</h4>
+              <p>
+                Thirty scenarios organized around
+                system exposure, operational
+                impact and residual priority.
+              </p>
+            </article>
+            <article class="md-insight">
+              <span>02 / TREATMENT</span>
+              <h4>Prioritized Response</h4>
+              <p>
+                Proposed actions, ownership and
+                deadlines for important healthcare
+                security risks.
+              </p>
+            </article>
+            <article class="md-insight">
+              <span>03 / STANDARDS</span>
+              <h4>Risk-to-Control Mapping</h4>
+              <p>
+                Selected controls mapped to
+                relevant assessment scenarios
+                and evidence requirements.
+              </p>
+            </article>
+            <article class="md-insight">
+              <span>04 / GOVERNANCE</span>
+              <h4>Accountability Framework</h4>
+              <p>
+                Roles, management review needs
+                and risk acceptance requirements
+                identified for further validation.
+              </p>
+            </article>
+          </div>
+
+          <div class="xp-overview-block">
+            <span class="xp-overview-kicker">8.3 / ASSESSMENT LIMITATIONS</span>
+            <h3 class="xp-overview-heading">Verification &amp; Improvement Priorities</h3>
+          </div>
+
+          <div class="md-table-wrap">
+            <table class="md-table">
+              <caption>Engineering verification backlog</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Area</th>
+                  <th scope="col">Required next step</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Risk scoring</td>
+                  <td>Reconcile priority labels with matrix thresholds.</td>
+                </tr>
+                <tr>
+                  <td>Risk ownership</td>
+                  <td>Obtain authentic risk-owner approvals.</td>
+                </tr>
+                <tr>
+                  <td>Risk treatment</td>
+                  <td>Collect implementation and control-test records.</td>
+                </tr>
+                <tr>
+                  <td>ISO controls</td>
+                  <td>Confirm applicability, implementation and effectiveness.</td>
+                </tr>
+                <tr>
+                  <td>Residual risk</td>
+                  <td>Reassess after implemented treatment measures.</td>
+                </tr>
+                <tr>
+                  <td>Management review</td>
+                  <td>Retain approved decisions and review minutes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="xp-overview-conclusion">
+            <span>MEDORA / ENGINEERING CONCLUSION</span>
+            <p>
+              Effective healthcare cybersecurity
+              risk management connects clinical
+              impact, technical exposure,
+              structured assessment, justified
+              security controls and documented
+              management accountability.
+            </p>
+          </div>
+
+          <div class="md-final-principle">
+            IDENTIFY THE RISK. JUSTIFY THE CONTROL.
+            VERIFY THE EVIDENCE.
+          </div>
+
+          <div class="md-final-actions">
+            <a class="xp-button xp-button-primary" href="#top">
+              Back to Top ↑
+            </a>
+            <a class="xp-button xp-button-outline"
+               href="../index.html#projects">
+              Explore Other Projects ↗
+            </a>
+          </div>
+
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="md-footer">
+    <div class="xp-shell md-footer-inner">
+      <span>MEDORA / CYBERSECURITY RISK MANAGEMENT</span>
+      <span>AMINE MAOUHOUB · <span id="year">2026</span></span>
+    </div>
+  </footer>
+
+  <!-- ACCESSIBLE FIGURE VIEWER -->
+  <dialog class="md-lightbox" id="md-lightbox"
+          aria-label="Project figure viewer">
+    <div class="md-lightbox-toolbar">
+      <span id="md-lightbox-title">MEDORA FIGURE</span>
+      <button id="md-lightbox-close" type="button"
+              aria-label="Close figure">CLOSE ×</button>
+    </div>
+    <div class="md-lightbox-body">
+      <img id="md-lightbox-image" alt="">
+    </div>
+  </dialog>
+
+</body>
+</html>
+
