@@ -3,706 +3,439 @@
 
 /* ============================================================
    NEXACLOUD — PROJECT DOCUMENTATION
-
-   Theme synchronization
-   Mobile navigation
-   Reading progress
-   Active chapters
-   Scroll reveal
-   Deep links
-   Technical figure galleries
-   Image validation
-   Full-size PNG viewer
-   Previous / next navigation
-   Original PNG access and download
-
-   No external JavaScript dependency.
+   Portfolio theme | Navigation | Reading progress | Figures
+   All figure filenames match the GitHub inventory supplied.
 ============================================================ */
 
 (() => {
-
-  const initialize = () => {
-
+  function initialize() {
     const page = document.querySelector('.nc-page');
     if (!page) return;
 
     const root = document.documentElement;
-
     const reducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     );
-
-    const progressBar = page.querySelector(
-      '#xp-reading-progress'
-    );
-
     const header = page.querySelector('.topbar');
-
-    const chapters = [
-      ...page.querySelectorAll('.xp-chapter[id]')
-    ];
-
-    const navLinks = [
-      ...page.querySelectorAll(
-        '.xp-rail-link, .nc-nav .nav-link'
-      )
-    ];
-
-    const themeToggle = page.querySelector(
-      '#theme-toggle'
-    );
-
-    const menuToggle = page.querySelector(
-      '#menu-toggle'
-    );
-
+    const progressBar = page.querySelector('#xp-reading-progress');
+    const chapters = [...page.querySelectorAll('.xp-chapter[id]')];
+    const navLinks = [...page.querySelectorAll(
+      '.xp-rail-link, .nc-nav .nav-link'
+    )];
+    const themeToggle = page.querySelector('#theme-toggle');
+    const menuToggle = page.querySelector('#menu-toggle');
     const nav = page.querySelector('#nav');
-
     let updateScheduled = false;
 
-    /* ========================================================
-       01 — TECHNICAL FIGURE MANIFEST
-
-       Original filenames from:
-       cloud security devsecops.zip
-
-       Do not rename the source PNG files.
-    ======================================================== */
+    // ========================================================
+    // 01 — FIGURE MANIFEST / EXACT GITHUB FILENAMES
+    // ========================================================
 
     const FIGURES = {
-
       '02': [
-
-        {
-          id: '02-A',
-          title: 'Unified AWS Cloud Architecture',
-          file: 'Arcitecteur.png',
-          caption:
-            'AWS reference architecture illustrating network segmentation, cloud workloads, identity, security monitoring and supporting services.'
-        }
-
+        [
+          '02-A',
+          'Unified AWS Cloud Architecture',
+          '02-a-unified-aws-architecture.png',
+          'AWS reference architecture and network security boundaries.'
+        ]
       ],
 
       '03': [
-
-        {
-          id: '03-A',
-          title: 'IAM Roles and Permissions',
-          file: 'Console AWS IAM – Détails du rôle AppEC2Role.png',
-          caption:
-            'IAM role configuration view illustrating workload identity and attached permission boundaries.'
-        },
-
-        {
-          id: '03-B',
-          title: 'Multi-Factor Authentication',
-          file: 'Console AWS _ MFA configurée pour Nexacloud.png',
-          caption:
-            'AWS authentication configuration illustration showing an MFA enrollment view.'
-        },
-
-        {
-          id: '03-C',
-          title: 'IAM Identity Center Permission Sets',
-          file: 'Ensembles d’autorisations NEXACLOUD IAM.png',
-          caption:
-            'Permission-set configuration illustrating centralized workforce access management.'
-        },
-
-        {
-          id: '03-D',
-          title: 'Service Control Policy',
-          file: 'Éditeur de stratégie SCP AWS annoté.png',
-          caption:
-            'Annotated AWS Organizations policy editor illustrating organizational permission guardrails.'
-        },
-
-        {
-          id: '03-E',
-          title: 'IAM Access Analyzer and Unused Access',
-          file: 'Tableau AWS des accès inutilisés.png',
-          caption:
-            'Access analysis view supporting the review of unused permissions and least-privilege opportunities.'
-        }
-
+        [
+          '03-A',
+          'IAM Roles and Permissions',
+          '03-a-iam-role-policies.png',
+          'AWS IAM role and permission-policy illustration.'
+        ],
+        [
+          '03-B',
+          'Multi-Factor Authentication',
+          '03-b-mfa-configuration.png',
+          'AWS MFA configuration illustration.'
+        ],
+        [
+          '03-C',
+          'IAM Identity Center Permission Sets',
+          '03-c-identity-center-permission-sets.png',
+          'Workforce access and permission-set illustration.'
+        ],
+        [
+          '03-D',
+          'AWS Organizations Service Control Policy',
+          'Éditeur de stratégie SCP AWS annoté.png',
+          'Annotated organizational guardrail policy editor.'
+        ],
+        [
+          '03-E',
+          'IAM Access Analyzer — Unused Access',
+          '03-d-access-analyzer-unused-access.png',
+          'Access analysis and unused-permissions illustration.'
+        ]
       ],
 
       '04': [
-
-        {
-          id: '04-A',
-          title: 'Terraform Infrastructure Deployment',
-          file: 'Déploiement Terraform NEXACLOUD réussi.png',
-          caption:
-            'Terraform deployment illustration showing configuration and command-line execution context.'
-        },
-
-        {
-          id: '04-B',
-          title: 'GitHub Actions Terraform Pipeline',
-          file: 'Exécution réussie du pipeline Terraform AWS.png',
-          caption:
-            'CI/CD pipeline execution view illustrating Terraform workflow stages and job outcomes.'
-        },
-
-        {
-          id: '04-C',
-          title: 'Checkov Infrastructure Security Analysis',
-          file: 'Analyse Checkov Terraform NEXACLOUD.png',
-          caption:
-            'Checkov command-line assessment illustrating Infrastructure as Code security policy checks.'
-        },
-
-        {
-          id: '04-D',
-          title: 'Terraform Security Assessment Overview',
-          file: 'Tableau de sécurité Terraform NEXACLOUD.png',
-          caption:
-            'Security assessment overview showing infrastructure policy findings and review information.'
-        },
-
-        {
-          id: '04-E',
-          title: 'Controlled Deployment Workflow',
-          file: 'Flux d’automatisation et déploiement sécurisé.png',
-          caption:
-            'Engineering workflow showing source control, security scanning, deployment review and blocked execution paths.'
-        }
-
+        [
+          '04-A',
+          'Terraform Infrastructure Deployment',
+          '04-a-terraform-apply.png',
+          'Terraform provisioning and command-line execution illustration.'
+        ],
+        [
+          '04-B',
+          'AWS CodePipeline Execution',
+          '04-b-aws-codepipeline-execution.png',
+          'AWS CodePipeline workflow illustration; not a GitHub Actions execution screenshot.'
+        ],
+        [
+          '04-C',
+          'Checkov IaC Security Scanning',
+          '04-c-checkov-cli.png',
+          'Checkov infrastructure policy-scanning illustration.'
+        ],
+        [
+          '04-D',
+          'Terraform Security Assessment',
+          'Tableau de sécurité Terraform NEXACLOUD.png',
+          'Infrastructure security findings and assessment summary.'
+        ],
+        [
+          '04-E',
+          'Controlled Deployment Workflow',
+          '04-d-secure-deployment-workflow.png',
+          'Source control, review and guarded deployment workflow.'
+        ]
       ],
 
       '05': [
-
-        {
-          id: '05-A',
-          title: 'Prowler Cloud Security Assessment',
-          file: 'Tableau de bord Prowler Cloud NEXACLOUD.png',
-          caption:
-            'Prowler dashboard illustration for cloud configuration checks and security assessment findings.'
-        },
-
-        {
-          id: '05-B',
-          title: 'AWS Security Hub CSPM',
-          file: 'Tableau de bord AWS Security Hub NEXACLOUD.png',
-          caption:
-            'AWS Security Hub CSPM findings overview illustrating cloud security posture visibility.'
-        },
-
-        {
-          id: '05-C',
-          title: 'Amazon Inspector Vulnerability Findings',
-          file: 'Vulnérabilités AWS Inspector de NEXACLOUD.png',
-          caption:
-            'Amazon Inspector findings view illustrating vulnerability identification and workload assessment.'
-        },
-
-        {
-          id: '05-D',
-          title: 'AWS Config Resource Assessment',
-          file: 'Chronologie AWS Config du bucket S3.png',
-          caption:
-            'AWS Config resource timeline illustrating changes and configuration assessment for an S3 bucket.'
-        }
-
+        [
+          '05-A',
+          'Prowler Cloud Assessment',
+          '05-a-prowler-assessment.png',
+          'Cloud Security Posture Management assessment illustration.'
+        ],
+        [
+          '05-B',
+          'AWS Security Hub CSPM',
+          '05-b-security-hub-cspm.png',
+          'Security Hub configuration and finding aggregation view.'
+        ],
+        [
+          '05-C',
+          'Amazon Inspector Findings',
+          '05-c-inspector-findings.png',
+          'Workload vulnerability assessment illustration.'
+        ],
+        [
+          '05-D',
+          'AWS Config Timeline',
+          '05-d-aws-config-timeline.png',
+          'Resource configuration history and assessment illustration.'
+        ]
       ],
 
       '06': [
-
-        {
-          id: '06-A',
-          title: 'AWS KMS Key Management',
-          file: 'Console AWS KMS – Rotation de clé NEXACLOUD.png',
-          caption:
-            'AWS KMS console illustration showing key configuration and rotation settings.'
-        },
-
-        {
-          id: '06-B',
-          title: 'Amazon S3 Data Protection',
-          file: 'Tableau de bord S3 NEXACLOUD sécurisé.png',
-          caption:
-            'S3 storage configuration illustrating encryption, storage security and access protection settings.'
-        },
-
-        {
-          id: '06-C',
-          title: 'AWS Secrets Manager',
-          file: 'Configuration de rotation automatique du secret AWS.png',
-          caption:
-            'Secrets Manager configuration view illustrating a proposed or configured secret rotation mechanism.'
-        },
-
-        {
-          id: '06-D',
-          title: 'Amazon Macie Sensitive Data Discovery',
-          file: 'Console Amazon Macie _ buckets S3 sensibles.png',
-          caption:
-            'Amazon Macie findings view illustrating sensitive-data assessment for S3 resources.'
-        },
-
-        {
-          id: '06-E',
-          title: 'AWS Backup and Recovery',
-          file: 'Console AWS Backup _ tâches de sauvegarde.png',
-          caption:
-            'AWS Backup job overview illustrating backup execution records and recovery-related information.'
-        }
-
+        [
+          '06-A',
+          'AWS KMS Key Rotation',
+          '06-a-kms-key-rotation.png',
+          'Key management and rotation configuration illustration.'
+        ],
+        [
+          '06-B',
+          'Amazon S3 Bucket Protection',
+          '06-b-s3-bucket-protection.png',
+          'S3 storage and access-protection configuration view.'
+        ],
+        [
+          '06-C',
+          'Secrets Manager Rotation',
+          '06-c-secrets-manager-rotation.png',
+          'Secret rotation settings and related controls.'
+        ],
+        [
+          '06-D',
+          'Amazon Macie Sensitive Data',
+          '06-d-macie-sensitive-data.png',
+          'Sensitive-data discovery illustration for S3.'
+        ],
+        [
+          '06-E',
+          'AWS Backup Jobs',
+          '06-e-aws-backup-jobs.png',
+          'Backup job records; restore success requires separate validation.'
+        ]
       ],
 
       '07': [
-
-        {
-          id: '07-A',
-          title: 'Amazon GuardDuty Threat Detection',
-          file: 'Tableau GuardDuty _ Détection de menaces.png',
-          caption:
-            'GuardDuty findings overview illustrating threat detection and prioritization.'
-        },
-
-        {
-          id: '07-B',
-          title: 'Security Finding Investigation',
-          file: 'Investigation d’une menace GuardDuty critique.png',
-          caption:
-            'GuardDuty finding details supporting resource-level analysis and incident triage.'
-        },
-
-        {
-          id: '07-C',
-          title: 'EventBridge Security Event Routing',
-          file: 'Routage sécurisé des événements EventBridge.png',
-          caption:
-            'Amazon EventBridge rule configuration illustrating security-event matching and target routing.'
-        },
-
-        {
-          id: '07-D',
-          title: 'AWS Lambda Automated Remediation',
-          file: 'Remédiation GuardDuty avec AWS Lambda.png',
-          caption:
-            'Lambda remediation workflow illustration showing response function logic and execution context.'
-        },
-
-        {
-          id: '07-E',
-          title: 'CloudWatch Incident Response Logs',
-          file: 'Journal CloudWatch de remédiation Lambda.png',
-          caption:
-            'CloudWatch log illustration supporting analysis of Lambda response activity.'
-        },
-
-        {
-          id: '07-F',
-          title: 'Integrated Cloud Security Response Workflow',
-          file: 'Flux de sécurité AWS automatisé.png',
-          caption:
-            'Engineering workflow connecting AWS security telemetry, findings, event routing and controlled remediation.'
-        }
-
+        [
+          '07-A',
+          'Amazon GuardDuty Findings',
+          '07-a-guardduty-findings.png',
+          'Threat detection and finding overview.'
+        ],
+        [
+          '07-B',
+          'GuardDuty Finding Investigation',
+          '07-b-guardduty-investigation.png',
+          'Cloud security finding investigation view.'
+        ],
+        [
+          '07-C',
+          'EventBridge Security Routing',
+          '07-c-eventbridge-rule.png',
+          'Event routing rule and target configuration illustration.'
+        ],
+        [
+          '07-D',
+          'Lambda Remediation Workflow',
+          '07-d-lambda-remediation.png',
+          'Serverless incident response implementation illustration.'
+        ],
+        [
+          '07-E',
+          'CloudWatch Response Logs',
+          '07-e-cloudwatch-response-logs.png',
+          'CloudWatch logging and response trace illustration.'
+        ],
+        [
+          '07-F',
+          'Integrated Security Response',
+          '07-f-security-response-workflow.png',
+          'Detection, event routing, remediation and logging workflow.'
+        ]
       ]
-
     };
 
-    /* ========================================================
-       02 — FIGURE PATHS AND HTML ESCAPING
-    ======================================================== */
+    // ========================================================
+    // 02 — IMAGE PATH AND HTML SAFETY
+    // ========================================================
 
-    const figureDirectory =
-      '../assets/img/projects/nexacloud/';
+    const basePath = '../assets/img/projects/nexacloud/';
 
-    function figurePath(filename) {
-      return figureDirectory +
-        encodeURIComponent(filename);
-    }
+    const imageURL = filename =>
+      basePath + encodeURIComponent(filename);
 
-    function escapeHTML(value) {
+    const escapeHTML = value =>
+      String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
 
-      return String(value).replace(
-        /[&<>"']/g,
-        character => ({
-          '&': '&amp;',
-          '<': '&lt;',
-          '>': '&gt;',
-          '"': '&quot;',
-          "'": '&#39;'
-        })[character]
+    // ========================================================
+    // 03 — INSERT FIGURES INTO CHAPTERS
+    // ========================================================
+
+    for (const [chapter, items] of Object.entries(FIGURES)) {
+      const gallery = page.querySelector(
+        `#nc-gallery-${chapter}`
       );
 
-    }
-
-    /* ========================================================
-       03 — RENDER TECHNICAL FIGURES
-    ======================================================== */
-
-    function renderFigures() {
-
-      for (const [chapter, items] of
-        Object.entries(FIGURES)) {
-
-        const gallery = page.querySelector(
-          `#nc-gallery-${chapter}`
+      if (!gallery) {
+        console.warn(
+          '[NEXACLOUD] Missing gallery:',
+          chapter
         );
-
-        if (!gallery) {
-          console.warn(
-            '[NEXACLOUD] Missing gallery:',
-            chapter
-          );
-          continue;
-        }
-
-        const fragment = document.createDocumentFragment();
-
-        for (const item of items) {
-
-          const source = figurePath(item.file);
-
-          const figure = document.createElement(
-            'figure'
-          );
-
-          figure.className =
-            'xp-overview-figure nc-figure';
-
-          figure.id =
-            'nc-figure-' +
-            item.id.toLowerCase();
-
-          figure.dataset.figureId = item.id;
-          figure.dataset.figureTitle = item.title;
-          figure.dataset.figureFilename = item.file;
-
-          figure.innerHTML = `
-            <div class="xp-figure-heading">
-
-              <div>
-                <span>
-                  FIGURE ${escapeHTML(item.id)}
-                  / TECHNICAL DOCUMENTATION
-                </span>
-
-                <h3>
-                  ${escapeHTML(item.title)}
-                </h3>
-              </div>
-
-              <a
-                class="xp-figure-open"
-                href="${source}"
-                target="_blank"
-                rel="noopener noreferrer">
-                VIEW FULL SIZE ↗
-              </a>
-
-            </div>
-
-            <a
-              class="xp-figure-image-link nc-image-link"
-              href="${source}"
-              aria-label="View ${escapeHTML(item.title)} in full size">
-
-              <img
-                src="${source}"
-                alt="${escapeHTML(item.title)}"
-                loading="lazy"
-                decoding="async">
-
-            </a>
-
-            <figcaption>
-              Figure ${escapeHTML(item.id)}.
-              ${escapeHTML(item.caption)}
-            </figcaption>
-          `;
-
-          fragment.appendChild(figure);
-
-        }
-
-        gallery.appendChild(fragment);
-
+        continue;
       }
 
+      const fragment = document.createDocumentFragment();
+
+      for (const [id, title, filename, caption] of items) {
+        const source = imageURL(filename);
+        const figure = document.createElement('figure');
+
+        figure.className = 'xp-overview-figure nc-figure';
+        figure.id = `nc-figure-${id.toLowerCase()}`;
+        figure.dataset.figureId = id;
+        figure.dataset.figureTitle = title;
+        figure.dataset.figureFilename = filename;
+
+        figure.innerHTML = `
+          <div class="xp-figure-heading">
+            <div>
+              <span>
+                FIGURE ${escapeHTML(id)}
+                / TECHNICAL DOCUMENTATION
+              </span>
+              <h3>${escapeHTML(title)}</h3>
+            </div>
+
+            <a class="xp-figure-open"
+               href="${source}"
+               target="_blank"
+               rel="noopener noreferrer">
+              VIEW FULL SIZE ↗
+            </a>
+          </div>
+
+          <a class="xp-figure-image-link nc-image-link"
+             href="${source}"
+             aria-label="View ${escapeHTML(title)} in full size">
+
+            <img src="${source}"
+                 alt="${escapeHTML(title)}"
+                 loading="lazy"
+                 decoding="async">
+          </a>
+
+          <figcaption>
+            Figure ${escapeHTML(id)}.
+            ${escapeHTML(caption)}
+          </figcaption>
+        `;
+
+        fragment.appendChild(figure);
+      }
+
+      gallery.replaceChildren(fragment);
     }
 
-    renderFigures();
-
-    /* ========================================================
-       04 — PORTFOLIO THEME SYNCHRONIZATION
-    ======================================================== */
+    // ========================================================
+    // 04 — PORTFOLIO THEME SYNCHRONIZATION
+    // ========================================================
 
     const themeKey = 'amine-portfolio-theme';
-
     const themeMeta = document.querySelector(
       'meta[name="theme-color"]'
     );
 
     try {
+      const saved = localStorage.getItem(themeKey);
 
-      const savedTheme =
-        window.localStorage.getItem(themeKey);
-
-      if (
-        savedTheme === 'dark' ||
-        savedTheme === 'light'
-      ) {
-        root.dataset.theme = savedTheme;
+      if (saved === 'dark' || saved === 'light') {
+        root.dataset.theme = saved;
       }
-
-    } catch (_) {
-      // Storage may be disabled.
-    }
+    } catch (_) {}
 
     function updateThemeLabel() {
+      const dark = root.dataset.theme !== 'light';
 
-      const dark =
-        root.dataset.theme !== 'light';
-
-      if (themeToggle) {
-
-        themeToggle.setAttribute(
-          'aria-label',
-          dark
-            ? 'Switch to light mode'
-            : 'Switch to dark mode'
-        );
-
-        themeToggle.title =
-          dark
-            ? 'Switch to light mode'
-            : 'Switch to dark mode';
-
-      }
+      themeToggle?.setAttribute(
+        'aria-label',
+        dark ? 'Switch to light mode' : 'Switch to dark mode'
+      );
 
       if (themeMeta) {
-
-        themeMeta.setAttribute(
-          'content',
-          dark ? '#090c0f' : '#f3f5ef'
-        );
-
+        themeMeta.content = dark ? '#090c0f' : '#f3f5ef';
       }
-
     }
 
     updateThemeLabel();
 
-    themeToggle?.addEventListener(
-      'click',
-      () => {
+    themeToggle?.addEventListener('click', () => {
+      root.dataset.theme =
+        root.dataset.theme === 'light' ? 'dark' : 'light';
 
-        root.dataset.theme =
-          root.dataset.theme === 'light'
-            ? 'dark'
-            : 'light';
+      try {
+        localStorage.setItem(themeKey, root.dataset.theme);
+      } catch (_) {}
 
-        try {
+      updateThemeLabel();
+    });
 
-          window.localStorage.setItem(
-            themeKey,
-            root.dataset.theme
-          );
-
-        } catch (_) {}
-
-        updateThemeLabel();
-
-      }
-    );
-
-    /* ========================================================
-       05 — MOBILE NAVIGATION
-    ======================================================== */
+    // ========================================================
+    // 05 — MOBILE NAVIGATION
+    // ========================================================
 
     function setMenuOpen(open) {
-
       if (!nav || !menuToggle) return;
 
       nav.classList.toggle('open', open);
 
-      menuToggle.setAttribute(
-        'aria-expanded',
-        String(open)
-      );
+      menuToggle.setAttribute('aria-expanded', String(open));
 
       menuToggle.setAttribute(
         'aria-label',
-        open
-          ? 'Close navigation menu'
-          : 'Open navigation menu'
+        open ? 'Close navigation menu' : 'Open navigation menu'
       );
-
     }
 
-    menuToggle?.addEventListener(
-      'click',
-      () => {
-        setMenuOpen(
-          !nav?.classList.contains('open')
-        );
+    menuToggle?.addEventListener('click', () => {
+      setMenuOpen(!nav?.classList.contains('open'));
+    });
+
+    nav?.querySelectorAll('a[href]').forEach(link => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
       }
-    );
+    });
 
-    nav?.querySelectorAll('a[href]')
-      .forEach(link => {
+    // ========================================================
+    // 06 — READING PROGRESS AND CHAPTER NAVIGATION
+    // ========================================================
 
-        link.addEventListener(
-          'click',
-          () => setMenuOpen(false)
-        );
-
-      });
-
-    window.addEventListener(
-      'keydown',
-      event => {
-
-        if (event.key === 'Escape') {
-          setMenuOpen(false);
-        }
-
-      }
-    );
-
-    /* ========================================================
-       06 — READING PROGRESS
-    ======================================================== */
-
-    function updateReadingProgress() {
-
-      if (!progressBar) return;
+    function updatePageState() {
+      updateScheduled = false;
 
       const distance = Math.max(
         0,
         root.scrollHeight - root.clientHeight
       );
 
-      const progress = distance > 0
-        ? Math.min(
-            1,
-            Math.max(
-              0,
-              window.scrollY / distance
-            )
-          )
+      const progress = distance
+        ? Math.min(1, Math.max(0, window.scrollY / distance))
         : 0;
 
-      progressBar.style.transform =
-        `scaleX(${progress})`;
-
-    }
-
-    /* ========================================================
-       07 — ACTIVE CHAPTER
-    ======================================================== */
-
-    function updateActiveChapter() {
-
-      if (!chapters.length) return;
-
-      const headerOffset =
-        (header?.getBoundingClientRect().height || 84)
-        + 24;
+      if (progressBar) {
+        progressBar.style.transform = `scaleX(${progress})`;
+      }
 
       const threshold = Math.max(
-        headerOffset,
-        Math.min(
-          190,
-          window.innerHeight * 0.24
-        )
+        (header?.getBoundingClientRect().height || 84) + 24,
+        Math.min(190, window.innerHeight * 0.24)
       );
 
-      let activeId = chapters[0].id;
+      let activeId = chapters[0]?.id;
 
       for (const chapter of chapters) {
-
-        const position =
-          chapter.getBoundingClientRect();
-
-        if (position.top <= threshold) {
+        if (chapter.getBoundingClientRect().top <= threshold) {
           activeId = chapter.id;
         } else {
           break;
         }
-
       }
 
       if (
+        chapters.length &&
         window.innerHeight + window.scrollY >=
-        root.scrollHeight - 3
+          root.scrollHeight - 3
       ) {
-        activeId =
-          chapters[chapters.length - 1].id;
+        activeId = chapters[chapters.length - 1].id;
       }
 
       for (const link of navLinks) {
+        const current =
+          link.getAttribute('href') === `#${activeId}`;
 
-        const active =
-          link.getAttribute('href') ===
-          `#${activeId}`;
-
-        if (
-          link.classList.contains(
-            'xp-rail-link'
-          )
-        ) {
-          link.classList.toggle(
-            'is-current',
-            active
-          );
+        if (link.classList.contains('xp-rail-link')) {
+          link.classList.toggle('is-current', current);
         }
 
-        if (
-          link.classList.contains(
-            'nav-link'
-          )
-        ) {
-          link.classList.toggle(
-            'active',
-            active
-          );
+        if (link.classList.contains('nav-link')) {
+          link.classList.toggle('active', current);
         }
 
-        if (active) {
-
-          link.setAttribute(
-            'aria-current',
-            'location'
-          );
-
+        if (current) {
+          link.setAttribute('aria-current', 'location');
         } else {
-
-          link.removeAttribute(
-            'aria-current'
-          );
-
+          link.removeAttribute('aria-current');
         }
-
       }
-
-    }
-
-    function updatePageState() {
-
-      updateScheduled = false;
-
-      updateReadingProgress();
-      updateActiveChapter();
-
     }
 
     function schedulePageUpdate() {
-
       if (updateScheduled) return;
 
       updateScheduled = true;
-
-      window.requestAnimationFrame(
-        updatePageState
-      );
-
+      window.requestAnimationFrame(updatePageState);
     }
 
     window.addEventListener(
@@ -711,54 +444,33 @@
       { passive: true }
     );
 
-    window.addEventListener(
-      'resize',
-      schedulePageUpdate
-    );
+    window.addEventListener('resize', schedulePageUpdate);
+    window.addEventListener('pageshow', schedulePageUpdate);
 
-    window.addEventListener(
-      'pageshow',
-      schedulePageUpdate
-    );
-
-    /* ========================================================
-       08 — ACCESSIBLE SCROLL REVEAL
-    ======================================================== */
+    // ========================================================
+    // 07 — SCROLL REVEAL
+    // ========================================================
 
     const revealElements = [
-      ...page.querySelectorAll(
-        '.xp-reveal'
-      )
+      ...page.querySelectorAll('.xp-reveal')
     ];
 
-    let observer = null;
+    let observer;
 
     if (
       !reducedMotion.matches &&
       'IntersectionObserver' in window
     ) {
-
       root.classList.add('xp-js');
 
       observer = new IntersectionObserver(
         entries => {
-
           for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
 
-            if (!entry.isIntersecting) {
-              continue;
-            }
-
-            entry.target.classList.add(
-              'is-visible'
-            );
-
-            observer.unobserve(
-              entry.target
-            );
-
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
           }
-
         },
         {
           threshold: 0,
@@ -769,84 +481,57 @@
       revealElements.forEach(element => {
         observer.observe(element);
       });
-
     } else {
+      revealElements.forEach(element => {
+        element.classList.add('is-visible');
+      });
+    }
+
+    reducedMotion.addEventListener?.('change', event => {
+      if (!event.matches) return;
+
+      observer?.disconnect();
+      root.classList.remove('xp-js');
 
       revealElements.forEach(element => {
         element.classList.add('is-visible');
       });
+    });
 
-    }
-
-    reducedMotion.addEventListener?.(
-      'change',
-      event => {
-
-        if (!event.matches) return;
-
-        observer?.disconnect();
-
-        root.classList.remove('xp-js');
-
-        revealElements.forEach(element => {
-          element.classList.add(
-            'is-visible'
-          );
-        });
-
-      }
-    );
-
-    /* ========================================================
-       09 — DEEP LINK NAVIGATION
-    ======================================================== */
+    // ========================================================
+    // 08 — DEEP LINKS
+    // ========================================================
 
     function getHashTarget() {
-
-      const raw =
-        window.location.hash.slice(1);
-
-      if (!raw) return null;
+      const hash = window.location.hash.slice(1);
+      if (!hash) return null;
 
       try {
-
         return document.getElementById(
-          decodeURIComponent(raw)
+          decodeURIComponent(hash)
         );
-
       } catch (_) {
         return null;
       }
-
     }
 
-    function revealHashTarget(target) {
-
-      const chapter =
-        target.closest('.xp-chapter');
-
-      chapter?.classList.add(
-        'is-visible'
-      );
+    function revealTarget(target) {
+      target
+        .closest('.xp-chapter')
+        ?.classList.add('is-visible');
 
       let details = target.matches('details')
         ? target
         : target.closest('details');
 
       while (details) {
-
         details.open = true;
 
-        details =
-          details.parentElement
-            ?.closest('details');
-
+        details = details.parentElement?.closest('details');
       }
-
     }
 
-    function activateHash(shouldScroll) {
-
+    function activateHash(scroll = true) {
       const target = getHashTarget();
 
       if (!target || !page.contains(target)) {
@@ -854,279 +539,138 @@
         return;
       }
 
-      revealHashTarget(target);
+      revealTarget(target);
 
-      if (shouldScroll) {
-
+      if (scroll) {
         window.requestAnimationFrame(() => {
-
           target.scrollIntoView({
             behavior: 'auto',
             block: 'start'
           });
 
           schedulePageUpdate();
-
         });
-
       } else {
         schedulePageUpdate();
       }
-
     }
 
-    page.addEventListener(
-      'click',
-      event => {
+    page.addEventListener('click', event => {
+      if (!(event.target instanceof Element)) return;
 
-        if (!(event.target instanceof Element)) {
-          return;
-        }
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
 
-        const link =
-          event.target.closest('a[href^="#"]');
+      const id = link.getAttribute('href')?.slice(1);
+      if (!id) return;
 
-        if (!link || !page.contains(link)) {
-          return;
-        }
+      try {
+        const target = document.getElementById(
+          decodeURIComponent(id)
+        );
 
-        const href =
-          link.getAttribute('href');
+        if (target) revealTarget(target);
+      } catch (_) {}
+    });
 
-        if (!href || href === '#') {
-          return;
-        }
+    window.addEventListener('hashchange', () => activateHash());
+    window.addEventListener('popstate', () => activateHash());
 
-        let target;
+    // ========================================================
+    // 09 — MISSING IMAGE VALIDATION
+    // ========================================================
 
-        try {
-
-          target = document.getElementById(
-            decodeURIComponent(
-              href.slice(1)
-            )
-          );
-
-        } catch (_) {
-          return;
-        }
-
-        if (target) {
-          revealHashTarget(target);
-        }
-
-      }
-    );
-
-    window.addEventListener(
-      'hashchange',
-      () => activateHash(true)
-    );
-
-    window.addEventListener(
-      'popstate',
-      () => activateHash(true)
-    );
-
-    /* ========================================================
-       10 — TECHNICAL IMAGE VALIDATION
-    ======================================================== */
-
-    const projectImages = [
-      ...page.querySelectorAll(
-        '.nc-figure img, .nc-cover img'
-      )
-    ];
-
-    function markImageMissing(img) {
-
-      if (img.dataset.missing === 'true') {
-        return;
-      }
+    function markMissing(img) {
+      if (img.dataset.missing === 'true') return;
 
       img.dataset.missing = 'true';
 
-      const path =
-        img.getAttribute('src') ||
-        'Unknown PNG image';
-
       const link = img.closest('a');
-
-      const holder =
-        link || img.parentElement;
+      const holder = link || img.parentElement;
 
       if (!holder) return;
 
       img.hidden = true;
       img.style.display = 'none';
 
-      if (link) {
+      link?.removeAttribute('href');
+      link?.removeAttribute('target');
 
-        link.removeAttribute('href');
-        link.removeAttribute('target');
+      link?.setAttribute('aria-disabled', 'true');
+      link?.classList.add('nc-image-unavailable');
 
-        link.classList.add(
-          'nc-image-unavailable'
-        );
+      const error = document.createElement('div');
+      error.className = 'nc-image-error';
+      error.setAttribute('role', 'status');
 
-        link.setAttribute(
-          'aria-disabled',
-          'true'
-        );
+      error.textContent =
+        `Figure unavailable: ${img.getAttribute('src')}. ` +
+        'Check GitHub filename and path.';
 
-      }
+      holder.appendChild(error);
 
-      const message =
-        document.createElement('div');
-
-      message.className =
-        'nc-image-error';
-
-      message.setAttribute(
-        'role',
-        'status'
-      );
-
-      message.textContent =
-        `Figure unavailable: ${path}. ` +
-        'Check the exact PNG filename and repository path.';
-
-      holder.appendChild(message);
-
-      const figure = img.closest('figure');
-
-      figure?.querySelectorAll(
-        '.xp-figure-open'
-      ).forEach(fullLink => {
-
-        fullLink.removeAttribute('href');
-        fullLink.removeAttribute('target');
-
-        fullLink.setAttribute(
-          'aria-disabled',
-          'true'
-        );
-
-        fullLink.classList.add(
-          'nc-image-unavailable'
-        );
-
-      });
+      img
+        .closest('figure')
+        ?.querySelectorAll('.xp-figure-open')
+        .forEach(full => {
+          full.removeAttribute('href');
+          full.removeAttribute('target');
+          full.setAttribute('aria-disabled', 'true');
+          full.classList.add('nc-image-unavailable');
+        });
 
       console.warn(
-        '[NEXACLOUD] Missing PNG:',
-        path
+        '[NEXACLOUD] Image not found:',
+        img.src
       );
 
       schedulePageUpdate();
-
     }
 
-    for (const img of projectImages) {
-
+    page.querySelectorAll(
+      '.nc-figure img, .nc-cover img'
+    ).forEach(img => {
       img.addEventListener(
         'error',
-        () => markImageMissing(img),
+        () => markMissing(img),
         { once: true }
       );
 
-      img.addEventListener(
-        'load',
-        schedulePageUpdate
-      );
+      img.addEventListener('load', schedulePageUpdate);
 
-      if (
-        img.complete &&
-        img.naturalWidth === 0
-      ) {
-        markImageMissing(img);
+      if (img.complete && !img.naturalWidth) {
+        markMissing(img);
       }
+    });
 
-    }
+    // ========================================================
+    // 10 — FULL-SIZE FIGURE VIEWER
+    // ========================================================
 
-    /* ========================================================
-       11 — FULL-SIZE PNG VIEWER
-    ======================================================== */
+    const dialog = page.querySelector('#nc-lightbox');
+    const viewerImage = page.querySelector('#nc-lightbox-image');
+    const viewerTitle = page.querySelector('#nc-lightbox-title');
+    const counter = page.querySelector('#nc-lightbox-count');
+    const original = page.querySelector('#nc-open-original');
+    const download = page.querySelector('#nc-download');
 
-    const dialog =
-      page.querySelector('#nc-lightbox');
-
-    const viewerImage =
-      page.querySelector(
-        '#nc-lightbox-image'
-      );
-
-    const viewerTitle =
-      page.querySelector(
-        '#nc-lightbox-title'
-      );
-
-    const viewerCount =
-      page.querySelector(
-        '#nc-lightbox-count'
-      );
-
-    const previousButton =
-      page.querySelector(
-        '#nc-previous'
-      );
-
-    const nextButton =
-      page.querySelector(
-        '#nc-next'
-      );
-
-    const closeButton =
-      page.querySelector(
-        '#nc-lightbox-close'
-      );
-
-    const originalLink =
-      page.querySelector(
-        '#nc-open-original'
-      );
-
-    const downloadLink =
-      page.querySelector(
-        '#nc-download'
-      );
-
-    const figureElements = [
-      ...page.querySelectorAll(
-        '.nc-figure'
-      )
+    const figures = [
+      ...page.querySelectorAll('.nc-figure')
     ];
 
-    let currentFigure = 0;
+    let currentIndex = 0;
     let previousFocus = null;
 
-    function figureAvailable(figure) {
+    const availableFigures = () =>
+      figures.filter(figure => {
+        const img = figure.querySelector('.nc-image-link img');
 
-      const img = figure?.querySelector(
-        '.nc-image-link img'
-      );
+        return img &&
+          img.dataset.missing !== 'true' &&
+          !(img.complete && !img.naturalWidth);
+      });
 
-      return Boolean(
-        img &&
-        img.dataset.missing !== 'true' &&
-        !(
-          img.complete &&
-          img.naturalWidth === 0
-        )
-      );
-
-    }
-
-    function availableFigures() {
-
-      return figureElements.filter(
-        figureAvailable
-      );
-
-    }
-
-    function displayFigure(index) {
-
+    function showFigure(index) {
       const available = availableFigures();
 
       if (
@@ -1137,257 +681,151 @@
         return;
       }
 
-      currentFigure =
-        ((index % available.length) +
-          available.length) %
+      currentIndex =
+        ((index % available.length) + available.length) %
         available.length;
 
-      const figure =
-        available[currentFigure];
-
-      const image =
-        figure.querySelector(
-          '.nc-image-link img'
-        );
-
-      const source =
-        image.currentSrc || image.src;
-
-      const title =
-        figure.dataset.figureTitle ||
-        'Technical Figure';
+      const figure = available[currentIndex];
+      const img = figure.querySelector('img');
+      const source = img.currentSrc || img.src;
 
       viewerImage.src = source;
-      viewerImage.alt = title;
+      viewerImage.alt = img.alt;
 
       viewerTitle.textContent =
-        `FIGURE ${figure.dataset.figureId} — ${title}`;
+        `FIGURE ${figure.dataset.figureId} — ` +
+        figure.dataset.figureTitle;
 
-      if (viewerCount) {
-
-        viewerCount.textContent =
-          `${currentFigure + 1} / ${available.length}`;
-
+      if (counter) {
+        counter.textContent =
+          `${currentIndex + 1} / ${available.length}`;
       }
 
-      if (originalLink) {
-        originalLink.href = source;
+      if (original) {
+        original.href = source;
       }
 
-      if (downloadLink) {
-
-        downloadLink.href = source;
-
-        downloadLink.download =
+      if (download) {
+        download.href = source;
+        download.download =
           figure.dataset.figureFilename ||
-          'nexacloud-figure.png';
-
+          'nexacloud.png';
       }
-
     }
 
-    function openFigure(figure) {
+    page.addEventListener('click', event => {
+      if (!(event.target instanceof Element)) return;
+
+      const link = event.target.closest(
+        '.nc-figure .nc-image-link'
+      );
+
+      if (!link) return;
+
+      const figure = link.closest('.nc-figure');
 
       if (
+        !figure ||
         !dialog ||
-        typeof dialog.showModal !== 'function' ||
-        !figureAvailable(figure)
+        typeof dialog.showModal !== 'function'
       ) {
-        return false;
+        return;
       }
 
-      const available =
-        availableFigures();
+      const index = availableFigures().indexOf(figure);
+      if (index < 0) return;
 
-      const index =
-        available.indexOf(figure);
+      event.preventDefault();
 
-      if (index < 0) return false;
-
-      previousFocus =
-        document.activeElement;
-
-      displayFigure(index);
+      previousFocus = document.activeElement;
+      showFigure(index);
 
       if (!dialog.open) {
         dialog.showModal();
       }
 
-      document.body.classList.add(
-        'nc-lightbox-open'
-      );
+      document.body.classList.add('nc-lightbox-open');
 
-      closeButton?.focus();
+      page.querySelector('#nc-lightbox-close')?.focus();
+    });
 
-      return true;
-
-    }
-
-    page.addEventListener(
+    page.querySelector('#nc-previous')?.addEventListener(
       'click',
-      event => {
-
-        if (!(event.target instanceof Element)) {
-          return;
-        }
-
-        const link =
-          event.target.closest(
-            '.nc-figure .nc-image-link'
-          );
-
-        if (!link) return;
-
-        const figure =
-          link.closest('.nc-figure');
-
-        if (!figure) return;
-
-        if (openFigure(figure)) {
-          event.preventDefault();
-        }
-
-      }
+      () => showFigure(currentIndex - 1)
     );
 
-    previousButton?.addEventListener(
+    page.querySelector('#nc-next')?.addEventListener(
       'click',
-      () => displayFigure(
-        currentFigure - 1
-      )
+      () => showFigure(currentIndex + 1)
     );
 
-    nextButton?.addEventListener(
-      'click',
-      () => displayFigure(
-        currentFigure + 1
-      )
-    );
-
-    closeButton?.addEventListener(
+    page.querySelector('#nc-lightbox-close')?.addEventListener(
       'click',
       () => dialog?.close()
     );
 
-    dialog?.addEventListener(
-      'click',
-      event => {
-
-        // Native dialog backdrop click.
-        if (event.target === dialog) {
-          dialog.close();
-        }
-
+    dialog?.addEventListener('click', event => {
+      if (event.target === dialog) {
+        dialog.close();
       }
-    );
+    });
 
-    dialog?.addEventListener(
-      'close',
-      () => {
+    dialog?.addEventListener('close', () => {
+      document.body.classList.remove('nc-lightbox-open');
 
-        document.body.classList.remove(
-          'nc-lightbox-open'
-        );
+      viewerImage?.removeAttribute('src');
+      previousFocus?.focus?.();
+    });
 
-        viewerImage?.removeAttribute(
-          'src'
-        );
+    window.addEventListener('keydown', event => {
+      if (!dialog?.open) return;
 
-        previousFocus?.focus?.();
-
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showFigure(currentIndex - 1);
       }
-    );
 
-    window.addEventListener(
-      'keydown',
-      event => {
-
-        if (!dialog?.open) return;
-
-        if (event.key === 'ArrowLeft') {
-
-          event.preventDefault();
-          displayFigure(currentFigure - 1);
-
-        }
-
-        if (event.key === 'ArrowRight') {
-
-          event.preventDefault();
-          displayFigure(currentFigure + 1);
-
-        }
-
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showFigure(currentIndex + 1);
       }
-    );
+    });
 
-    /* ========================================================
-       12 — IMAGE SIZE AND DOCUMENT REFRESH
-    ======================================================== */
+    // ========================================================
+    // 11 — INITIALIZATION
+    // ========================================================
+
+    const year = page.querySelector('#year');
+
+    if (year) {
+      year.textContent = String(new Date().getFullYear());
+    }
 
     page.addEventListener(
       'toggle',
-      event => {
-
-        if (
-          event.target instanceof Element &&
-          event.target.matches('details')
-        ) {
-          schedulePageUpdate();
-        }
-
-      },
+      schedulePageUpdate,
       true
     );
-
-    /* ========================================================
-       13 — FOOTER YEAR
-    ======================================================== */
-
-    const yearElement =
-      page.querySelector('#year');
-
-    if (yearElement) {
-
-      yearElement.textContent =
-        String(new Date().getFullYear());
-
-    }
-
-    /* ========================================================
-       14 — INITIAL STATE
-    ======================================================== */
 
     activateHash(false);
     schedulePageUpdate();
 
     window.addEventListener(
       'load',
-      () => {
-
-        activateHash(true);
-        schedulePageUpdate();
-
-      },
+      () => activateHash(true),
       { once: true }
     );
-
-  };
+  }
 
   if (document.readyState === 'loading') {
-
     document.addEventListener(
       'DOMContentLoaded',
       initialize,
       { once: true }
     );
-
   } else {
-
     initialize();
-
   }
-
 })();
 
 /* ============================================================
