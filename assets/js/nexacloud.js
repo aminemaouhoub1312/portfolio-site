@@ -1,8 +1,22 @@
+
 'use strict';
 
 /* ============================================================
    NEXACLOUD — PROJECT DOCUMENTATION
-   Amine Maouhoub
+
+   Theme synchronization
+   Mobile navigation
+   Reading progress
+   Active chapters
+   Scroll reveal
+   Deep links
+   Technical figure galleries
+   Image validation
+   Full-size PNG viewer
+   Previous / next navigation
+   Original PNG access and download
+
+   No external JavaScript dependency.
 ============================================================ */
 
 (() => {
@@ -34,32 +48,28 @@
       )
     ];
 
-    const themeToggle = page.querySelector('#theme-toggle');
-    const menuToggle = page.querySelector('#menu-toggle');
+    const themeToggle = page.querySelector(
+      '#theme-toggle'
+    );
+
+    const menuToggle = page.querySelector(
+      '#menu-toggle'
+    );
+
     const nav = page.querySelector('#nav');
 
     let updateScheduled = false;
 
     /* ========================================================
-       01 — IMAGE DIRECTORY
-    ======================================================== */
+       01 — TECHNICAL FIGURE MANIFEST
 
-    const figureDirectory =
-      '../assets/img/projects/nexacloud/';
+       Original filenames from:
+       cloud security devsecops.zip
 
-    function figurePath(filename) {
-      return figureDirectory + encodeURIComponent(filename);
-    }
-
-    /* ========================================================
-       02 — TECHNICAL FIGURE MANIFEST
+       Do not rename the source PNG files.
     ======================================================== */
 
     const FIGURES = {
-
-      /* ----------------------------------------------------
-         CHAPTER 02 — SECURE AWS CLOUD ARCHITECTURE
-      ---------------------------------------------------- */
 
       '02': [
 
@@ -72,10 +82,6 @@
         }
 
       ],
-
-      /* ----------------------------------------------------
-         CHAPTER 03 — CLOUD IDENTITY AND ACCESS SECURITY
-      ---------------------------------------------------- */
 
       '03': [
 
@@ -121,10 +127,6 @@
 
       ],
 
-      /* ----------------------------------------------------
-         CHAPTER 04 — DEVSECOPS AND INFRASTRUCTURE AS CODE
-      ---------------------------------------------------- */
-
       '04': [
 
         {
@@ -169,10 +171,6 @@
 
       ],
 
-      /* ----------------------------------------------------
-         CHAPTER 05 — CSPM AND WORKLOAD PROTECTION
-      ---------------------------------------------------- */
-
       '05': [
 
         {
@@ -208,10 +206,6 @@
         }
 
       ],
-
-      /* ----------------------------------------------------
-         CHAPTER 06 — CLOUD DATA SECURITY
-      ---------------------------------------------------- */
 
       '06': [
 
@@ -256,10 +250,6 @@
         }
 
       ],
-
-      /* ----------------------------------------------------
-         CHAPTER 07 — CLOUD THREAT DETECTION AND RESPONSE
-      ---------------------------------------------------- */
 
       '07': [
 
@@ -316,8 +306,16 @@
     };
 
     /* ========================================================
-       03 — HTML ESCAPING
+       02 — FIGURE PATHS AND HTML ESCAPING
     ======================================================== */
+
+    const figureDirectory =
+      '../assets/img/projects/nexacloud/';
+
+    function figurePath(filename) {
+      return figureDirectory +
+        encodeURIComponent(filename);
+    }
 
     function escapeHTML(value) {
 
@@ -335,52 +333,51 @@
     }
 
     /* ========================================================
-       04 — RENDER TECHNICAL FIGURES
+       03 — RENDER TECHNICAL FIGURES
     ======================================================== */
 
     function renderFigures() {
 
-      for (const [chapter, items] of Object.entries(FIGURES)) {
+      for (const [chapter, items] of
+        Object.entries(FIGURES)) {
 
         const gallery = page.querySelector(
           `#nc-gallery-${chapter}`
         );
 
         if (!gallery) {
-
           console.warn(
             '[NEXACLOUD] Missing gallery:',
             chapter
           );
-
           continue;
-
         }
 
         const fragment = document.createDocumentFragment();
 
         for (const item of items) {
 
-          const source = escapeHTML(figurePath(item.file));
+          const source = figurePath(item.file);
 
-          const figure = document.createElement('figure');
+          const figure = document.createElement(
+            'figure'
+          );
 
           figure.className =
             'xp-overview-figure nc-figure';
 
           figure.id =
-            'nc-figure-' + item.id.toLowerCase();
+            'nc-figure-' +
+            item.id.toLowerCase();
 
           figure.dataset.figureId = item.id;
           figure.dataset.figureTitle = item.title;
           figure.dataset.figureFilename = item.file;
 
           figure.innerHTML = `
-
             <div class="xp-figure-heading">
 
               <div>
-
                 <span>
                   FIGURE ${escapeHTML(item.id)}
                   / TECHNICAL DOCUMENTATION
@@ -389,7 +386,6 @@
                 <h3>
                   ${escapeHTML(item.title)}
                 </h3>
-
               </div>
 
               <a
@@ -397,9 +393,7 @@
                 href="${source}"
                 target="_blank"
                 rel="noopener noreferrer">
-
                 VIEW FULL SIZE ↗
-
               </a>
 
             </div>
@@ -418,12 +412,9 @@
             </a>
 
             <figcaption>
-
               Figure ${escapeHTML(item.id)}.
               ${escapeHTML(item.caption)}
-
             </figcaption>
-
           `;
 
           fragment.appendChild(figure);
@@ -439,7 +430,7 @@
     renderFigures();
 
     /* ========================================================
-       05 — PORTFOLIO THEME SYNCHRONIZATION
+       04 — PORTFOLIO THEME SYNCHRONIZATION
     ======================================================== */
 
     const themeKey = 'amine-portfolio-theme';
@@ -457,16 +448,17 @@
         savedTheme === 'dark' ||
         savedTheme === 'light'
       ) {
-
         root.dataset.theme = savedTheme;
-
       }
 
-    } catch (_) {}
+    } catch (_) {
+      // Storage may be disabled.
+    }
 
     function updateThemeLabel() {
 
-      const dark = root.dataset.theme !== 'light';
+      const dark =
+        root.dataset.theme !== 'light';
 
       if (themeToggle) {
 
@@ -497,28 +489,31 @@
 
     updateThemeLabel();
 
-    themeToggle?.addEventListener('click', () => {
+    themeToggle?.addEventListener(
+      'click',
+      () => {
 
-      root.dataset.theme =
-        root.dataset.theme === 'light'
-          ? 'dark'
-          : 'light';
+        root.dataset.theme =
+          root.dataset.theme === 'light'
+            ? 'dark'
+            : 'light';
 
-      try {
+        try {
 
-        window.localStorage.setItem(
-          themeKey,
-          root.dataset.theme
-        );
+          window.localStorage.setItem(
+            themeKey,
+            root.dataset.theme
+          );
 
-      } catch (_) {}
+        } catch (_) {}
 
-      updateThemeLabel();
+        updateThemeLabel();
 
-    });
+      }
+    );
 
     /* ========================================================
-       06 — MOBILE NAVIGATION
+       05 — MOBILE NAVIGATION
     ======================================================== */
 
     function setMenuOpen(open) {
@@ -541,33 +536,38 @@
 
     }
 
-    menuToggle?.addEventListener('click', () => {
-
-      setMenuOpen(
-        !nav?.classList.contains('open')
-      );
-
-    });
-
-    nav?.querySelectorAll('a[href]').forEach(link => {
-
-      link.addEventListener(
-        'click',
-        () => setMenuOpen(false)
-      );
-
-    });
-
-    window.addEventListener('keydown', event => {
-
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
+    menuToggle?.addEventListener(
+      'click',
+      () => {
+        setMenuOpen(
+          !nav?.classList.contains('open')
+        );
       }
+    );
 
-    });
+    nav?.querySelectorAll('a[href]')
+      .forEach(link => {
+
+        link.addEventListener(
+          'click',
+          () => setMenuOpen(false)
+        );
+
+      });
+
+    window.addEventListener(
+      'keydown',
+      event => {
+
+        if (event.key === 'Escape') {
+          setMenuOpen(false);
+        }
+
+      }
+    );
 
     /* ========================================================
-       07 — READING PROGRESS
+       06 — READING PROGRESS
     ======================================================== */
 
     function updateReadingProgress() {
@@ -582,7 +582,10 @@
       const progress = distance > 0
         ? Math.min(
             1,
-            Math.max(0, window.scrollY / distance)
+            Math.max(
+              0,
+              window.scrollY / distance
+            )
           )
         : 0;
 
@@ -592,7 +595,7 @@
     }
 
     /* ========================================================
-       08 — ACTIVE DOCUMENTATION CHAPTER
+       07 — ACTIVE CHAPTER
     ======================================================== */
 
     function updateActiveChapter() {
@@ -619,13 +622,9 @@
           chapter.getBoundingClientRect();
 
         if (position.top <= threshold) {
-
           activeId = chapter.id;
-
         } else {
-
           break;
-
         }
 
       }
@@ -634,10 +633,8 @@
         window.innerHeight + window.scrollY >=
         root.scrollHeight - 3
       ) {
-
         activeId =
           chapters[chapters.length - 1].id;
-
       }
 
       for (const link of navLinks) {
@@ -646,22 +643,26 @@
           link.getAttribute('href') ===
           `#${activeId}`;
 
-        if (link.classList.contains('xp-rail-link')) {
-
+        if (
+          link.classList.contains(
+            'xp-rail-link'
+          )
+        ) {
           link.classList.toggle(
             'is-current',
             active
           );
-
         }
 
-        if (link.classList.contains('nav-link')) {
-
+        if (
+          link.classList.contains(
+            'nav-link'
+          )
+        ) {
           link.classList.toggle(
             'active',
             active
           );
-
         }
 
         if (active) {
@@ -673,7 +674,9 @@
 
         } else {
 
-          link.removeAttribute('aria-current');
+          link.removeAttribute(
+            'aria-current'
+          );
 
         }
 
@@ -696,7 +699,9 @@
 
       updateScheduled = true;
 
-      window.requestAnimationFrame(updatePageState);
+      window.requestAnimationFrame(
+        updatePageState
+      );
 
     }
 
@@ -717,11 +722,13 @@
     );
 
     /* ========================================================
-       09 — ACCESSIBLE SCROLL REVEAL
+       08 — ACCESSIBLE SCROLL REVEAL
     ======================================================== */
 
     const revealElements = [
-      ...page.querySelectorAll('.xp-reveal')
+      ...page.querySelectorAll(
+        '.xp-reveal'
+      )
     ];
 
     let observer = null;
@@ -734,40 +741,39 @@
       root.classList.add('xp-js');
 
       observer = new IntersectionObserver(
-
         entries => {
 
           for (const entry of entries) {
 
-            if (!entry.isIntersecting) continue;
+            if (!entry.isIntersecting) {
+              continue;
+            }
 
-            entry.target.classList.add('is-visible');
+            entry.target.classList.add(
+              'is-visible'
+            );
 
-            observer.unobserve(entry.target);
+            observer.unobserve(
+              entry.target
+            );
 
           }
 
         },
-
         {
           threshold: 0,
           rootMargin: '0px 0px -4% 0px'
         }
-
       );
 
       revealElements.forEach(element => {
-
         observer.observe(element);
-
       });
 
     } else {
 
       revealElements.forEach(element => {
-
         element.classList.add('is-visible');
-
       });
 
     }
@@ -783,21 +789,22 @@
         root.classList.remove('xp-js');
 
         revealElements.forEach(element => {
-
-          element.classList.add('is-visible');
-
+          element.classList.add(
+            'is-visible'
+          );
         });
 
       }
     );
 
     /* ========================================================
-       10 — DEEP LINK NAVIGATION
+       09 — DEEP LINK NAVIGATION
     ======================================================== */
 
     function getHashTarget() {
 
-      const raw = window.location.hash.slice(1);
+      const raw =
+        window.location.hash.slice(1);
 
       if (!raw) return null;
 
@@ -808,18 +815,19 @@
         );
 
       } catch (_) {
-
         return null;
-
       }
 
     }
 
     function revealHashTarget(target) {
 
-      const chapter = target.closest('.xp-chapter');
+      const chapter =
+        target.closest('.xp-chapter');
 
-      chapter?.classList.add('is-visible');
+      chapter?.classList.add(
+        'is-visible'
+      );
 
       let details = target.matches('details')
         ? target
@@ -830,7 +838,8 @@
         details.open = true;
 
         details =
-          details.parentElement?.closest('details');
+          details.parentElement
+            ?.closest('details');
 
       }
 
@@ -841,10 +850,8 @@
       const target = getHashTarget();
 
       if (!target || !page.contains(target)) {
-
         schedulePageUpdate();
         return;
-
       }
 
       revealHashTarget(target);
@@ -854,10 +861,8 @@
         window.requestAnimationFrame(() => {
 
           target.scrollIntoView({
-
             behavior: 'auto',
             block: 'start'
-
           });
 
           schedulePageUpdate();
@@ -865,47 +870,53 @@
         });
 
       } else {
-
         schedulePageUpdate();
-
       }
 
     }
 
-    page.addEventListener('click', event => {
+    page.addEventListener(
+      'click',
+      event => {
 
-      if (!(event.target instanceof Element)) return;
+        if (!(event.target instanceof Element)) {
+          return;
+        }
 
-      const link =
-        event.target.closest('a[href^="#"]');
+        const link =
+          event.target.closest('a[href^="#"]');
 
-      if (!link || !page.contains(link)) return;
+        if (!link || !page.contains(link)) {
+          return;
+        }
 
-      const href = link.getAttribute('href');
+        const href =
+          link.getAttribute('href');
 
-      if (!href || href === '#') return;
+        if (!href || href === '#') {
+          return;
+        }
 
-      let target;
+        let target;
 
-      try {
+        try {
 
-        target = document.getElementById(
-          decodeURIComponent(href.slice(1))
-        );
+          target = document.getElementById(
+            decodeURIComponent(
+              href.slice(1)
+            )
+          );
 
-      } catch (_) {
+        } catch (_) {
+          return;
+        }
 
-        return;
+        if (target) {
+          revealHashTarget(target);
+        }
 
       }
-
-      if (target) {
-
-        revealHashTarget(target);
-
-      }
-
-    });
+    );
 
     window.addEventListener(
       'hashchange',
@@ -918,20 +929,20 @@
     );
 
     /* ========================================================
-       11 — TECHNICAL IMAGE VALIDATION
+       10 — TECHNICAL IMAGE VALIDATION
     ======================================================== */
 
     const projectImages = [
-
       ...page.querySelectorAll(
         '.nc-figure img, .nc-cover img'
       )
-
     ];
 
     function markImageMissing(img) {
 
-      if (img.dataset.missing === 'true') return;
+      if (img.dataset.missing === 'true') {
+        return;
+      }
 
       img.dataset.missing = 'true';
 
@@ -941,7 +952,8 @@
 
       const link = img.closest('a');
 
-      const holder = link || img.parentElement;
+      const holder =
+        link || img.parentElement;
 
       if (!holder) return;
 
@@ -967,9 +979,13 @@
       const message =
         document.createElement('div');
 
-      message.className = 'nc-image-error';
+      message.className =
+        'nc-image-error';
 
-      message.setAttribute('role', 'status');
+      message.setAttribute(
+        'role',
+        'status'
+      );
 
       message.textContent =
         `Figure unavailable: ${path}. ` +
@@ -1023,46 +1039,62 @@
         img.complete &&
         img.naturalWidth === 0
       ) {
-
         markImageMissing(img);
-
       }
 
     }
 
     /* ========================================================
-       12 — FULL-SIZE PNG VIEWER
+       11 — FULL-SIZE PNG VIEWER
     ======================================================== */
 
     const dialog =
       page.querySelector('#nc-lightbox');
 
     const viewerImage =
-      page.querySelector('#nc-lightbox-image');
+      page.querySelector(
+        '#nc-lightbox-image'
+      );
 
     const viewerTitle =
-      page.querySelector('#nc-lightbox-title');
+      page.querySelector(
+        '#nc-lightbox-title'
+      );
 
     const viewerCount =
-      page.querySelector('#nc-lightbox-count');
+      page.querySelector(
+        '#nc-lightbox-count'
+      );
 
     const previousButton =
-      page.querySelector('#nc-previous');
+      page.querySelector(
+        '#nc-previous'
+      );
 
     const nextButton =
-      page.querySelector('#nc-next');
+      page.querySelector(
+        '#nc-next'
+      );
 
     const closeButton =
-      page.querySelector('#nc-lightbox-close');
+      page.querySelector(
+        '#nc-lightbox-close'
+      );
 
     const originalLink =
-      page.querySelector('#nc-open-original');
+      page.querySelector(
+        '#nc-open-original'
+      );
 
     const downloadLink =
-      page.querySelector('#nc-download');
+      page.querySelector(
+        '#nc-download'
+      );
 
     const figureElements = [
-      ...page.querySelectorAll('.nc-figure')
+      ...page.querySelectorAll(
+        '.nc-figure'
+      )
     ];
 
     let currentFigure = 0;
@@ -1075,14 +1107,12 @@
       );
 
       return Boolean(
-
         img &&
         img.dataset.missing !== 'true' &&
         !(
           img.complete &&
           img.naturalWidth === 0
         )
-
       );
 
     }
@@ -1104,13 +1134,10 @@
         !viewerImage ||
         !viewerTitle
       ) {
-
         return;
-
       }
 
       currentFigure =
-
         ((index % available.length) +
           available.length) %
         available.length;
@@ -1119,7 +1146,9 @@
         available[currentFigure];
 
       const image =
-        figure.querySelector('.nc-image-link img');
+        figure.querySelector(
+          '.nc-image-link img'
+        );
 
       const source =
         image.currentSrc || image.src;
@@ -1142,9 +1171,7 @@
       }
 
       if (originalLink) {
-
         originalLink.href = source;
-
       }
 
       if (downloadLink) {
@@ -1166,25 +1193,24 @@
         typeof dialog.showModal !== 'function' ||
         !figureAvailable(figure)
       ) {
-
         return false;
-
       }
 
-      const available = availableFigures();
+      const available =
+        availableFigures();
 
-      const index = available.indexOf(figure);
+      const index =
+        available.indexOf(figure);
 
       if (index < 0) return false;
 
-      previousFocus = document.activeElement;
+      previousFocus =
+        document.activeElement;
 
       displayFigure(index);
 
       if (!dialog.open) {
-
         dialog.showModal();
-
       }
 
       document.body.classList.add(
@@ -1197,40 +1223,45 @@
 
     }
 
-    page.addEventListener('click', event => {
+    page.addEventListener(
+      'click',
+      event => {
 
-      if (!(event.target instanceof Element)) return;
+        if (!(event.target instanceof Element)) {
+          return;
+        }
 
-      const link = event.target.closest(
-        '.nc-figure .nc-image-link'
-      );
+        const link =
+          event.target.closest(
+            '.nc-figure .nc-image-link'
+          );
 
-      if (!link) return;
+        if (!link) return;
 
-      const figure = link.closest('.nc-figure');
+        const figure =
+          link.closest('.nc-figure');
 
-      if (!figure) return;
+        if (!figure) return;
 
-      if (openFigure(figure)) {
-
-        event.preventDefault();
+        if (openFigure(figure)) {
+          event.preventDefault();
+        }
 
       }
-
-    });
-
-    /* ========================================================
-       13 — FIGURE VIEWER CONTROLS
-    ======================================================== */
+    );
 
     previousButton?.addEventListener(
       'click',
-      () => displayFigure(currentFigure - 1)
+      () => displayFigure(
+        currentFigure - 1
+      )
     );
 
     nextButton?.addEventListener(
       'click',
-      () => displayFigure(currentFigure + 1)
+      () => displayFigure(
+        currentFigure + 1
+      )
     );
 
     closeButton?.addEventListener(
@@ -1238,52 +1269,60 @@
       () => dialog?.close()
     );
 
-    dialog?.addEventListener('click', event => {
+    dialog?.addEventListener(
+      'click',
+      event => {
 
-      if (event.target === dialog) {
-
-        dialog.close();
-
-      }
-
-    });
-
-    dialog?.addEventListener('close', () => {
-
-      document.body.classList.remove(
-        'nc-lightbox-open'
-      );
-
-      viewerImage?.removeAttribute('src');
-
-      previousFocus?.focus?.();
-
-    });
-
-    window.addEventListener('keydown', event => {
-
-      if (!dialog?.open) return;
-
-      if (event.key === 'ArrowLeft') {
-
-        event.preventDefault();
-
-        displayFigure(currentFigure - 1);
+        // Native dialog backdrop click.
+        if (event.target === dialog) {
+          dialog.close();
+        }
 
       }
+    );
 
-      if (event.key === 'ArrowRight') {
+    dialog?.addEventListener(
+      'close',
+      () => {
 
-        event.preventDefault();
+        document.body.classList.remove(
+          'nc-lightbox-open'
+        );
 
-        displayFigure(currentFigure + 1);
+        viewerImage?.removeAttribute(
+          'src'
+        );
+
+        previousFocus?.focus?.();
 
       }
+    );
 
-    });
+    window.addEventListener(
+      'keydown',
+      event => {
+
+        if (!dialog?.open) return;
+
+        if (event.key === 'ArrowLeft') {
+
+          event.preventDefault();
+          displayFigure(currentFigure - 1);
+
+        }
+
+        if (event.key === 'ArrowRight') {
+
+          event.preventDefault();
+          displayFigure(currentFigure + 1);
+
+        }
+
+      }
+    );
 
     /* ========================================================
-       14 — IMAGE SIZE AND DOCUMENT REFRESH
+       12 — IMAGE SIZE AND DOCUMENT REFRESH
     ======================================================== */
 
     page.addEventListener(
@@ -1294,9 +1333,7 @@
           event.target instanceof Element &&
           event.target.matches('details')
         ) {
-
           schedulePageUpdate();
-
         }
 
       },
@@ -1304,10 +1341,11 @@
     );
 
     /* ========================================================
-       15 — FOOTER YEAR
+       13 — FOOTER YEAR
     ======================================================== */
 
-    const yearElement = page.querySelector('#year');
+    const yearElement =
+      page.querySelector('#year');
 
     if (yearElement) {
 
@@ -1317,38 +1355,24 @@
     }
 
     /* ========================================================
-       16 — INITIAL PAGE STATE
+       14 — INITIAL STATE
     ======================================================== */
 
     activateHash(false);
-
     schedulePageUpdate();
 
-    if (document.readyState === 'complete') {
+    window.addEventListener(
+      'load',
+      () => {
 
-      activateHash(true);
-      schedulePageUpdate();
+        activateHash(true);
+        schedulePageUpdate();
 
-    } else {
-
-      window.addEventListener(
-        'load',
-        () => {
-
-          activateHash(true);
-          schedulePageUpdate();
-
-        },
-        { once: true }
-      );
-
-    }
+      },
+      { once: true }
+    );
 
   };
-
-  /* ==========================================================
-     INITIALIZE NEXACLOUD
-  ========================================================== */
 
   if (document.readyState === 'loading') {
 
