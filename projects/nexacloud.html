@@ -1,1 +1,1740 @@
 
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#090c0f">
+
+  <meta name="description"
+        content="NEXACLOUD — Enterprise AWS Cloud Security and DevSecOps engineering project. Technical architecture, IAM, Terraform, CSPM, data protection and cloud incident response.">
+
+  <title>NEXACLOUD | Cloud Security Engineering</title>
+
+  <link rel="stylesheet"
+        href="../assets/css/style.css">
+
+  <link rel="stylesheet"
+        href="../assets/css/nexacloud.css">
+
+  <script src="../assets/js/nexacloud.js" defer></script>
+</head>
+
+<body class="nx-page">
+
+  <a class="nx-skip-link" href="#main">
+    Skip to content
+  </a>
+
+  <div id="xp-reading-progress"
+       aria-hidden="true"></div>
+
+  <!-- ======================================================
+       GLOBAL PROJECT HEADER
+  ======================================================= -->
+
+  <header class="nx-header">
+    <div class="nx-header-inner">
+
+      <a class="nx-brand"
+         href="../index.html#projects"
+         aria-label="Return to portfolio projects">
+
+        <span class="nx-brand-mark">AM<span>.</span></span>
+
+        <span class="nx-brand-info">
+          <strong>AMINE MAOUHOUB</strong>
+          <small>PROJECT / NEXACLOUD</small>
+        </span>
+      </a>
+
+      <button id="nx-menu-toggle"
+              class="nx-menu-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="nx-nav">
+        MENU
+      </button>
+
+      <nav id="nx-nav"
+           class="nx-header-nav"
+           aria-label="Project chapters">
+
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#identity">Identity</a>
+        <a href="#devsecops">DevSecOps</a>
+        <a href="#posture">Cloud Posture</a>
+        <a href="#data-security">Data Security</a>
+        <a href="#response">Response</a>
+      </nav>
+
+      <button id="nx-theme-toggle"
+              class="nx-theme-toggle"
+              type="button"
+              aria-label="Toggle color theme">
+        LIGHT MODE
+      </button>
+
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ====================================================
+         PROJECT INTRODUCTION
+    ===================================================== -->
+
+    <div class="nx-project-intro nx-container">
+
+      <div class="nx-intro-main">
+
+        <p class="nx-eyebrow">
+          PROJECT 04 / CLOUD SECURITY ENGINEERING
+        </p>
+
+        <h1>
+          NEXACLOUD<span class="nx-title-dot">.</span>
+        </h1>
+
+        <p class="nx-project-subtitle">
+          Enterprise Cloud Security and DevSecOps Platform
+        </p>
+
+        <p class="nx-project-description">
+          An enterprise-oriented AWS security laboratory
+          combining cloud infrastructure engineering,
+          identity protection, infrastructure automation,
+          security posture assessment, data protection
+          and controlled incident response.
+        </p>
+
+        <div class="nx-tags" aria-label="Project technologies">
+          <span>AWS</span>
+          <span>Terraform</span>
+          <span>IAM</span>
+          <span>DevSecOps</span>
+          <span>CSPM</span>
+          <span>Cloud Detection</span>
+        </div>
+
+      </div>
+
+      <div class="nx-project-meta">
+        <div>
+          <span>PROJECT TYPE</span>
+          <strong>Enterprise-Oriented Laboratory</strong>
+        </div>
+
+        <div>
+          <span>ENGINEERING CONTEXT</span>
+          <strong>OCP Group — Morocco</strong>
+        </div>
+
+        <div>
+          <span>PLATFORM</span>
+          <strong>Amazon Web Services</strong>
+        </div>
+
+        <div>
+          <span>DOCUMENTATION</span>
+          <strong>07 Technical Chapters</strong>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nx-context-note nx-container">
+      <strong>PROJECT SCOPE</strong>
+      <p>
+        Developed in a practical cloud security engineering
+        context with support from OCP Group in Morocco.
+        NEXACLOUD is presented as an independent laboratory
+        project, not as an official OCP production deployment.
+        Supplied interface images illustrate the project;
+        results require original execution records for
+        independent verification.
+      </p>
+    </div>
+
+    <!-- ====================================================
+         DOCUMENTATION LAYOUT
+    ===================================================== -->
+
+    <div class="nx-layout nx-container">
+
+      <!-- SIDE NAVIGATION -->
+
+      <aside class="nx-sidebar"
+             aria-label="Documentation index">
+
+        <div class="nx-sidebar-inner">
+
+          <p class="nx-sidebar-heading">
+            PROJECT INDEX / 07
+          </p>
+
+          <nav class="nx-chapter-nav"
+               aria-label="Chapter index">
+
+            <a class="xp-rail-link"
+               href="#overview">
+              <span>01</span> Executive Overview
+            </a>
+
+            <a class="xp-rail-link"
+               href="#architecture">
+              <span>02</span> AWS Architecture
+            </a>
+
+            <a class="xp-rail-link"
+               href="#identity">
+              <span>03</span> Identity Security
+            </a>
+
+            <a class="xp-rail-link"
+               href="#devsecops">
+              <span>04</span> DevSecOps and IaC
+            </a>
+
+            <a class="xp-rail-link"
+               href="#posture">
+              <span>05</span> Cloud Posture
+            </a>
+
+            <a class="xp-rail-link"
+               href="#data-security">
+              <span>06</span> Data Security
+            </a>
+
+            <a class="xp-rail-link"
+               href="#response">
+              <span>07</span> Threat Response
+            </a>
+
+          </nav>
+
+          <a class="nx-all-projects"
+             href="../index.html#projects">
+            ← ALL PROJECTS
+          </a>
+
+          <p class="nx-sidebar-footnote">
+            AWS / CLOUD SECURITY / DEVSECOPS
+          </p>
+
+        </div>
+      </aside>
+
+      <!-- MAIN DOCUMENTATION -->
+
+      <div class="nx-document">
+
+        <!-- ================================================
+             CHAPTER 01 — EXECUTIVE OVERVIEW
+        ================================================= -->
+
+        <section id="overview"
+                 class="xp-chapter xp-reveal">
+
+          <header class="nx-chapter-header">
+            <p class="nx-chapter-index">
+              01 / ENGINEERING OVERVIEW
+            </p>
+
+            <h2>Executive Overview<span>.</span></h2>
+
+            <p class="nx-chapter-lead">
+              Designing a segmented and security-controlled
+              AWS environment with infrastructure automation,
+              cloud-native protection and operational visibility.
+            </p>
+          </header>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">01.1 / CONTEXT</p>
+
+            <h3>Project Background</h3>
+
+            <p>
+              NEXACLOUD is a cloud security engineering project
+              developed in an enterprise-oriented laboratory
+              context with support from OCP Group in Morocco.
+              The project explores how to design, provision,
+              assess and protect an AWS infrastructure using
+              infrastructure as code and AWS-native security
+              services.
+            </p>
+
+            <p>
+              Its technical scope covers network segmentation,
+              identity and permission management, automated
+              deployment, configuration assessment, workload
+              vulnerability analysis, encryption, secrets
+              management and cloud incident response.
+            </p>
+
+            <p>
+              The environment is independent of OCP production
+              infrastructure. Architecture references and
+              screenshots are documented separately from
+              reproducible implementation evidence.
+            </p>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">01.2 / CHALLENGE</p>
+
+            <h3>The Engineering Challenge</h3>
+
+            <p>
+              Enterprise AWS environments expose several
+              interconnected attack surfaces: public network
+              entry points, excessive identity privileges,
+              misconfigured storage, vulnerable workloads
+              and automated deployment pipelines.
+            </p>
+
+            <p>
+              Securing these environments requires controls
+              across the complete infrastructure lifecycle,
+              rather than relying on individual security
+              services operating independently.
+            </p>
+
+            <div class="nx-principle">
+              <span>ENGINEERING OBJECTIVE</span>
+              <strong>
+                Provision securely. Restrict access.
+                Detect exposure. Respond with control.
+              </strong>
+            </div>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">01.3 / DESIGN OBJECTIVES</p>
+
+            <h3>Security Engineering Priorities</h3>
+
+            <div class="nx-priority-grid">
+
+              <div>
+                <span>01</span>
+                <h4>Secure Architecture</h4>
+                <p>
+                  Segment VPC workloads and minimize
+                  unnecessary public exposure.
+                </p>
+              </div>
+
+              <div>
+                <span>02</span>
+                <h4>Identity Control</h4>
+                <p>
+                  Apply least privilege, role separation
+                  and stronger authentication.
+                </p>
+              </div>
+
+              <div>
+                <span>03</span>
+                <h4>Automated Delivery</h4>
+                <p>
+                  Provision repeatable infrastructure
+                  with Terraform and security checks.
+                </p>
+              </div>
+
+              <div>
+                <span>04</span>
+                <h4>Continuous Assessment</h4>
+                <p>
+                  Identify misconfigurations,
+                  vulnerabilities and exposed resources.
+                </p>
+              </div>
+
+              <div>
+                <span>05</span>
+                <h4>Data Protection</h4>
+                <p>
+                  Protect sensitive information using
+                  encryption, access controls and backup.
+                </p>
+              </div>
+
+              <div>
+                <span>06</span>
+                <h4>Detection and Response</h4>
+                <p>
+                  Route security findings through
+                  controlled remediation workflows.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">01.4 / TECHNICAL SCOPE</p>
+
+            <h3>Engineering Stack</h3>
+
+            <div class="nx-table-wrap">
+              <table class="nx-table">
+                <thead>
+                  <tr>
+                    <th>Domain</th>
+                    <th>Technical Components</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Infrastructure</td>
+                    <td>VPC, EC2, EBS, ALB, RDS, routing</td>
+                  </tr>
+                  <tr>
+                    <td>Identity</td>
+                    <td>IAM, MFA, Identity Center, Organizations</td>
+                  </tr>
+                  <tr>
+                    <td>Automation</td>
+                    <td>Terraform, CodePipeline, CI/CD security</td>
+                  </tr>
+                  <tr>
+                    <td>Security Posture</td>
+                    <td>Config, Prowler, Security Hub, Inspector</td>
+                  </tr>
+                  <tr>
+                    <td>Data Security</td>
+                    <td>S3, KMS, Secrets Manager, Macie, Backup</td>
+                  </tr>
+                  <tr>
+                    <td>Detection</td>
+                    <td>GuardDuty, EventBridge, Lambda, CloudWatch</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="nx-muted">
+              The component inventory describes the engineering
+              scope. Individual implementation status is
+              determined by the evidence available in each chapter.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- ================================================
+             CHAPTER 02 — SECURE AWS ARCHITECTURE
+        ================================================= -->
+
+        <section id="architecture"
+                 class="xp-chapter xp-reveal">
+
+          <header class="nx-chapter-header">
+            <p class="nx-chapter-index">
+              02 / CLOUD INFRASTRUCTURE
+            </p>
+
+            <h2>Secure AWS Cloud Architecture<span>.</span></h2>
+
+            <p class="nx-chapter-lead">
+              A segmented AWS network design separating
+              public ingress, application processing,
+              database workloads and security services.
+            </p>
+          </header>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">02.1 / ARCHITECTURE</p>
+
+            <h3>Unified AWS Environment</h3>
+
+            <p>
+              The reference architecture combines an Amazon
+              VPC with separate public and private subnets.
+              Public-facing components terminate or mediate
+              external traffic, while application and database
+              workloads remain in private network zones.
+            </p>
+
+            <p>
+              Security services operate across the environment
+              to provide identity enforcement, configuration
+              tracking, monitoring and incident detection.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/02-a-unified-aws-architecture.png">
+                <img
+                  src="../assets/img/projects/nexacloud/02-a-unified-aws-architecture.png"
+                  alt="Reference NEXACLOUD AWS architecture showing VPC zones, EC2, RDS, identity, security and automation services."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 02-A</strong>
+                Unified AWS Cloud Security Architecture
+                <small>Architecture reference supplied with the project</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">02.2 / NETWORK DESIGN</p>
+
+            <h3>VPC Segmentation and Traffic Flow</h3>
+
+            <p>
+              Public subnets host controlled ingress and
+              network egress components. Private application
+              and database subnets reduce direct internet
+              reachability and provide separate network
+              security boundaries.
+            </p>
+
+            <div class="nx-network">
+              <div>
+                <span>PUBLIC ZONE</span>
+                <strong>Internet Gateway / ALB / Bastion</strong>
+                <p>Restricted ingress and administrative access</p>
+              </div>
+              <div>
+                <span>PRIVATE APPLICATION ZONE</span>
+                <strong>EC2 Application Workload</strong>
+                <p>Restricted application connectivity</p>
+              </div>
+              <div>
+                <span>PRIVATE DATABASE ZONE</span>
+                <strong>Amazon RDS</strong>
+                <p>Database access limited to required clients</p>
+              </div>
+            </div>
+
+            <div class="nx-table-wrap">
+              <table class="nx-table">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Security Responsibility</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Public route table</td>
+                    <td>Provides explicit routing toward the internet gateway.</td>
+                  </tr>
+                  <tr>
+                    <td>Private route table</td>
+                    <td>Restricts direct public ingress; outbound routes are independently controlled.</td>
+                  </tr>
+                  <tr>
+                    <td>NAT Gateway</td>
+                    <td>Provides outbound connectivity where required, without accepting unsolicited inbound sessions.</td>
+                  </tr>
+                  <tr>
+                    <td>Security Groups</td>
+                    <td>Restrict traffic by protocol, port, source and destination.</td>
+                  </tr>
+                  <tr>
+                    <td>Application Load Balancer</td>
+                    <td>Distributes application requests to permitted targets.</td>
+                  </tr>
+                  <tr>
+                    <td>EC2 and RDS</td>
+                    <td>Maintain separate application and data-access boundaries.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">02.3 / ADMINISTRATION</p>
+
+            <h3>Secure Administration and Network Controls</h3>
+
+            <p>
+              The supplied topology illustrates a bastion
+              access pattern. Administrative security depends
+              on narrow source ranges, approved identities,
+              encrypted sessions and audited access.
+              AWS Systems Manager Session Manager is a
+              stronger alternative to public SSH exposure
+              where supported by the workload configuration.
+            </p>
+
+            <p>
+              Security Groups, routing configuration and
+              AWS WAF provide complementary controls.
+              WAF protects supported HTTP application
+              entry points; it does not replace subnet
+              isolation or host-level access restrictions.
+            </p>
+
+            <div class="nx-principle">
+              <span>ARCHITECTURE PRINCIPLE</span>
+              <strong>
+                Public ingress is controlled.
+                Application and data workloads remain isolated.
+              </strong>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================
+             CHAPTER 03 — IDENTITY AND ACCESS
+        ================================================= -->
+
+        <section id="identity"
+                 class="xp-chapter xp-reveal">
+
+          <header class="nx-chapter-header">
+            <p class="nx-chapter-index">
+              03 / IDENTITY SECURITY
+            </p>
+
+            <h2>Cloud Identity and Access Security<span>.</span></h2>
+
+            <p class="nx-chapter-lead">
+              Restricting human and workload access through
+              IAM roles, MFA, centralized permission management
+              and entitlement analysis.
+            </p>
+          </header>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">03.1 / IAM ENGINEERING</p>
+
+            <h3>Workload Roles and Least Privilege</h3>
+
+            <p>
+              IAM roles allow AWS workloads to obtain
+              temporary credentials without embedding
+              long-lived access keys in application code.
+            </p>
+
+            <p>
+              The AppEC2Role configuration illustrates
+              the separation of EC2 workload permissions
+              from the permissions assigned to human users.
+              Role trust policies and attached identity
+              policies must be reviewed together to evaluate
+              the actual access available to a workload.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/03-a-iam-role-policies.png">
+                <img
+                  src="../assets/img/projects/nexacloud/03-a-iam-role-policies.png"
+                  alt="IAM console view displaying AppEC2Role and attached policies."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 03-A</strong>
+                EC2 IAM Role and Attached Policies
+                <small>Provided IAM configuration view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">03.2 / HUMAN ACCESS</p>
+
+            <h3>Multi-Factor Authentication</h3>
+
+            <p>
+              MFA strengthens interactive authentication
+              by requiring an additional factor. It should
+              be combined with individual user identities,
+              role-based permissions and restricted
+              administrative access.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/03-b-mfa-configuration.png">
+                <img
+                  src="../assets/img/projects/nexacloud/03-b-mfa-configuration.png"
+                  alt="AWS IAM security credentials view showing a configured virtual MFA device."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 03-B</strong>
+                MFA Configuration for Laboratory Administration
+                <small>Provided IAM user security view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">03.3 / CENTRALIZED AUTHORIZATION</p>
+
+            <h3>Identity Center and Organization Guardrails</h3>
+
+            <p>
+              IAM Identity Center provides centralized
+              assignment of permission sets to identities
+              across AWS accounts. Separate administrative,
+              development, audit and read-only access
+              profiles help limit unnecessary privileges.
+            </p>
+
+            <p>
+              AWS Organizations Service Control Policies
+              define the maximum available permissions
+              for affected member-account principals.
+              SCPs restrict access but do not grant
+              permissions themselves.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/03-c-identity-center-permission-sets.png">
+                <img
+                  src="../assets/img/projects/nexacloud/03-c-identity-center-permission-sets.png"
+                  alt="IAM Identity Center permission set inventory for different laboratory access profiles."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 03-C</strong>
+                Identity Center Permission Sets
+                <small>Provided centralized access configuration view</small>
+              </figcaption>
+            </figure>
+
+            <p class="nx-evidence-note">
+              The supplied SCP editor illustration is not
+              treated as proof that an organizational policy
+              was attached or enforced. That requires policy
+              attachment records and access-denial testing.
+            </p>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">03.4 / ENTITLEMENT REVIEW</p>
+
+            <h3>IAM Access Analyzer and CIEM Practices</h3>
+
+            <p>
+              IAM Access Analyzer supports permission reviews,
+              including identification of unused access
+              patterns. These capabilities contribute to
+              CIEM-style entitlement analysis when combined
+              with role inventories, access reviews and
+              privilege reduction.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/03-d-access-analyzer-unused-access.png">
+                <img
+                  src="../assets/img/projects/nexacloud/03-d-access-analyzer-unused-access.png"
+                  alt="IAM Access Analyzer view with unused access findings."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 03-D</strong>
+                Unused Access and Permission Findings
+                <small>Provided IAM Access Analyzer assessment view</small>
+              </figcaption>
+            </figure>
+
+            <div class="nx-principle">
+              <span>SECURITY PRINCIPLE</span>
+              <strong>
+                Authenticate strongly.
+                Grant only required access.
+                Review permissions continuously.
+              </strong>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================
+             CHAPTER 04 — DEVSECOPS
+        ================================================= -->
+
+        <section id="devsecops"
+                 class="xp-chapter xp-reveal">
+
+          <header class="nx-chapter-header">
+            <p class="nx-chapter-index">
+              04 / INFRASTRUCTURE AUTOMATION
+            </p>
+
+            <h2>DevSecOps and Infrastructure as Code<span>.</span></h2>
+
+            <p class="nx-chapter-lead">
+              Infrastructure provisioning through Terraform,
+              continuous integration and security checks
+              before cloud deployment.
+            </p>
+          </header>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">04.1 / TERRAFORM</p>
+
+            <h3>Repeatable AWS Provisioning</h3>
+
+            <p>
+              Terraform expresses cloud infrastructure
+              as version-controlled configuration.
+              Provider resources, variables, modules
+              and state management define the desired
+              AWS environment.
+            </p>
+
+            <p>
+              The supplied Terraform CLI illustration shows
+              an apply sequence with resource changes.
+              Reproducible verification requires the
+              corresponding source revision, state reference,
+              plan artifact and execution logs.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/04-a-terraform-apply.png">
+                <img
+                  src="../assets/img/projects/nexacloud/04-a-terraform-apply.png"
+                  alt="VS Code and Terraform CLI view illustrating an AWS infrastructure apply operation."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 04-A</strong>
+                Terraform Infrastructure Provisioning
+                <small>Provided development and CLI view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">04.2 / DEPLOYMENT PIPELINE</p>
+
+            <h3>Continuous Integration and Controlled Deployment</h3>
+
+            <p>
+              Infrastructure delivery should separate code
+              validation, security scanning, change review
+              and deployment authorization.
+            </p>
+
+            <div class="nx-pipeline"
+                 aria-label="Infrastructure deployment workflow">
+
+              <span>CODE COMMIT</span>
+              <span>VALIDATION</span>
+              <span>SECURITY SCAN</span>
+              <span>TERRAFORM PLAN</span>
+              <span>APPROVAL</span>
+              <span>AWS APPLY</span>
+
+            </div>
+
+            <p>
+              The provided pipeline console view belongs
+              to AWS CodePipeline and illustrates a staged
+              infrastructure deployment workflow.
+              GitHub Actions with AWS OIDC federation is
+              a complementary integration pattern; its
+              implementation is not established by this image.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/04-b-aws-codepipeline-execution.png">
+                <img
+                  src="../assets/img/projects/nexacloud/04-b-aws-codepipeline-execution.png"
+                  alt="AWS CodePipeline console view showing stages for source retrieval, Terraform plan, apply and post-deployment checks."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 04-B</strong>
+                AWS CodePipeline — Terraform Workflow
+                <small>CodePipeline interface illustration, not GitHub Actions</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">04.3 / STATIC SECURITY TESTING</p>
+
+            <h3>Infrastructure Security Scanning</h3>
+
+            <p>
+              Checkov analyzes Terraform configuration
+              against security policies before infrastructure
+              changes are applied.
+            </p>
+
+            <p>
+              The supplied CLI example displays passed
+              and failed checks. It is therefore appropriate
+              to present it as a security assessment,
+              not as evidence of a completely clean scan.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/04-c-checkov-cli.png">
+                <img
+                  src="../assets/img/projects/nexacloud/04-c-checkov-cli.png"
+                  alt="Checkov command-line scan displaying infrastructure policy results, including failed checks."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 04-C</strong>
+                Checkov Terraform Security Assessment
+                <small>Illustrative scan output containing findings</small>
+              </figcaption>
+            </figure>
+
+            <div class="nx-table-wrap">
+              <table class="nx-table">
+                <thead>
+                  <tr>
+                    <th>Security Tool</th>
+                    <th>Engineering Function</th>
+                    <th>Evidence Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Checkov</td>
+                    <td>Terraform policy and misconfiguration scanning</td>
+                    <td>Screenshot available</td>
+                  </tr>
+                  <tr>
+                    <td>Trivy</td>
+                    <td>Dependency, image and IaC vulnerability scanning</td>
+                    <td>No execution capture supplied</td>
+                  </tr>
+                  <tr>
+                    <td>Gitleaks</td>
+                    <td>Credential and secret detection in source code</td>
+                    <td>No execution capture supplied</td>
+                  </tr>
+                  <tr>
+                    <td>GitHub Actions / OIDC</td>
+                    <td>Federated deployment and workflow automation</td>
+                    <td>Original workflow required</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">04.4 / SECURITY QUALITY GATES</p>
+
+            <h3>Deployment Authorization</h3>
+
+            <p>
+              A security quality gate should evaluate
+              scanner findings, approved exceptions and
+              deployment conditions before allowing
+              infrastructure changes.
+            </p>
+
+            <p>
+              The intended policy is to block unauthorized
+              changes and unresolved findings above the
+              defined severity threshold.
+              A successful CI job alone does not establish
+              that every security requirement passed.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/04-d-secure-deployment-workflow.png">
+                <img
+                  src="../assets/img/projects/nexacloud/04-d-secure-deployment-workflow.png"
+                  alt="Reference flowchart for secure CI/CD, scanning, Terraform planning, approvals and deployment."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 04-D</strong>
+                Secure Infrastructure Delivery Workflow
+                <small>Workflow reference diagram</small>
+              </figcaption>
+            </figure>
+
+            <div class="nx-principle">
+              <span>DEVSECOPS PRINCIPLE</span>
+              <strong>
+                Scan before deployment.
+                Review infrastructure changes.
+                Fail closed on prohibited changes.
+              </strong>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================
+             CHAPTER 05 — CLOUD SECURITY POSTURE
+        ================================================= -->
+
+        <section id="posture"
+                 class="xp-chapter xp-reveal">
+
+          <header class="nx-chapter-header">
+            <p class="nx-chapter-index">
+              05 / CONTINUOUS SECURITY ASSESSMENT
+            </p>
+
+            <h2>Cloud Security Posture and Workload Protection<span>.</span></h2>
+
+            <p class="nx-chapter-lead">
+              Identifying cloud misconfigurations, vulnerable
+              resources and security findings across AWS
+              accounts and workloads.
+            </p>
+          </header>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">05.1 / CSPM</p>
+
+            <h3>Cloud Posture Assessment with Prowler</h3>
+
+            <p>
+              Prowler assesses cloud configurations against
+              security checks and reports findings by control,
+              resource and severity.
+            </p>
+
+            <p>
+              The assessment view provides an example of
+              how exposed resources, excessive permissions
+              and insecure configurations can be prioritized.
+              Displayed dashboard values are not treated
+              as independently measured project results.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/05-a-prowler-assessment.png">
+                <img
+                  src="../assets/img/projects/nexacloud/05-a-prowler-assessment.png"
+                  alt="Prowler cloud posture dashboard illustrating AWS security checks and findings."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 05-A</strong>
+                Prowler Cloud Security Assessment
+                <small>Provided posture assessment dashboard illustration</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">05.2 / FINDINGS AGGREGATION</p>
+
+            <h3>AWS Security Hub CSPM</h3>
+
+            <p>
+              AWS Security Hub CSPM evaluates enabled
+              security controls and centralizes supported
+              security findings. AWS Config provides resource
+              configuration information used by many
+              Security Hub CSPM controls.
+            </p>
+
+            <p>
+              The engineering objective is to connect
+              findings to their affected resources,
+              determine their operational relevance and
+              track remediation decisions.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/05-b-security-hub-cspm.png">
+                <img
+                  src="../assets/img/projects/nexacloud/05-b-security-hub-cspm.png"
+                  alt="AWS Security Hub CSPM dashboard with security standards and resource findings."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 05-B</strong>
+                AWS Security Hub CSPM Assessment
+                <small>Provided security posture dashboard view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">05.3 / WORKLOAD VULNERABILITIES</p>
+
+            <h3>Amazon Inspector</h3>
+
+            <p>
+              Amazon Inspector identifies supported
+              vulnerability and exposure findings across
+              eligible workloads such as EC2 instances,
+              container images and Lambda functions.
+            </p>
+
+            <p>
+              Prioritization should consider the affected
+              resource, vulnerability severity, reachable
+              attack surface, exploitability and remediation
+              requirements.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/05-c-inspector-findings.png">
+                <img
+                  src="../assets/img/projects/nexacloud/05-c-inspector-findings.png"
+                  alt="Amazon Inspector findings view with affected workload and vulnerability details."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 05-C</strong>
+                Workload Vulnerability Assessment
+                <small>Provided Amazon Inspector findings view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">05.4 / CONFIGURATION TRACKING</p>
+
+            <h3>AWS Config and Resource History</h3>
+
+            <p>
+              AWS Config records supported resource
+              configuration changes and evaluates
+              configured compliance rules.
+            </p>
+
+            <p>
+              Historical configuration data helps engineers
+              investigate when a resource changed, which
+              setting was modified and whether an applicable
+              configuration rule detected a violation.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/05-d-aws-config-timeline.png">
+                <img
+                  src="../assets/img/projects/nexacloud/05-d-aws-config-timeline.png"
+                  alt="AWS Config S3 bucket resource timeline illustrating configuration and rule history."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 05-D</strong>
+                AWS Config — S3 Resource Timeline
+                <small>Provided configuration history view</small>
+              </figcaption>
+            </figure>
+
+            <div class="nx-principle">
+              <span>ENGINEERING PRINCIPLE</span>
+              <strong>
+                Discover exposure.
+                Correlate findings with resources.
+                Prioritize and verify remediation.
+              </strong>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================
+             CHAPTER 06 — CLOUD DATA SECURITY
+        ================================================= -->
+
+        <section id="data-security"
+                 class="xp-chapter xp-reveal">
+
+          <header class="nx-chapter-header">
+            <p class="nx-chapter-index">
+              06 / DATA PROTECTION AND RESILIENCE
+            </p>
+
+            <h2>Cloud Data Security<span>.</span></h2>
+
+            <p class="nx-chapter-lead">
+              Protecting cloud information through encryption,
+              restricted storage access, managed secrets,
+              sensitive-data discovery and recoverable backups.
+            </p>
+          </header>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">06.1 / ENCRYPTION</p>
+
+            <h3>AWS KMS Key Management</h3>
+
+            <p>
+              AWS KMS provides centralized management
+              of cryptographic keys used by supported
+              AWS encryption integrations.
+            </p>
+
+            <p>
+              Key policies, IAM authorization and rotation
+              settings establish important controls over
+              who can use or administer cryptographic keys.
+              Rotation does not replace key-access review
+              or encryption configuration verification.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/06-a-kms-key-rotation.png">
+                <img
+                  src="../assets/img/projects/nexacloud/06-a-kms-key-rotation.png"
+                  alt="AWS KMS customer managed key details and automatic key rotation configuration."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 06-A</strong>
+                KMS Encryption Key Management
+                <small>Provided KMS configuration view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">06.2 / STORAGE SECURITY</p>
+
+            <h3>Amazon S3 Data Protection</h3>
+
+            <p>
+              S3 protection combines Block Public Access,
+              bucket policies, object ownership, encryption
+              and versioning. Retention-sensitive workloads
+              may additionally require S3 Object Lock
+              with appropriate retention configuration.
+            </p>
+
+            <p>
+              The supplied storage view illustrates selected
+              S3 security settings. A separate configuration
+              export is required to verify bucket policies,
+              access paths and Object Lock retention behavior.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/06-b-s3-bucket-protection.png">
+                <img
+                  src="../assets/img/projects/nexacloud/06-b-s3-bucket-protection.png"
+                  alt="S3 bucket properties showing versioning, encryption and public access controls."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 06-B</strong>
+                Amazon S3 Storage Protection
+                <small>Provided S3 properties and access-control view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">06.3 / CREDENTIAL PROTECTION</p>
+
+            <h3>AWS Secrets Manager</h3>
+
+            <p>
+              Secrets Manager centralizes application
+              credentials and supports controlled
+              access through IAM permissions.
+            </p>
+
+            <p>
+              Rotation configuration is useful for
+              limiting long-lived credential exposure,
+              but successful rotation depends on an
+              operational rotation function or supported
+              managed rotation mechanism.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/06-c-secrets-manager-rotation.png">
+                <img
+                  src="../assets/img/projects/nexacloud/06-c-secrets-manager-rotation.png"
+                  alt="AWS Secrets Manager rotation configuration for application database credentials."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 06-C</strong>
+                Secrets Manager — Rotation Configuration
+                <small>Configuration view; completed rotations not independently verified</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">06.4 / SENSITIVE DATA</p>
+
+            <h3>Amazon Macie</h3>
+
+            <p>
+              Amazon Macie helps identify sensitive
+              information and potential data exposure
+              within supported S3 environments.
+            </p>
+
+            <p>
+              Discovery results should be reviewed
+              alongside bucket permissions, encryption
+              settings and data-handling requirements
+              before selecting remediation actions.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/06-d-macie-sensitive-data.png">
+                <img
+                  src="../assets/img/projects/nexacloud/06-d-macie-sensitive-data.png"
+                  alt="Amazon Macie console displaying sensitive data discovery information for S3 buckets."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 06-D</strong>
+                Macie Sensitive Data Discovery
+                <small>Provided sensitive-data assessment view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">06.5 / RESILIENCE</p>
+
+            <h3>AWS Backup and Recovery</h3>
+
+            <p>
+              AWS Backup centralizes backup scheduling,
+              supported resource protection and recovery
+              management. Backup completion is distinct
+              from demonstrated recoverability.
+            </p>
+
+            <p>
+              An engineering validation should therefore
+              include restore tests, recovery requirements,
+              backup access restrictions and integrity
+              checks where applicable.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/06-e-aws-backup-jobs.png">
+                <img
+                  src="../assets/img/projects/nexacloud/06-e-aws-backup-jobs.png"
+                  alt="AWS Backup console with backup job statuses for protected laboratory resources."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 06-E</strong>
+                AWS Backup Job Monitoring
+                <small>Provided backup dashboard; recovery testing not established</small>
+              </figcaption>
+            </figure>
+
+            <div class="nx-principle">
+              <span>DATA SECURITY PRINCIPLE</span>
+              <strong>
+                Restrict access.
+                Encrypt sensitive information.
+                Protect secrets.
+                Verify recoverability.
+              </strong>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================
+             CHAPTER 07 — CLOUD THREAT RESPONSE
+        ================================================= -->
+
+        <section id="response"
+                 class="xp-chapter xp-reveal">
+
+          <header class="nx-chapter-header">
+            <p class="nx-chapter-index">
+              07 / CLOUD DETECTION AND RESPONSE
+            </p>
+
+            <h2>Cloud Threat Detection and Response<span>.</span></h2>
+
+            <p class="nx-chapter-lead">
+              Processing cloud security findings and routing
+              authorized remediation actions through AWS-native
+              event-driven services.
+            </p>
+          </header>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">07.1 / DETECTION</p>
+
+            <h3>Amazon GuardDuty Threat Detection</h3>
+
+            <p>
+              GuardDuty analyzes supported AWS telemetry
+              to identify suspicious cloud activity and
+              produces findings containing severity,
+              resource and investigation context.
+            </p>
+
+            <p>
+              Findings are investigation signals, not
+              automatic proof that a resource has been
+              compromised. Analysts must evaluate the
+              underlying evidence before selecting a response.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/07-a-guardduty-findings.png">
+                <img
+                  src="../assets/img/projects/nexacloud/07-a-guardduty-findings.png"
+                  alt="Amazon GuardDuty findings list with suspicious cloud activity."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 07-A</strong>
+                GuardDuty Security Findings
+                <small>Provided cloud threat detection view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">07.2 / INVESTIGATION</p>
+
+            <h3>Security Finding Investigation</h3>
+
+            <p>
+              A finding investigation should establish
+              the affected resource, event chronology,
+              behavior observed, available context and
+              the confidence of the security assessment.
+            </p>
+
+            <p>
+              CloudTrail management activity, relevant
+              CloudWatch logs and VPC Flow Logs provide
+              complementary information where configured
+              and available.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/07-b-guardduty-investigation.png">
+                <img
+                  src="../assets/img/projects/nexacloud/07-b-guardduty-investigation.png"
+                  alt="GuardDuty finding details and affected-resource investigation view."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 07-B</strong>
+                GuardDuty Finding Investigation
+                <small>Provided investigation interface view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">07.3 / EVENT PROCESSING</p>
+
+            <h3>Amazon EventBridge Routing</h3>
+
+            <p>
+              GuardDuty findings can be delivered to
+              EventBridge. Event rules select matching
+              findings using configured event patterns
+              and forward them to approved targets.
+            </p>
+
+            <p>
+              Rule matching should be narrowly scoped
+              by finding type, severity and resource
+              context. Event delivery must be distinguished
+              from successful remediation.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/07-c-eventbridge-rule.png">
+                <img
+                  src="../assets/img/projects/nexacloud/07-c-eventbridge-rule.png"
+                  alt="Amazon EventBridge rule and GuardDuty event pattern configuration."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 07-C</strong>
+                GuardDuty to EventBridge Event Routing
+                <small>Provided EventBridge rule configuration view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">07.4 / AUTOMATED RESPONSE</p>
+
+            <h3>AWS Lambda Remediation</h3>
+
+            <p>
+              Lambda can execute restricted remediation
+              logic after receiving a matching security
+              event. Potential actions include applying
+              a designated isolation security group,
+              tagging a test resource or recording
+              an incident state.
+            </p>
+
+            <p>
+              The execution role should permit only the
+              required actions and resources. Additional
+              conditions should prevent remediation of
+              excluded instances or production-critical
+              assets without explicit authorization.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/07-d-lambda-remediation.png">
+                <img
+                  src="../assets/img/projects/nexacloud/07-d-lambda-remediation.png"
+                  alt="AWS Lambda console with Python remediation logic for GuardDuty findings."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 07-D</strong>
+                Lambda Incident Remediation Logic
+                <small>Provided Lambda source-code interface view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">07.5 / TRACEABILITY</p>
+
+            <h3>CloudWatch Response Logging</h3>
+
+            <p>
+              Response workflows require traceable
+              records connecting the original finding,
+              event identifier, target resource,
+              authorization decision and execution outcome.
+            </p>
+
+            <p>
+              CloudWatch Logs can record Lambda execution
+              activity and application-level response
+              decisions. Audit completeness also depends
+              on retention, access controls and correlation
+              with relevant AWS API activity.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/07-e-cloudwatch-response-logs.png">
+                <img
+                  src="../assets/img/projects/nexacloud/07-e-cloudwatch-response-logs.png"
+                  alt="CloudWatch log events displaying a GuardDuty remediation workflow."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 07-E</strong>
+                CloudWatch Incident Response Logs
+                <small>Provided remediation logging view</small>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">07.6 / END-TO-END WORKFLOW</p>
+
+            <h3>Controlled Cloud Incident Response</h3>
+
+            <div class="nx-pipeline">
+              <span>DETECTION</span>
+              <span>INVESTIGATION</span>
+              <span>EVENT ROUTING</span>
+              <span>AUTHORIZATION</span>
+              <span>REMEDIATION</span>
+              <span>AUDIT</span>
+            </div>
+
+            <p>
+              The response design connects cloud security
+              detections with event filtering and restricted
+              remediation. High-impact actions should
+              require appropriate authorization and
+              human approval where necessary.
+            </p>
+
+            <p>
+              The supplied workflow diagram is a logical
+              representation of the intended integration.
+              End-to-end verification requires correlated
+              GuardDuty, EventBridge, Lambda, CloudTrail
+              and CloudWatch execution records.
+            </p>
+
+            <figure class="nx-figure">
+              <a class="nx-image-link"
+                 href="../assets/img/projects/nexacloud/07-f-security-response-workflow.png">
+                <img
+                  src="../assets/img/projects/nexacloud/07-f-security-response-workflow.png"
+                  alt="Reference workflow illustrating cloud security monitoring, event routing and controlled remediation."
+                  loading="lazy">
+              </a>
+              <figcaption>
+                <strong>FIGURE 07-F</strong>
+                Cloud Security Response Workflow
+                <small>Conceptual end-to-end response diagram</small>
+              </figcaption>
+            </figure>
+
+            <div class="nx-principle">
+              <span>RESPONSE PRINCIPLE</span>
+              <strong>
+                Detect and investigate.
+                Authorize the action.
+                Execute within scope.
+                Preserve the audit trail.
+              </strong>
+            </div>
+          </div>
+
+          <div class="nx-section-block">
+            <p class="nx-section-code">07.7 / ENGINEERING CONTRIBUTION</p>
+
+            <h3>Technical Outcomes and Limitations</h3>
+
+            <p>
+              NEXACLOUD documents an integrated
+              Cloud Security Engineering approach
+              spanning secure AWS architecture,
+              identity management, infrastructure
+              automation, configuration assessment,
+              data protection and incident response.
+            </p>
+
+            <p>
+              Its central engineering contribution is
+              the combination of preventive controls,
+              continuous security assessment and
+              event-driven response within a modular
+              AWS architecture.
+            </p>
+
+            <p>
+              Provided screenshots illustrate the
+              component-level workflows. Their operational
+              effectiveness, deployment coverage and
+              security outcomes should be confirmed
+              using reproducible cloud configuration
+              exports, CI/CD artifacts and execution logs.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- ================================================
+             PROJECT END
+        ================================================= -->
+
+        <div class="nx-project-end">
+
+          <p class="nx-eyebrow">
+            END OF PROJECT / 07 CHAPTERS
+          </p>
+
+          <h2>Engineering Summary<span>.</span></h2>
+
+          <p>
+            NEXACLOUD brings together AWS infrastructure
+            engineering, cloud identity security,
+            infrastructure as code, security posture
+            assessment, protected data services
+            and controlled incident response.
+          </p>
+
+          <a href="../index.html#projects"
+             class="nx-return">
+            ← RETURN TO PROJECT ARCHIVE
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ======================================================
+       IMAGE LIGHTBOX
+  ======================================================= -->
+
+  <dialog id="nx-lightbox"
+          class="nx-lightbox"
+          aria-labelledby="nx-lightbox-title">
+
+    <div class="nx-lightbox-header">
+
+      <strong id="nx-lightbox-title">
+        NEXACLOUD / TECHNICAL FIGURE
+      </strong>
+
+      <div class="nx-lightbox-actions">
+
+        <button id="nx-prev"
+                type="button"
+                aria-label="Previous figure">
+          PREVIOUS
+        </button>
+
+        <span id="nx-counter"
+              aria-live="polite"></span>
+
+        <button id="nx-next"
+                type="button"
+                aria-label="Next figure">
+          NEXT
+        </button>
+
+        <a id="nx-download" href="#" download>
+          PNG
+        </a>
+
+        <button id="nx-close"
+                type="button">
+          CLOSE
+        </button>
+
+      </div>
+
+    </div>
+
+    <img id="nx-lightbox-image"
+         alt="Selected NEXACLOUD technical figure">
+
+  </dialog>
+
+  <footer class="nx-footer nx-container">
+    <span>© <span id="nx-year">2026</span> AMINE MAOUHOUB</span>
+    <span>NEXACLOUD / CLOUD SECURITY ENGINEERING</span>
+  </footer>
+
+</body>
+</html>
+
