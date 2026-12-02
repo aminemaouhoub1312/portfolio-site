@@ -1059,5 +1059,10 @@ body.nc-lightbox-open {
 /* ============================================================
    END — NEXACLOUD STYLESHEET
 ============================================================ */
-
-
+/* Static figures: visible without JavaScript. */
+.nc-page .nc-gallery {display:grid;grid-template-columns:minmax(0,1fr);gap:28px;}
+.nc-page .nc-figure {display:block;max-width:100%;margin:0;}
+.nc-page .nc-figure img {display:block;width:100%;height:auto;max-height:none;object-fit:contain;}
+.nc-page .nc-gallery:empty {display:none;}
+.nc-page .nc-figure .xp-figure-image-link {display:block;}
+.nc-page .nc-image-error {white-space:normal;}
