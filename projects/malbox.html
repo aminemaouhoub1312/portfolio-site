@@ -1,1 +1,1571 @@
 
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#090c0f">
+
+  <meta name="description"
+    content="MALBOX — Custom malware detection and behavioral analysis sandbox. Static ML, dynamic analysis, network forensics and threat intelligence.">
+
+  <title>MALBOX — Malware Analysis Sandbox | Amine Maouhoub</title>
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Original portfolio design -->
+  <link rel="stylesheet"
+        href="../assets/css/style.css">
+  <link rel="stylesheet"
+        href="../assets/css/exavigil.css">
+
+  <!-- MALBOX-specific styles -->
+  <link rel="stylesheet"
+        href="../assets/css/malbox.css?v=1">
+
+  <script defer
+          src="../assets/js/malbox.js?v=1"></script>
+</head>
+
+<body class="xp-page mb-page">
+
+<a class="skip-link" href="#main-content">
+  Skip to main content
+</a>
+
+<div class="site-grain" aria-hidden="true"></div>
+
+<!-- =============================================
+     PORTFOLIO HEADER
+============================================= -->
+
+<header class="topbar" id="top">
+
+  <a class="brand"
+     href="../index.html#projects"
+     aria-label="Return to portfolio projects">
+
+    <span class="brand-symbol">
+      AM<span class="brand-dot">.</span>
+    </span>
+
+    <span class="brand-text">
+      <strong>AMINE MAOUHOUB</strong>
+      <small>PROJECT / MALBOX</small>
+    </span>
+  </a>
+
+  <button class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="Open navigation menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="nav mb-nav" id="nav"
+       aria-label="Project chapters">
+    <a class="nav-link active" href="#overview">Overview</a>
+    <a class="nav-link" href="#architecture">Architecture</a>
+    <a class="nav-link" href="#static-ml">Static ML</a>
+    <a class="nav-link" href="#dynamic">Dynamic</a>
+    <a class="nav-link" href="#network">Network</a>
+    <a class="nav-link" href="#intelligence">Intelligence</a>
+    <a class="nav-link" href="#validation">Validation</a>
+  </nav>
+
+  <button class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to light mode"
+          title="Toggle color theme">
+
+    <svg class="theme-icon-sun" width="19" height="19"
+         viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.7"
+         stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </svg>
+
+    <svg class="theme-icon-moon" width="19" height="19"
+         viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.7"
+         stroke-linecap="round" aria-hidden="true">
+      <path d="M20.6 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11.1 11.1Z"/>
+    </svg>
+  </button>
+</header>
+
+<div class="xp-reading-progress"
+     id="xp-reading-progress"
+     aria-hidden="true"></div>
+
+<main id="main-content">
+
+<!-- =============================================
+     PROJECT HERO
+============================================= -->
+
+<div class="xp-hero mb-hero">
+
+  <div class="xp-shell xp-hero-grid">
+
+    <div class="xp-hero-copy">
+
+      <a class="xp-back-link"
+         href="../index.html#projects">
+        ← BACK TO PROJECTS
+      </a>
+
+      <div class="xp-eyebrow">
+        <span class="xp-live-dot" aria-hidden="true"></span>
+        MALWARE ANALYSIS / SECURITY ENGINEERING
+      </div>
+
+      <h1 class="xp-hero-title mb-hero-title">
+        MALBOX<span>.</span>
+      </h1>
+
+      <p class="xp-hero-subtitle">
+        Intelligent Malware Detection<br>
+        and Behavioral Analysis Sandbox
+      </p>
+
+      <p class="xp-hero-description">
+        A custom malware analysis laboratory combining
+        machine learning-based static detection,
+        controlled Windows execution, behavioral monitoring,
+        network forensics and structured investigation.
+      </p>
+
+      <div class="xp-hero-tags">
+        <span>EMBER</span>
+        <span>LIGHTGBM</span>
+        <span>WINDOWS SANDBOX</span>
+        <span>SYSMON</span>
+        <span>PCAP / TSHARK</span>
+        <span>BEHAVIORAL ML</span>
+      </div>
+
+      <div class="xp-hero-actions">
+        <a class="xp-button xp-button-primary"
+           href="#overview">
+          Explore Documentation
+          <span aria-hidden="true">↘</span>
+        </a>
+
+        <a class="xp-button xp-button-outline"
+           href="../index.html#projects">
+          All Projects
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <p class="mb-context">
+        TEAM ENGINEERING PROJECT / LABORATORY / DECEMBER 2025
+      </p>
+
+    </div>
+
+    <figure class="mb-cover">
+      <a href="../assets/img/projects/malbox/malbox-cover.png"
+         target="_blank" rel="noopener noreferrer">
+        <img
+          src="../assets/img/projects/malbox/malbox-cover.png"
+          alt="MALBOX malware analysis platform cover"
+          fetchpriority="high">
+      </a>
+
+      <figcaption>
+        MALBOX / CUSTOM MALWARE ANALYSIS PLATFORM
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <div class="xp-shell mb-hero-bottom">
+    <span>STATIC / DYNAMIC / NETWORK / BEHAVIOR</span>
+    <span>SCROLL TO EXPLORE ↓</span>
+  </div>
+
+</div>
+
+<!-- =============================================
+     DOCUMENTATION LAYOUT
+============================================= -->
+
+<div class="xp-shell xp-layout">
+
+<aside class="xp-rail">
+
+  <span class="xp-rail-label">PROJECT INDEX / 07</span>
+
+  <nav aria-label="Documentation index">
+    <a class="xp-rail-link is-current" href="#overview">
+      <span>01</span> Executive Overview
+    </a>
+    <a class="xp-rail-link" href="#architecture">
+      <span>02</span> System Architecture
+    </a>
+    <a class="xp-rail-link" href="#static-ml">
+      <span>03</span> Static Malware ML
+    </a>
+    <a class="xp-rail-link" href="#dynamic">
+      <span>04</span> Dynamic Analysis
+    </a>
+    <a class="xp-rail-link" href="#network">
+      <span>05</span> Network &amp; CTI
+    </a>
+    <a class="xp-rail-link" href="#intelligence">
+      <span>06</span> Behavioral Intelligence
+    </a>
+    <a class="xp-rail-link" href="#validation">
+      <span>07</span> Validation &amp; Impact
+    </a>
+  </nav>
+
+  <a class="xp-rail-back"
+     href="../index.html#projects">
+    ← ALL PROJECTS
+  </a>
+
+</aside>
+
+<article class="xp-document">
+
+<!-- =============================================
+     01 — EXECUTIVE OVERVIEW
+============================================= -->
+
+<section class="xp-chapter xp-reveal"
+         id="overview"
+         aria-labelledby="mb-title-01">
+
+  <div class="xp-chapter-label">
+    <span>01</span> EXECUTIVE OVERVIEW / ENGINEERING CONTEXT
+  </div>
+
+  <h2 id="mb-title-01">
+    Executive <span>Overview</span>
+  </h2>
+
+  <p class="xp-chapter-lead">
+    MALBOX is a custom malware detection and behavioral
+    analysis laboratory designed and developed by our team
+    to investigate suspicious Windows executables through
+    static analysis, controlled execution and security telemetry.
+  </p>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">
+      1.1 / PROJECT BACKGROUND
+    </span>
+
+    <h3 class="xp-overview-heading">
+      Building a Custom Malware Investigation Platform
+    </h3>
+
+    <p>
+      Static malware classification identifies potentially
+      suspicious files using extracted characteristics.
+      However, it cannot independently establish the full
+      runtime behavior of a program.
+    </p>
+
+    <p>
+      MALBOX combines a LightGBM-based PE classifier with
+      analyst-triggered Windows sandbox execution, host
+      telemetry, network investigation and structured
+      behavioral reporting.
+    </p>
+
+    <p>
+      The platform implements a custom orchestration and
+      analysis workflow using existing security tools rather
+      than deploying a preconfigured sandbox framework.
+    </p>
+  </div>
+
+  <div class="xp-engineering-question">
+    <span>CORE ENGINEERING QUESTION</span>
+    <p>
+      How can suspicious Windows executables be transformed
+      into structured, reproducible investigation evidence
+      by combining machine learning, runtime monitoring
+      and network analysis?
+    </p>
+  </div>
+
+  <div class="mb-metrics">
+    <div>
+      <strong>2,381</strong>
+      <span>EMBER-style PE features</span>
+    </div>
+    <div>
+      <strong>04</strong>
+      <span>Documented behavioral sessions</span>
+    </div>
+    <div>
+      <strong>06</strong>
+      <span>Behavioral variables</span>
+    </div>
+    <div>
+      <strong>07</strong>
+      <span>Engineering chapters</span>
+    </div>
+  </div>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">
+      1.2 / INVESTIGATION LIFECYCLE
+    </span>
+
+    <h3 class="xp-overview-heading">
+      From File Submission to Behavioral Intelligence
+    </h3>
+
+    <p>
+      Analysts submit a Windows executable for static
+      inspection and machine learning classification.
+      Selected suspicious samples can then be forwarded
+      to the controlled sandbox for runtime observation.
+    </p>
+
+    <p>
+      The resulting process, file, registry and network
+      records are consolidated into investigation reports,
+      indicators and structured behavioral datasets.
+    </p>
+  </div>
+
+  <div class="mb-pipeline"
+       aria-label="Malware investigation workflow">
+    <span>Sample</span>
+    <span>Static PE / ML</span>
+    <span>Analyst Decision</span>
+    <span>Windows VM</span>
+    <span>Telemetry / PCAP</span>
+    <span>IOC / Report</span>
+    <span>Behavioral Data</span>
+  </div>
+
+  <div class="mb-note">
+    <strong>Project context and evidence boundary</strong>
+    <p>
+      MALBOX is presented as a laboratory engineering project,
+      not an enterprise production deployment. Some portfolio
+      interface figures are reconstructions and cannot
+      independently prove historical test execution,
+      detection effectiveness or sandbox isolation.
+    </p>
+  </div>
+
+  <a class="mb-next" href="#architecture">
+    <span>NEXT CHAPTER / 02</span>
+    <strong>System Architecture and Sandbox Engineering</strong>
+    <span aria-hidden="true">↗</span>
+  </a>
+</section>
+
+<!-- =============================================
+     02 — SYSTEM ARCHITECTURE
+============================================= -->
+
+<section class="xp-chapter xp-reveal"
+         id="architecture"
+         aria-labelledby="mb-title-02">
+
+  <div class="xp-chapter-label">
+    <span>02</span> SYSTEM DESIGN / SANDBOX ENGINEERING
+  </div>
+
+  <h2 id="mb-title-02">
+    System Architecture
+    <span>&amp; Sandbox Engineering</span>
+  </h2>
+
+  <p class="xp-chapter-lead">
+    MALBOX separates static detection, sandbox execution,
+    behavioral collection and reporting into distinct
+    engineering components.
+  </p>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">
+      2.1 / SYSTEM COMPONENTS
+    </span>
+    <h3 class="xp-overview-heading">
+      Modular Malware Analysis Architecture
+    </h3>
+
+    <p>
+      The web application manages sample submission, analysis
+      sessions, classification results, reports and historical
+      records. The static detection engine extracts PE features
+      and performs LightGBM inference.
+    </p>
+
+    <p>
+      A separate Windows 10 virtual machine provides the
+      dynamic execution environment. Procmon and Sysmon
+      supply host activity records, while TShark and PCAP
+      support network analysis.
+    </p>
+  </div>
+
+  <div class="mb-table-wrap">
+    <table class="mb-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Responsibility</th>
+          <th>Security Consideration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Web Application</td>
+          <td>Submission, analysis control, reporting</td>
+          <td>Validate uploads and restrict access</td>
+        </tr>
+        <tr>
+          <td>Static Engine</td>
+          <td>PE features and LightGBM inference</td>
+          <td>Predictions require interpretation</td>
+        </tr>
+        <tr>
+          <td>Windows VM</td>
+          <td>Controlled executable observation</td>
+          <td>Isolation requires validation</td>
+        </tr>
+        <tr>
+          <td>Procmon / Sysmon</td>
+          <td>System and behavioral telemetry</td>
+          <td>Event collection completeness</td>
+        </tr>
+        <tr>
+          <td>TShark / PCAP</td>
+          <td>Packet and protocol investigation</td>
+          <td>Traffic visibility and attribution</td>
+        </tr>
+        <tr>
+          <td>Reporting Engine</td>
+          <td>Session records and behavioral datasets</td>
+          <td>Provenance and artifact integrity</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div>
+        <span>FIGURE 02-A / SYSTEM DESIGN</span>
+        <h3>Unified MALBOX System Architecture</h3>
+      </div>
+    </div>
+
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/02-a-unified-system-architecture.png"
+       target="_blank" rel="noopener noreferrer">
+      <img
+        src="../assets/img/projects/malbox/02-a-unified-system-architecture.png"
+        alt="MALBOX static detection and sandbox architecture"
+        loading="lazy" decoding="async">
+    </a>
+
+    <figcaption>
+      Figure 02-A. Architecture schematic connecting PE
+      classification, isolated execution, monitoring
+      and behavioral reporting. The original drawing used
+      the former MALVEX project name.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">
+      2.2 / PLATFORM OPERATIONS
+    </span>
+    <h3 class="xp-overview-heading">
+      Analyst Interface and Execution Boundaries
+    </h3>
+
+    <p>
+      The platform uses thirteen navigation modules:
+      Dashboard, New Analysis, Static Analysis,
+      Dynamic Analysis, Network Analysis, Behavior Analysis,
+      ML Evaluation, Threat Intelligence, Sandbox Index,
+      Reports, Dataset, History and Settings.
+    </p>
+
+    <p>
+      The sandbox design aims to separate guest execution
+      from the host, restrict network exposure, retain
+      raw artifacts and support controlled guest resets.
+      These are engineering objectives until verified
+      by repeatable isolation tests.
+    </p>
+  </div>
+
+  <a class="mb-next" href="#static-ml">
+    <span>NEXT CHAPTER / 03</span>
+    <strong>Machine Learning and Static Detection</strong>
+    <span aria-hidden="true">↗</span>
+  </a>
+</section>
+
+<!-- =============================================
+     03 — STATIC ML
+============================================= -->
+
+<section class="xp-chapter xp-reveal"
+         id="static-ml"
+         aria-labelledby="mb-title-03">
+
+  <div class="xp-chapter-label">
+    <span>03</span> EMBER / PE FEATURES / LIGHTGBM
+  </div>
+
+  <h2 id="mb-title-03">
+    Machine Learning
+    <span>&amp; Static Malware Detection</span>
+  </h2>
+
+  <p class="xp-chapter-lead">
+    The static subsystem combines Windows PE structural
+    analysis with LightGBM-based classification for
+    initial malware triage.
+  </p>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">3.1 / MODEL TRAINING</span>
+    <h3 class="xp-overview-heading">
+      EMBER Dataset and LightGBM Pipeline
+    </h3>
+    <p>
+      The training design covers labeled data preparation,
+      feature extraction, train/validation separation,
+      gradient-boosted decision trees and model evaluation.
+      The application maps classifier outputs into
+      Clean, Suspicious and Malicious decision categories.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div>
+        <span>FIGURE 03-A / ML PIPELINE</span>
+        <h3>EMBER Training and Classification</h3>
+      </div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/03-a-ember-training-pipeline.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/03-a-ember-training-pipeline.png"
+           alt="EMBER and LightGBM training pipeline"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 03-A. Model lifecycle and static
+      malware classification architecture.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">3.2 / PE ANALYSIS</span>
+    <h3 class="xp-overview-heading">
+      Portable Executable Feature Extraction
+    </h3>
+    <p>
+      The feature pipeline examines PE headers, sections,
+      imports, exports, strings, entropy and byte-level
+      statistics to form a 2,381-dimensional representation.
+      Suspicious individual characteristics are not
+      conclusive evidence of malicious activity.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 03-B / PE INSPECTION</span>
+        <h3>PE Static Feature Extraction</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/03-b-pe-static-features.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/03-b-pe-static-features.png"
+           alt="PE feature analysis interface"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 03-B. Reconstructed PE analysis interface
+      displaying extracted structural attributes.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">3.3 / EVALUATION</span>
+    <h3 class="xp-overview-heading">
+      LightGBM Performance Assessment
+    </h3>
+    <p>
+      The evaluation design includes precision, recall,
+      F1-score, confusion matrices, ROC-AUC, class imbalance
+      and false-positive analysis. Displayed benchmark
+      values are not accepted as independently verified
+      results without saved experimental outputs.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 03-C / MODEL ASSESSMENT</span>
+        <h3>LightGBM Performance Evaluation</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/03-c-lightgbm-evaluation.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/03-c-lightgbm-evaluation.png"
+           alt="LightGBM model evaluation dashboard"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 03-C. Performance evaluation illustration.
+      The metrics require original experiment validation.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">3.4 / ANALYST WORKFLOW</span>
+    <h3 class="xp-overview-heading">
+      Sample Submission and Classification
+    </h3>
+    <p>
+      The dashboard organizes malware intake, scanning,
+      classification summaries and escalation to
+      dynamic analysis through an analyst-controlled action.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 03-D / FRONT END</span>
+        <h3>Malware Detection Dashboard</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/03-d-malware-detection-dashboard.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/03-d-malware-detection-dashboard.png"
+           alt="MALBOX malware detection dashboard"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 03-D. Platform dashboard reconstruction
+      for sample intake and classification monitoring.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">3.5 / DETECTION REPORT</span>
+    <h3 class="xp-overview-heading">
+      Malicious Sample Detection Report
+    </h3>
+    <p>
+      The reporting interface combines sample identifiers,
+      file attributes, extracted indicators, model predictions
+      and review decisions in a structured assessment.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 03-E / STATIC REPORT</span>
+        <h3>Detection Assessment Record</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/03-e-malicious-sample-report.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/03-e-malicious-sample-report.png"
+           alt="MALBOX malicious sample detection report"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 03-E. Representative malware classification
+      and static analysis report.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">3.6 / HISTORY</span>
+    <h3 class="xp-overview-heading">
+      Detection History and Classification Records
+    </h3>
+    <p>
+      Analysis identifiers and historical records support
+      review of prior decisions, sample characteristics
+      and classification outcomes across sessions.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 03-F / HISTORY</span>
+        <h3>Detection History</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/03-f-detection-history.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/03-f-detection-history.png"
+           alt="MALBOX detection history interface"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 03-F. Reconstructed historical
+      malware classification interface.
+    </figcaption>
+  </figure>
+
+  <a class="mb-next" href="#dynamic">
+    <span>NEXT CHAPTER / 04</span>
+    <strong>Dynamic Malware Analysis</strong>
+    <span aria-hidden="true">↗</span>
+  </a>
+</section>
+
+<!-- =============================================
+     04 — DYNAMIC MALWARE ANALYSIS
+============================================= -->
+
+<section class="xp-chapter xp-reveal"
+         id="dynamic"
+         aria-labelledby="mb-title-04">
+
+  <div class="xp-chapter-label">
+    <span>04</span> WINDOWS SANDBOX / RUNTIME TELEMETRY
+  </div>
+
+  <h2 id="mb-title-04">
+    Dynamic Analysis
+    <span>&amp; Behavioral Tracking</span>
+  </h2>
+
+  <p class="xp-chapter-lead">
+    Dynamic investigation complements static classification
+    through observed process activity, filesystem operations,
+    registry modifications and system events.
+  </p>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">4.1 / EXECUTION</span>
+    <h3 class="xp-overview-heading">
+      Automated Sandbox Execution Workflow
+    </h3>
+    <p>
+      Selected samples enter a controlled Windows VM.
+      The orchestration workflow manages execution,
+      monitoring and collection of analysis artifacts.
+      Isolation and reset behavior require independent tests.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 04-A / SANDBOX</span>
+        <h3>Dynamic Execution Workflow</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/04-a-dynamic-sandbox-execution.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/04-a-dynamic-sandbox-execution.png"
+           alt="MALBOX dynamic execution and Windows sandbox"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 04-A. Split execution and analysis view
+      illustrating the sandbox workflow.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">4.2 / PROCESSES</span>
+    <h3 class="xp-overview-heading">
+      Process Tree Reconstruction
+    </h3>
+    <p>
+      Process identifiers, parent-child relationships,
+      image paths and timestamps are correlated to
+      reconstruct execution lineage and distinguish
+      sample-related activity from background processes.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 04-B / PROCESS TREE</span>
+        <h3>Process Relationships</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/04-b-process-tree.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/04-b-process-tree.png"
+           alt="MALBOX process tree reconstruction"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 04-B. Process lineage and runtime activity
+      analysis interface.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">4.3 / FILE TELEMETRY</span>
+    <h3 class="xp-overview-heading">
+      File System Activity Monitoring
+    </h3>
+    <p>
+      File creation, access, modification and deletion events
+      provide evidence of filesystem behavior. Event counts,
+      target paths and originating processes are considered
+      together before attributing malicious intent.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 04-C / FILE ACTIVITY</span>
+        <h3>File System Operations</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/04-c-file-system-activity.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/04-c-file-system-activity.png"
+           alt="MALBOX file system activity"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 04-C. File-operation analysis
+      and activity monitoring view.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">4.4 / REGISTRY</span>
+    <h3 class="xp-overview-heading">
+      Windows Registry Monitoring
+    </h3>
+    <p>
+      Registry key and value operations are inspected
+      for configuration changes and possible persistence
+      artifacts. Interpretation requires a baseline
+      of legitimate Windows activity.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 04-D / REGISTRY</span>
+        <h3>Registry Activity</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/04-d-registry-activity.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/04-d-registry-activity.png"
+           alt="MALBOX registry monitoring"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 04-D. Windows Registry operation
+      monitoring and investigation.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">4.5 / THREAD ANALYSIS</span>
+    <h3 class="xp-overview-heading">
+      Thread and Process Operations
+    </h3>
+    <p>
+      Thread activity and process execution states add
+      behavioral context. Suspicious operations require
+      corroborating events before being classified as
+      process injection or malicious execution.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 04-E / THREADS</span>
+        <h3>Thread and Process Tracking</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/04-e-thread-process-operations.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/04-e-thread-process-operations.png"
+           alt="MALBOX thread and process activity"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 04-E. Thread and process operations
+      presented in the behavioral interface.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">4.6 / SYSMON</span>
+    <h3 class="xp-overview-heading">
+      System Event Collection
+    </h3>
+    <p>
+      Sysmon events support investigation of process
+      creation (ID 1), network connections (ID 3),
+      file creation (ID 11) and registry value changes
+      (ID 13), subject to enabled event collection.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 04-F / EVENT MONITORING</span>
+        <h3>Sysmon Event Collection</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/04-f-sysmon-events.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/04-f-sysmon-events.png"
+           alt="MALBOX Sysmon event dashboard"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 04-F. Sysmon telemetry and
+      event correlation illustration.
+    </figcaption>
+  </figure>
+
+  <a class="mb-next" href="#network">
+    <span>NEXT CHAPTER / 05</span>
+    <strong>Network Analysis and Threat Intelligence</strong>
+    <span aria-hidden="true">↗</span>
+  </a>
+</section>
+
+<!-- =============================================
+     05 — NETWORK ANALYSIS
+============================================= -->
+
+<section class="xp-chapter xp-reveal"
+         id="network"
+         aria-labelledby="mb-title-05">
+
+  <div class="xp-chapter-label">
+    <span>05</span> PCAP / DNS / THREAT INVESTIGATION
+  </div>
+
+  <h2 id="mb-title-05">
+    Network Analysis
+    <span>&amp; Threat Intelligence</span>
+  </h2>
+
+  <p class="xp-chapter-lead">
+    MALBOX investigates observed network traffic to identify
+    external communications, protocol behavior and potential
+    indicators requiring further analysis.
+  </p>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">5.1 / NETWORK CAPTURE</span>
+    <h3 class="xp-overview-heading">
+      PCAP Analysis and DNS Investigation
+    </h3>
+    <p>
+      Packet capture enables examination of network flows,
+      DNS requests, endpoints, ports and TCP/UDP activity.
+      PCAP evidence can be investigated with TShark
+      and Wireshark.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 05-A / NETWORK ACTIVITY</span>
+        <h3>Network Traffic Investigation</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/05-a-network-traffic-pcap.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/05-a-network-traffic-pcap.png"
+           alt="MALBOX network investigation dashboard"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 05-A. Network analysis interface
+      with traffic capture and protocol context.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">5.2 / PROTOCOL ANALYSIS</span>
+    <h3 class="xp-overview-heading">
+      Network Protocol Hierarchy
+    </h3>
+    <p>
+      TShark summarizes protocol distributions,
+      packet counts and traffic volumes for a captured
+      session, supporting identification of unusual
+      communication patterns.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 05-B / TSHARK</span>
+        <h3>Protocol Hierarchy Analysis</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/05-b-tshark-protocol-hierarchy.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/05-b-tshark-protocol-hierarchy.png"
+           alt="TShark protocol hierarchy terminal"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 05-B. TShark protocol hierarchy
+      and packet statistics.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">5.3 / IOC EXTRACTION</span>
+    <h3 class="xp-overview-heading">
+      Potential C2 Communication
+    </h3>
+    <p>
+      Suspicious outbound connections, periodic communication,
+      IP addresses, domains and URLs are extracted
+      for investigation. Candidate indicators must
+      be checked against additional evidence before
+      confirming a malicious destination or C2 relationship.
+    </p>
+
+    <p>
+      Threat intelligence integrations shown in demonstration
+      interfaces are illustrative unless independently
+      supported by original enrichment requests and results.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 05-C / C2 TRIAGE</span>
+        <h3>Suspicious Communication Analysis</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/05-c-c2-ioc-analysis.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/05-c-c2-ioc-analysis.png"
+           alt="MALBOX potential C2 analysis dashboard"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 05-C. Illustrative potential C2
+      and IOC investigation interface.
+    </figcaption>
+  </figure>
+
+  <a class="mb-next" href="#intelligence">
+    <span>NEXT CHAPTER / 06</span>
+    <strong>Behavioral Intelligence and Reporting</strong>
+    <span aria-hidden="true">↗</span>
+  </a>
+</section>
+
+<!-- =============================================
+     06 — BEHAVIORAL INTELLIGENCE
+============================================= -->
+
+<section class="xp-chapter xp-reveal"
+         id="intelligence"
+         aria-labelledby="mb-title-06">
+
+  <div class="xp-chapter-label">
+    <span>06</span> REPORTS / DATASETS / BEHAVIORAL ML
+  </div>
+
+  <h2 id="mb-title-06">
+    Behavioral Intelligence
+    <span>&amp; Reporting</span>
+  </h2>
+
+  <p class="xp-chapter-lead">
+    Collected system activity is consolidated into
+    investigation reports, centralized analysis records
+    and structured behavioral feature datasets.
+  </p>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">6.1 / REPORTING</span>
+    <h3 class="xp-overview-heading">
+      Automated Behavioral Analysis Report
+    </h3>
+    <p>
+      The reporting workflow summarizes observed processes,
+      filesystem and registry operations, network activity
+      and extracted indicators under a shared analysis session.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 06-A / ANALYSIS REPORT</span>
+        <h3>Automated Behavioral Report</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/06-a-behavioral-report.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/06-a-behavioral-report.png"
+           alt="MALBOX behavioral analysis report"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 06-A. Structured behavioral
+      investigation report interface.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">6.2 / CENTRAL INDEX</span>
+    <h3 class="xp-overview-heading">
+      Sandbox Analysis Index
+    </h3>
+    <p>
+      Analysis sessions are organized with identifiers,
+      processing status and linked investigation artifacts.
+      Raw and processed records must remain distinguishable.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 06-B / SANDBOX INDEX</span>
+        <h3>Centralized Session Index</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/06-b-sandbox-analysis-index.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/06-b-sandbox-analysis-index.png"
+           alt="MALBOX analysis session index"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 06-B. Centralized sandbox sessions
+      and artifact tracking.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">6.3 / DATASET ENGINEERING</span>
+    <h3 class="xp-overview-heading">
+      Behavioral Dataset Generation
+    </h3>
+    <p>
+      Session observations are aggregated into six numerical
+      fields: procs, files, regs, dns, frames and writes.
+      The four reported original analysis sessions are
+      reproduced below.
+    </p>
+  </div>
+
+  <div class="mb-table-wrap">
+    <table class="mb-table mb-data">
+      <thead>
+        <tr>
+          <th>Session ID</th>
+          <th>procs</th><th>files</th><th>regs</th>
+          <th>dns</th><th>frames</th><th>writes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>20251201_135650</td>
+          <td>901</td><td>32011</td><td>114790</td>
+          <td>18</td><td>227</td><td>1339</td>
+        </tr>
+        <tr>
+          <td>20251201_103520</td>
+          <td>746</td><td>35308</td><td>91520</td>
+          <td>15</td><td>188</td><td>5039</td>
+        </tr>
+        <tr>
+          <td>20251204_144213</td>
+          <td>2397</td><td>40845</td><td>109753</td>
+          <td>0</td><td>0</td><td>2190</td>
+        </tr>
+        <tr>
+          <td>20251204_005125</td>
+          <td>2548</td><td>57572</td><td>203480</td>
+          <td>0</td><td>0</td><td>3021</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 06-C / DATASET</span>
+        <h3>Behavioral Feature CSV</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/06-c-behavioral-dataset.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/06-c-behavioral-dataset.png"
+           alt="Behavioral feature CSV dataset"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 06-C. Behavioral dataset inspection.
+      Additional illustrative rows are excluded
+      from the original four-session experiment.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">6.4 / UNSUPERVISED ML</span>
+    <h3 class="xp-overview-heading">
+      Behavioral Clustering with K-Means and PCA
+    </h3>
+
+    <p>
+      Six session features are standardized using
+      StandardScaler and explored with K-Means clustering.
+      PCA reduces the representation to two dimensions
+      for visualization.
+    </p>
+
+    <p>
+      The four-session exploratory analysis uses two clusters.
+      The first two principal components account for
+      approximately 89% of the variance.
+    </p>
+
+    <p>
+      The grouping distinguishes sessions with recorded
+      DNS and network frames from sessions without recorded
+      network activity. This is exploratory analysis,
+      not validated malware-family classification.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 06-D / EXPLORATORY ML</span>
+        <h3>Behavioral Clustering Visualization</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/06-d-behavioral-clustering.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/06-d-behavioral-clustering.png"
+           alt="PCA visualization of four sandbox sessions"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 06-D. Exploratory K-Means and PCA analysis
+      based on four reported behavioral sessions.
+    </figcaption>
+  </figure>
+
+  <a class="mb-next" href="#validation">
+    <span>NEXT CHAPTER / 07</span>
+    <strong>Validation and Engineering Impact</strong>
+    <span aria-hidden="true">↗</span>
+  </a>
+</section>
+
+<!-- =============================================
+     07 — VALIDATION / RESULTS
+============================================= -->
+
+<section class="xp-chapter xp-reveal"
+         id="validation"
+         aria-labelledby="mb-title-07">
+
+  <div class="xp-chapter-label">
+    <span>07</span> EVALUATION / LIMITATIONS / ROADMAP
+  </div>
+
+  <h2 id="mb-title-07">
+    Security Validation
+    <span>&amp; Engineering Impact</span>
+  </h2>
+
+  <p class="xp-chapter-lead">
+    The engineering assessment connects intended
+    capabilities, verification criteria, available
+    evidence and outstanding security limitations.
+  </p>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">7.1 / VALIDATION</span>
+    <h3 class="xp-overview-heading">
+      Functional and Security Validation Matrix
+    </h3>
+
+    <p>
+      Validation follows a reproducible sequence:
+      Requirement, Test Method, Expected Result,
+      Observation, Evidence and Final Status.
+    </p>
+
+    <p>
+      The supplied validation illustration is treated
+      as a test-plan representation. A PASS requires
+      original execution evidence and cannot be inferred
+      from a status label in a screenshot.
+    </p>
+  </div>
+
+  <div class="mb-table-wrap">
+    <table class="mb-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Validation Target</th>
+          <th>Evidence Required</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>V01</td><td>Sample submission</td>
+          <td>Submission logs and hashes</td>
+          <td>Evidence review</td>
+        </tr>
+        <tr>
+          <td>V02</td><td>System activity</td>
+          <td>Host event records</td>
+          <td>Evidence review</td>
+        </tr>
+        <tr>
+          <td>V03</td><td>Network analysis</td>
+          <td>PCAP and session linkage</td>
+          <td>Evidence review</td>
+        </tr>
+        <tr>
+          <td>V04</td><td>IOC extraction</td>
+          <td>Parsed indicator records</td>
+          <td>Evidence review</td>
+        </tr>
+        <tr>
+          <td>V05</td><td>Potential C2</td>
+          <td>Corroborated traffic evidence</td>
+          <td>Evidence review</td>
+        </tr>
+        <tr>
+          <td>V06</td><td>Behavioral reporting</td>
+          <td>Report linked to raw telemetry</td>
+          <td>Evidence review</td>
+        </tr>
+        <tr>
+          <td>V07</td><td>Dataset generation</td>
+          <td>Original session CSV</td>
+          <td>Source data provided</td>
+        </tr>
+        <tr>
+          <td>V08</td><td>Behavioral clustering</td>
+          <td>Reproducible ML experiment</td>
+          <td>Exploratory</td>
+        </tr>
+        <tr>
+          <td>V09</td><td>Repository indexing</td>
+          <td>Index-to-artifact trace</td>
+          <td>Evidence review</td>
+        </tr>
+        <tr>
+          <td>V10</td><td>Sandbox isolation</td>
+          <td>Guest-host and network tests</td>
+          <td>Not verified</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 07-A / TEST COVERAGE</span>
+        <h3>Functional and Security Validation Matrix</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/07-a-validation-matrix.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/07-a-validation-matrix.png"
+           alt="MALBOX validation matrix"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 07-A. Illustrative validation matrix.
+      Displayed PASS labels are not independently
+      verified laboratory results.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">7.2 / DEMONSTRATION</span>
+    <h3 class="xp-overview-heading">
+      End-to-End Malware Investigation
+    </h3>
+
+    <p>
+      The integrated workflow connects sample submission,
+      static classification, analyst-selected dynamic
+      execution, system and network investigation,
+      IOC extraction and structured reporting.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 07-B / INVESTIGATION</span>
+        <h3>End-to-End Analysis Overview</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/07-b-end-to-end-investigation.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/07-b-end-to-end-investigation.png"
+           alt="MALBOX unified investigation interface"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 07-B. Reconstructed unified
+      malware investigation demonstration.
+    </figcaption>
+  </figure>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">7.3 / ENGINEERING RESULTS</span>
+    <h3 class="xp-overview-heading">
+      Engineering Contributions and Limitations
+    </h3>
+
+    <p>
+      MALBOX combines custom application development,
+      PE feature engineering, machine learning inference,
+      Windows sandbox orchestration, behavioral collection,
+      PCAP investigation and centralized reporting.
+    </p>
+
+    <p>
+      Four documented behavioral sessions support an
+      exploratory dataset and clustering experiment.
+      Model generalization, sandbox containment,
+      detection effectiveness and enterprise reliability
+      require further validation.
+    </p>
+  </div>
+
+  <div class="mb-two-col">
+
+    <div class="mb-note">
+      <strong>Engineering contributions</strong>
+      <p>
+        Integrated static and dynamic analysis,
+        event correlation, structured reports,
+        investigation workflow and behavioral feature design.
+      </p>
+    </div>
+
+    <div class="mb-note">
+      <strong>Verification priorities</strong>
+      <p>
+        Reproducible model benchmarks, isolation tests,
+        telemetry coverage, false-positive analysis,
+        artifact provenance and C2 corroboration.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="xp-overview-block">
+    <span class="xp-overview-kicker">7.4 / ROADMAP</span>
+    <h3 class="xp-overview-heading">
+      Future Engineering Development
+    </h3>
+
+    <p>
+      Near-term improvements focus on sandbox isolation,
+      expanded behavioral datasets and YARA/Sigma-based
+      validation. Later work will explore malware-family
+      classification, collaborative investigations,
+      multiple guest environments and SIEM/XDR integration.
+    </p>
+  </div>
+
+  <figure class="xp-overview-figure mb-figure">
+    <div class="xp-figure-heading">
+      <div><span>FIGURE 07-C / FUTURE DEVELOPMENT</span>
+        <h3>Engineering Roadmap</h3></div>
+    </div>
+    <a class="xp-figure-image-link"
+       href="../assets/img/projects/malbox/07-c-future-roadmap.png"
+       target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/projects/malbox/07-c-future-roadmap.png"
+           alt="MALBOX engineering roadmap"
+           loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      Figure 07-C. Planned engineering enhancements,
+      not completed implementation claims.
+    </figcaption>
+  </figure>
+
+  <div class="mb-conclusion">
+    <span>ENGINEERING CONCLUSION</span>
+
+    <h3>
+      Static Evidence. Observed Behavior.
+      Defensible Investigation.
+    </h3>
+
+    <p>
+      MALBOX demonstrates the engineering integration
+      of machine learning, controlled executable analysis,
+      system telemetry, network investigation and
+      structured behavioral intelligence.
+
+      The next objective is to strengthen experimental
+      reproducibility, security validation and measurable
+      detection reliability.
+    </p>
+  </div>
+
+  <a class="mb-next" href="../index.html#projects">
+    <span>BACK TO PORTFOLIO</span>
+    <strong>Explore Other Engineering Projects</strong>
+    <span aria-hidden="true">↗</span>
+  </a>
+
+</section>
+
+</article>
+</div>
+</main>
+
+<footer class="mb-footer">
+  <div class="xp-shell">
+    <span>© 2026 AMINE MAOUHOUB / MALBOX</span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
+
