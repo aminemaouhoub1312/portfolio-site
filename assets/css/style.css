@@ -4220,4 +4220,10 @@ summary:focus-visible {
     #ed2939 66.66% 100%
   );
 }
-
+@media (max-width: 768px) {
+  .chip-bottom {
+    left: -15px;
+    bottom: 3%;
+    font-size: 8px;
+  }
+}
