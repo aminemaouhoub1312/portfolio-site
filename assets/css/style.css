@@ -477,10 +477,21 @@ summary:focus-visible {
 }
 
 .hero-lede {
+  color: var(--text);
   font-weight: 800;
-  font-size: 13px;
-  margin: 32px 0 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 32px 0 8px;
   letter-spacing: -.02em;
+}
+
+.hero-specializations {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.8;
+  letter-spacing: -.02em;
+  margin: 0 0 18px;
 }
 
 .middle-dot {
@@ -489,7 +500,7 @@ summary:focus-visible {
 }
 
 .hero-desc {
-  max-width: 530px;
+  max-width: 620px;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.85;
