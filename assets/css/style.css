@@ -4206,4 +4206,18 @@ summary:focus-visible {
 
 }
 
+.france-flag {
+  display: inline-block;
+  width: 21px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 1px;
+
+  background: linear-gradient(
+    to right,
+    #002395 0% 33.33%,
+    #ffffff 33.33% 66.66%,
+    #ed2939 66.66% 100%
+  );
+}
 
