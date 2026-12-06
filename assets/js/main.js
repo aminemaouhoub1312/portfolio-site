@@ -554,3 +554,180 @@ educationButtons.forEach(button => {
 // ============================================================
 // END — INLINE CERTIFICATE PREVIEW
 // ============================================================
+
+
+// ============================================================
+// 8. SKILLS — INLINE CAPABILITY PANELS
+// Six domains | Interactive panels | Accessible accordion
+// ============================================================
+
+(() => {
+
+  const section = document.getElementById('skills');
+
+  if (!section) return;
+
+  const buttons = [
+    ...section.querySelectorAll('.toolkit-toggle')
+  ];
+
+  const panels = [
+    ...section.querySelectorAll('.toolkit-panel')
+  ];
+
+  let activeButton = null;
+
+
+  // ----------------------------------------------------------
+  // 1. CLOSE ALL SKILL PANELS
+  // ----------------------------------------------------------
+
+  function closePanel(restoreFocus = false) {
+
+    const previous = activeButton;
+
+    buttons.forEach(button => {
+
+      button.setAttribute(
+        'aria-expanded',
+        'false'
+      );
+
+      button.closest('.toolkit-card')
+        ?.classList.remove('is-open');
+
+    });
+
+    panels.forEach(panel => {
+      panel.hidden = true;
+    });
+
+    activeButton = null;
+
+    if (restoreFocus && previous) {
+      previous.focus();
+    }
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 2. OPEN / TOGGLE SKILL PANEL
+  // ----------------------------------------------------------
+
+  buttons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+      const panelId = button.getAttribute(
+        'aria-controls'
+      );
+
+      const panel = document.getElementById(
+        panelId
+      );
+
+      if (!panel || !section.contains(panel)) {
+        return;
+      }
+
+      const wasOpen =
+        button.getAttribute('aria-expanded') === 'true';
+
+
+      // Close previously expanded panels
+
+      closePanel();
+
+
+      // Clicking an open card closes it
+
+      if (wasOpen) return;
+
+
+      // Open the selected panel
+
+      panel.hidden = false;
+
+      button.setAttribute(
+        'aria-expanded',
+        'true'
+      );
+
+      button.closest('.toolkit-card')
+        ?.classList.add('is-open');
+
+      activeButton = button;
+
+
+      // Responsive scrolling
+
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+      if (window.matchMedia(
+        '(max-width: 1100px)'
+      ).matches) {
+
+        panel.scrollIntoView({
+
+          behavior: reducedMotion
+            ? 'instant'
+            : 'smooth',
+
+          block: 'start'
+
+        });
+
+      }
+
+    });
+
+  });
+
+
+  // ----------------------------------------------------------
+  // 3. CLOSE BUTTONS
+  // ----------------------------------------------------------
+
+  section.querySelectorAll(
+    '.toolkit-close'
+  ).forEach(button => {
+
+    button.addEventListener('click', () => {
+
+      closePanel(true);
+
+    });
+
+  });
+
+
+  // ----------------------------------------------------------
+  // 4. ESCAPE KEY SUPPORT
+  // ----------------------------------------------------------
+
+  section.addEventListener('keydown', event => {
+
+    if (event.key === 'Escape' && activeButton) {
+
+      closePanel(true);
+
+    }
+
+  });
+
+
+  // ----------------------------------------------------------
+  // 5. INITIAL COLLAPSED STATE
+  // ----------------------------------------------------------
+
+  closePanel();
+
+})();
+
+
+// ============================================================
+// END — SKILLS CAPABILITY PANELS
+// ============================================================
