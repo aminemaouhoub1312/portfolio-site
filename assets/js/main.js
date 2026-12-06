@@ -288,3 +288,134 @@ educationButtons.forEach(button => {
 // ============================================================
 // END OF MAIN JAVASCRIPT
 // ============================================================
+
+
+// ============================================================
+// 7. CISCO CERTIFICATES — PDF PREVIEW
+// ============================================================
+
+(() => {
+
+  const certificateButtons = document.querySelectorAll(
+    '.cert-cisco-card[data-cert-pdf]'
+  );
+
+  const dialog = document.getElementById(
+    'cert-preview-dialog'
+  );
+
+  const frame = document.getElementById(
+    'cert-preview-frame'
+  );
+
+  const title = document.getElementById(
+    'cert-preview-title'
+  );
+
+  const closeButton = document.getElementById(
+    'cert-preview-close'
+  );
+
+  const originalLink = document.getElementById(
+    'cert-preview-open'
+  );
+
+  if (
+    !certificateButtons.length ||
+    !dialog ||
+    !frame ||
+    !title ||
+    !closeButton ||
+    !originalLink
+  ) {
+    return;
+  }
+
+  let previousTrigger = null;
+
+  // ----------------------------------------------------------
+  // OPEN CERTIFICATE
+  // ----------------------------------------------------------
+
+  function openCertificate(button) {
+
+    const pdfPath = button.dataset.certPdf;
+    const certificateTitle = button.dataset.certTitle;
+
+    if (!pdfPath) return;
+
+    previousTrigger = button;
+
+    title.textContent =
+      certificateTitle || 'Certificate Preview';
+
+    originalLink.href = pdfPath;
+
+    // Fallback for browsers without native dialog support.
+    if (typeof dialog.showModal !== 'function') {
+      window.open(pdfPath, '_blank', 'noopener');
+      return;
+    }
+
+    frame.src = pdfPath;
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+  }
+
+  // ----------------------------------------------------------
+  // CLOSE CERTIFICATE
+  // ----------------------------------------------------------
+
+  function closeCertificate() {
+
+    if (dialog.open) {
+      dialog.close();
+    }
+
+  }
+
+  certificateButtons.forEach(button => {
+
+    button.addEventListener('click', () => {
+      openCertificate(button);
+    });
+
+  });
+
+  closeButton.addEventListener(
+    'click',
+    closeCertificate
+  );
+
+  // Close on backdrop click.
+  dialog.addEventListener('click', event => {
+
+    if (event.target === dialog) {
+      closeCertificate();
+    }
+
+  });
+
+  // Release PDF viewer resources when the modal closes.
+  dialog.addEventListener('close', () => {
+
+    frame.removeAttribute('src');
+
+    if (previousTrigger?.isConnected) {
+      previousTrigger.focus();
+    }
+
+  });
+
+  // Escape is handled by the native dialog element.
+
+})();
+
+// ============================================================
+// END — CISCO CERTIFICATE PREVIEW
+// ============================================================
+
+
