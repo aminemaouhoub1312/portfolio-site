@@ -1,38 +1,56 @@
-
 'use strict';
 
 // ============================================================
 // AMINE MAOUHOUB — PREMIUM PORTFOLIO
-// Main JavaScript
-// Theme | Navigation | Images | Education Accordion
+// MAIN JAVASCRIPT — VERSION 2026
+//
+// 01. Light / Dark Theme
+// 02. Mobile Navigation
+// 03. Active Navigation
+// 04. Image Loading
+// 05. Automatic Copyright Year
+// 06. Education Accordion
+// 07. Certifications — PDF Preview
+// 08. Skills — Capability Panels
+// 09. Experience — Independent Panels
 // ============================================================
 
 
 // ============================================================
-// 1. LIGHT / DARK THEME
+// 01. LIGHT / DARK THEME
 // ============================================================
 
 const root = document.documentElement;
 const themeButton = document.getElementById('theme-toggle');
 
 try {
-  const savedTheme = localStorage.getItem('amine-portfolio-theme');
+
+  const savedTheme = localStorage.getItem(
+    'amine-portfolio-theme'
+  );
 
   if (savedTheme === 'light' || savedTheme === 'dark') {
     root.dataset.theme = savedTheme;
   }
+
 } catch (_) {
   // Browser storage may be unavailable.
 }
 
+
 function syncThemeLabel() {
+
   const isDark = root.dataset.theme !== 'light';
 
   if (themeButton) {
+
     themeButton.setAttribute(
       'aria-label',
-      isDark ? 'Switch to light mode' : 'Switch to dark mode'
+      isDark
+        ? 'Switch to light mode'
+        : 'Switch to dark mode'
     );
+
   }
 
   const themeMeta = document.querySelector(
@@ -40,48 +58,63 @@ function syncThemeLabel() {
   );
 
   if (themeMeta) {
+
     themeMeta.setAttribute(
       'content',
       isDark ? '#090c0f' : '#f3f5ef'
     );
+
   }
+
 }
 
+
 syncThemeLabel();
+
 
 if (themeButton) {
 
   themeButton.addEventListener('click', () => {
 
     root.dataset.theme =
-      root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme === 'light'
+        ? 'dark'
+        : 'light';
 
     try {
+
       localStorage.setItem(
         'amine-portfolio-theme',
         root.dataset.theme
       );
+
     } catch (_) {
       // Ignore storage errors.
     }
 
     syncThemeLabel();
+
   });
 
 }
 
 
 // ============================================================
-// 2. MOBILE NAVIGATION
+// 02. MOBILE NAVIGATION
 // ============================================================
 
 const menuToggle = document.getElementById('menu-toggle');
 const nav = document.getElementById('nav');
 
+
 function setMenuOpen(open) {
+
   if (!nav || !menuToggle) return;
 
-  nav.classList.toggle('open', open);
+  nav.classList.toggle(
+    'open',
+    open
+  );
 
   menuToggle.setAttribute(
     'aria-expanded',
@@ -90,43 +123,66 @@ function setMenuOpen(open) {
 
   menuToggle.setAttribute(
     'aria-label',
-    open ? 'Close navigation menu' : 'Open navigation menu'
+    open
+      ? 'Close navigation menu'
+      : 'Open navigation menu'
   );
+
 }
+
 
 if (menuToggle && nav) {
 
   menuToggle.addEventListener('click', () => {
-    setMenuOpen(!nav.classList.contains('open'));
+
+    setMenuOpen(
+      !nav.classList.contains('open')
+    );
+
   });
+
 
   nav.querySelectorAll('a').forEach(link => {
+
     link.addEventListener('click', () => {
+
       setMenuOpen(false);
+
     });
+
   });
+
 
   document.addEventListener('keydown', event => {
+
     if (event.key === 'Escape') {
+
       setMenuOpen(false);
+
     }
+
   });
 
+
   document.addEventListener('click', event => {
+
     if (
       nav.classList.contains('open') &&
       !nav.contains(event.target) &&
       !menuToggle.contains(event.target)
     ) {
+
       setMenuOpen(false);
+
     }
+
   });
 
 }
 
 
 // ============================================================
-// 3. ACTIVE NAVIGATION LINK
+// 03. ACTIVE NAVIGATION LINK
 // ============================================================
 
 const navLinks = [
@@ -137,55 +193,84 @@ const sections = [
   ...document.querySelectorAll('main section[id]')
 ];
 
+
 function setActiveNavigation(id) {
 
   navLinks.forEach(link => {
+
     const isActive =
       link.getAttribute('href') === `#${id}`;
 
-    link.classList.toggle('active', isActive);
+    link.classList.toggle(
+      'active',
+      isActive
+    );
 
     if (isActive) {
-      link.setAttribute('aria-current', 'location');
+
+      link.setAttribute(
+        'aria-current',
+        'location'
+      );
+
     } else {
-      link.removeAttribute('aria-current');
+
+      link.removeAttribute(
+        'aria-current'
+      );
+
     }
+
   });
 
 }
 
+
 if ('IntersectionObserver' in window) {
 
   const activeObserver = new IntersectionObserver(
+
     entries => {
 
       const visible = entries
-        .filter(entry => entry.isIntersecting)
+
+        .filter(
+          entry => entry.isIntersecting
+        )
+
         .sort(
           (a, b) =>
-            b.intersectionRatio - a.intersectionRatio
+            b.intersectionRatio -
+            a.intersectionRatio
         );
 
       if (!visible.length) return;
 
-      setActiveNavigation(visible[0].target.id);
+      setActiveNavigation(
+        visible[0].target.id
+      );
 
     },
+
     {
       rootMargin: '-18% 0px -42% 0px',
       threshold: [0, 0.1, 0.3, 0.6]
     }
+
   );
 
+
   sections.forEach(section => {
+
     activeObserver.observe(section);
+
   });
 
 }
 
 
 // ============================================================
-// 4. OPTIONAL IMAGE LOADING
+// 04. IMAGE LOADING
 // ============================================================
 
 document.querySelectorAll(
@@ -193,112 +278,201 @@ document.querySelectorAll(
 ).forEach(img => {
 
   function showIfReady() {
+
     if (img.naturalWidth > 0) {
+
       img.classList.add('loaded');
+
     }
+
   }
 
+
   if (img.complete) {
+
     showIfReady();
+
   } else {
+
     img.addEventListener(
       'load',
       showIfReady,
       { once: true }
     );
+
   }
 
 });
 
 
 // ============================================================
-// 5. AUTOMATIC COPYRIGHT YEAR
+// 05. AUTOMATIC COPYRIGHT YEAR
 // ============================================================
 
 const yearElement = document.getElementById('year');
 
+
 if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
+
+  yearElement.textContent =
+    new Date().getFullYear();
+
 }
 
 
 // ============================================================
-// 6. EDUCATION ACCORDION
-// ECE PARIS + ENSA TANGIER
+// SHARED UTILITY — RESPONSIVE PANEL SCROLLING
 // ============================================================
 
-const educationButtons = document.querySelectorAll(
-  '.timeline-toggle'
-);
-
-educationButtons.forEach(button => {
-
-  const panelId = button.getAttribute('aria-controls');
-  const panel = document.getElementById(panelId);
+function scrollPanelOnMobile(
+  panel,
+  maxWidth,
+  block = 'nearest'
+) {
 
   if (!panel) return;
 
-  let schoolName = 'Education';
 
-  if (panelId === 'ece-details') {
-    schoolName = 'ECE Paris';
-  }
+  const isMobile = window.matchMedia(
+    `(max-width: ${maxWidth}px)`
+  ).matches;
 
-  if (panelId === 'ensa-details') {
-    schoolName = 'ENSA Tangier';
-  }
 
-  function setEducationExpanded(expanded) {
+  if (!isMobile) return;
 
-    button.setAttribute(
-      'aria-expanded',
-      String(expanded)
-    );
 
-    button.setAttribute(
-      'aria-label',
-      expanded
-        ? `Close ${schoolName} details`
-        : `Open ${schoolName} details`
-    );
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
 
-    panel.hidden = !expanded;
 
-    button.classList.toggle(
-      'is-open',
-      expanded
-    );
-  }
+  window.requestAnimationFrame(() => {
 
-  // Initialize in the collapsed state.
-  setEducationExpanded(false);
+    if (panel.hidden) return;
 
-  button.addEventListener('click', () => {
+    panel.scrollIntoView({
 
-    const expanded =
-      button.getAttribute('aria-expanded') === 'true';
+      behavior: reducedMotion
+        ? 'instant'
+        : 'smooth',
 
-    setEducationExpanded(!expanded);
+      block: block
+
+    });
 
   });
 
-});
+}
 
 
 // ============================================================
-// END OF MAIN JAVASCRIPT
+// 06. EDUCATION ACCORDION
+// ECE PARIS + ENSA TANGIER
+// Independent education panels
 // ============================================================
 
+(() => {
+
+  const section = document.getElementById('education');
+
+  if (!section) return;
 
 
-'use strict';
+  const educationButtons = section.querySelectorAll(
+    '.timeline-toggle'
+  );
+
+
+  educationButtons.forEach(button => {
+
+    const panelId = button.getAttribute(
+      'aria-controls'
+    );
+
+    const panel = document.getElementById(
+      panelId
+    );
+
+
+    if (!panel || !section.contains(panel)) {
+      return;
+    }
+
+
+    let schoolName = 'Education';
+
+
+    if (panelId === 'ece-details') {
+
+      schoolName = 'ECE Paris';
+
+    }
+
+
+    if (panelId === 'ensa-details') {
+
+      schoolName = 'ENSA Tangier';
+
+    }
+
+
+    // --------------------------------------------------------
+    // EXPAND / COLLAPSE EDUCATION
+    // --------------------------------------------------------
+
+    function setEducationExpanded(expanded) {
+
+      button.setAttribute(
+        'aria-expanded',
+        String(expanded)
+      );
+
+      button.setAttribute(
+
+        'aria-label',
+
+        expanded
+          ? `Close ${schoolName} details`
+          : `Open ${schoolName} details`
+
+      );
+
+      panel.hidden = !expanded;
+
+      button.classList.toggle(
+        'is-open',
+        expanded
+      );
+
+    }
+
+
+    // Initial collapsed state
+
+    setEducationExpanded(false);
+
+
+    // Toggle education panel
+
+    button.addEventListener('click', () => {
+
+      const expanded =
+        button.getAttribute(
+          'aria-expanded'
+        ) === 'true';
+
+      setEducationExpanded(!expanded);
+
+    });
+
+  });
+
+})();
+
 
 // ============================================================
-// 7. CERTIFICATIONS — INLINE CERTIFICATE PREVIEW
+// 07. CERTIFICATIONS — INLINE PDF PREVIEW
 // Cisco Networking Academy
-//
-// Three-column cards | Inline PDF | Accessible Accordion
-// Same interaction principle as Education Timeline
 // ============================================================
 
 (() => {
@@ -313,26 +487,38 @@ educationButtons.forEach(button => {
 
   if (!section) return;
 
+
   const certificateButtons = [
+
     ...section.querySelectorAll(
       '.cert-expand[data-cert-src]'
     )
+
   ];
 
+
   const certificatePanels = [
+
     ...section.querySelectorAll(
       '.cert-inline-panel'
     )
+
   ];
+
 
   let lastTrigger = null;
 
 
   // ----------------------------------------------------------
-  // 2. RESET / CLOSE CERTIFICATE PANELS
+  // 2. CLOSE ALL CERTIFICATE PANELS
   // ----------------------------------------------------------
 
-  function closeAllCertificates() {
+  function closeAllCertificates(
+    restoreFocus = false
+  ) {
+
+    const previous = lastTrigger;
+
 
     certificateButtons.forEach(button => {
 
@@ -347,33 +533,50 @@ educationButtons.forEach(button => {
 
     });
 
+
     certificatePanels.forEach(panel => {
 
       panel.hidden = true;
+
 
       const iframe = panel.querySelector(
         'iframe'
       );
 
       if (iframe) {
+
         iframe.removeAttribute('src');
+
       }
+
 
       const originalLink = panel.querySelector(
         '.cert-inline-original'
       );
 
       if (originalLink) {
+
         originalLink.removeAttribute('href');
+
       }
 
     });
+
+
+    lastTrigger = null;
+
+
+    if (restoreFocus && previous?.isConnected) {
+
+      previous.focus();
+
+    }
 
   }
 
 
   // ----------------------------------------------------------
-  // 3. OPEN CERTIFICATE BELOW ITS ROW
+  // 3. OPEN CERTIFICATE
   // ----------------------------------------------------------
 
   function openCertificate(button) {
@@ -382,34 +585,21 @@ educationButtons.forEach(button => {
       'aria-controls'
     );
 
-    const panel = panelId
-      ? document.getElementById(panelId)
-      : null;
-
-    if (!panel || !section.contains(panel)) {
-      return;
-    }
-
-    const pdfPath = button.dataset.certSrc;
-    const certificateTitle =
-      button.dataset.certTitle || 'Certificate';
-
-    if (!pdfPath) return;
-
-    const wasOpen =
-      button.getAttribute('aria-expanded') === 'true';
-
-    // Only one certificate is expanded at a time.
-    closeAllCertificates();
-
-    // Clicking an already-open card closes it.
-    if (wasOpen) {
-      return;
-    }
-
-    const title = panel.querySelector(
-      '.cert-inline-header h3'
+    const panel = document.getElementById(
+      panelId
     );
+
+
+    if (
+      !panel ||
+      !section.contains(panel) ||
+      !button.dataset.certSrc
+    ) {
+
+      return;
+
+    }
+
 
     const iframe = panel.querySelector(
       '.cert-inline-document iframe'
@@ -419,24 +609,57 @@ educationButtons.forEach(button => {
       '.cert-inline-original'
     );
 
-    if (!iframe || !originalLink) {
-      return;
-    }
 
-    // Update the certificate title.
+    if (!iframe || !originalLink) return;
+
+
+    const wasOpen =
+      button.getAttribute(
+        'aria-expanded'
+      ) === 'true';
+
+
+    // Only one certificate can remain open
+
+    closeAllCertificates();
+
+
+    if (wasOpen) return;
+
+
+    const pdfPath = button.dataset.certSrc;
+
+    const certificateTitle =
+      button.dataset.certTitle ||
+      'Certificate';
+
+
+    const title = panel.querySelector(
+      '.cert-inline-header h3'
+    );
+
+
     if (title) {
+
       title.textContent = certificateTitle;
+
     }
 
-    // Load the original certificate only when requested.
-    iframe.title = `Certificate: ${certificateTitle}`;
+
+    // Load the PDF
+
+    iframe.title =
+      `Certificate: ${certificateTitle}`;
+
     iframe.src = pdfPath;
 
-    // Keep an accessible link to the original document.
     originalLink.href = pdfPath;
 
-    // Expand the certificate panel.
+
+    // Display certificate panel
+
     panel.hidden = false;
+
 
     button.setAttribute(
       'aria-expanded',
@@ -447,52 +670,38 @@ educationButtons.forEach(button => {
       'is-open'
     );
 
+
     lastTrigger = button;
 
-    // On small screens, bring the expanded document
-    // into view without opening a new page.
-    if (window.matchMedia(
-      '(max-width: 650px)'
-    ).matches) {
 
-      const reducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
+    // Responsive scrolling
 
-      window.requestAnimationFrame(() => {
-
-        panel.scrollIntoView({
-          behavior: reducedMotion ? 'auto' : 'smooth',
-          block: 'start'
-        });
-
-      });
-
-    }
+    scrollPanelOnMobile(
+      panel,
+      650,
+      'start'
+    );
 
   }
 
 
   // ----------------------------------------------------------
-  // 4. CARD CLICK HANDLERS
+  // 4. CERTIFICATE BUTTONS
   // ----------------------------------------------------------
 
   certificateButtons.forEach(button => {
 
-    button.setAttribute(
-      'aria-expanded',
-      'false'
-    );
-
     button.addEventListener('click', () => {
+
       openCertificate(button);
+
     });
 
   });
 
 
   // ----------------------------------------------------------
-  // 5. CLOSE BUTTONS
+  // 5. CLOSE CERTIFICATE BUTTONS
   // ----------------------------------------------------------
 
   certificatePanels.forEach(panel => {
@@ -503,13 +712,10 @@ educationButtons.forEach(button => {
 
     if (!closeButton) return;
 
+
     closeButton.addEventListener('click', () => {
 
-      closeAllCertificates();
-
-      if (lastTrigger && lastTrigger.isConnected) {
-        lastTrigger.focus();
-      }
+      closeAllCertificates(true);
 
     });
 
@@ -520,60 +726,74 @@ educationButtons.forEach(button => {
   // 6. ESCAPE KEY SUPPORT
   // ----------------------------------------------------------
 
-  document.addEventListener('keydown', event => {
+  section.addEventListener('keydown', event => {
 
-    if (event.key !== 'Escape') {
-      return;
-    }
+    if (event.key !== 'Escape') return;
 
-    const hasOpenCertificate = certificatePanels.some(
-      panel => !panel.hidden
-    );
 
-    if (!hasOpenCertificate) {
-      return;
-    }
+    const hasOpenCertificate =
+      certificatePanels.some(
+        panel => !panel.hidden
+      );
 
-    closeAllCertificates();
 
-    if (lastTrigger && lastTrigger.isConnected) {
-      lastTrigger.focus();
+    if (hasOpenCertificate) {
+
+      closeAllCertificates(true);
+
     }
 
   });
 
 
   // ----------------------------------------------------------
-  // 7. INITIAL STATE
+  // 7. INITIAL COLLAPSED STATE
   // ----------------------------------------------------------
 
   closeAllCertificates();
 
 })();
 
-// ============================================================
-// END — INLINE CERTIFICATE PREVIEW
-// ============================================================
-
 
 // ============================================================
-// 8. SKILLS — INLINE CAPABILITY PANELS
-// Six domains | Interactive panels | Accessible accordion
+// 08. SKILLS — INLINE CAPABILITY PANELS
+//
+// 01. AI Engineering
+// 02. AI for Cybersecurity
+// 03. AI Security Engineering
+// 04. Cyber & AI Governance
+// 05. Cybersecurity Engineering
+// 06. Cloud Security & DevSecOps
+//
+// One skill panel open at a time
 // ============================================================
 
 (() => {
 
-  const section = document.getElementById('skills');
+  const section = document.getElementById(
+    'skills'
+  );
 
   if (!section) return;
 
+
   const buttons = [
-    ...section.querySelectorAll('.toolkit-toggle')
+
+    ...section.querySelectorAll(
+      '.toolkit-toggle'
+    )
+
   ];
 
+
   const panels = [
-    ...section.querySelectorAll('.toolkit-panel')
+
+    ...section.querySelectorAll(
+      '.toolkit-panel'
+    )
+
   ];
+
 
   let activeButton = null;
 
@@ -582,9 +802,12 @@ educationButtons.forEach(button => {
   // 1. CLOSE ALL SKILL PANELS
   // ----------------------------------------------------------
 
-  function closePanel(restoreFocus = false) {
+  function closePanel(
+    restoreFocus = false
+  ) {
 
     const previous = activeButton;
+
 
     buttons.forEach(button => {
 
@@ -596,16 +819,28 @@ educationButtons.forEach(button => {
       button.closest('.toolkit-card')
         ?.classList.remove('is-open');
 
+      button.classList.remove('is-open');
+
     });
 
+
     panels.forEach(panel => {
+
       panel.hidden = true;
+
     });
+
 
     activeButton = null;
 
-    if (restoreFocus && previous) {
+
+    if (
+      restoreFocus &&
+      previous?.isConnected
+    ) {
+
       previous.focus();
+
     }
 
   }
@@ -627,60 +862,60 @@ educationButtons.forEach(button => {
         panelId
       );
 
-      if (!panel || !section.contains(panel)) {
+
+      if (
+        !panel ||
+        !section.contains(panel)
+      ) {
+
         return;
+
       }
 
+
       const wasOpen =
-        button.getAttribute('aria-expanded') === 'true';
+        button.getAttribute(
+          'aria-expanded'
+        ) === 'true';
 
 
-      // Close previously expanded panels
+      // Close previously expanded skills
 
       closePanel();
 
 
-      // Clicking an open card closes it
+      // Clicking an already-open card closes it
 
       if (wasOpen) return;
 
 
-      // Open the selected panel
+      // Open selected skill panel
 
       panel.hidden = false;
+
 
       button.setAttribute(
         'aria-expanded',
         'true'
       );
 
+
       button.closest('.toolkit-card')
         ?.classList.add('is-open');
+
+      button.classList.add('is-open');
+
 
       activeButton = button;
 
 
       // Responsive scrolling
 
-      const reducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
-
-      if (window.matchMedia(
-        '(max-width: 1100px)'
-      ).matches) {
-
-        panel.scrollIntoView({
-
-          behavior: reducedMotion
-            ? 'instant'
-            : 'smooth',
-
-          block: 'start'
-
-        });
-
-      }
+      scrollPanelOnMobile(
+        panel,
+        1100,
+        'start'
+      );
 
     });
 
@@ -710,7 +945,10 @@ educationButtons.forEach(button => {
 
   section.addEventListener('keydown', event => {
 
-    if (event.key === 'Escape' && activeButton) {
+    if (
+      event.key === 'Escape' &&
+      activeButton
+    ) {
 
       closePanel(true);
 
@@ -729,5 +967,240 @@ educationButtons.forEach(button => {
 
 
 // ============================================================
-// END — SKILLS CAPABILITY PANELS
+// 09. EXPERIENCE — INDEPENDENT EXPERIENCE PANELS
+//
+// EXP_001 — N+ONE Datacenters / oneCloud
+// EXP_002 — OCP Group
+//
+// Independent expansion
+// Multiple panels can remain open simultaneously
+// Each panel is displayed below its own experience card
+// ============================================================
+
+(() => {
+
+  const section = document.getElementById(
+    'experience'
+  );
+
+  if (!section) return;
+
+
+  // ----------------------------------------------------------
+  // 1. EXPERIENCE COLUMNS
+  // ----------------------------------------------------------
+
+  const columns = section.querySelectorAll(
+    '.exp-column'
+  );
+
+
+  // ----------------------------------------------------------
+  // 2. INITIALIZE EACH EXPERIENCE INDEPENDENTLY
+  // ----------------------------------------------------------
+
+  columns.forEach(column => {
+
+    const card = column.querySelector(
+      '.exp-card'
+    );
+
+    const toggle = column.querySelector(
+      '.exp-toggle'
+    );
+
+
+    if (!card || !toggle) return;
+
+
+    const panelId = toggle.getAttribute(
+      'aria-controls'
+    );
+
+    const panel = document.getElementById(
+      panelId
+    );
+
+
+    if (
+      !panel ||
+      !column.contains(panel)
+    ) {
+
+      return;
+
+    }
+
+
+    const company =
+      card.querySelector('.exp-company')
+        ?.textContent.trim()
+      || 'experience';
+
+
+    const closeButtons = panel.querySelectorAll(
+      '.exp-close, .exp-collapse'
+    );
+
+
+    // --------------------------------------------------------
+    // 3. EXPAND / COLLAPSE FUNCTION
+    // --------------------------------------------------------
+
+    function setExpanded(
+
+      expanded,
+      restoreFocus = false
+
+    ) {
+
+
+      // Update ARIA state
+
+      toggle.setAttribute(
+        'aria-expanded',
+        String(expanded)
+      );
+
+
+      // Show or hide the current panel only
+
+      panel.hidden = !expanded;
+
+
+      // Active card styling
+
+      card.classList.toggle(
+        'is-open',
+        expanded
+      );
+
+
+      // Active column styling
+
+      column.classList.toggle(
+        'is-expanded',
+        expanded
+      );
+
+
+      // Active arrow styling
+
+      toggle.classList.toggle(
+        'is-open',
+        expanded
+      );
+
+
+      // Accessible button label
+
+      toggle.setAttribute(
+
+        'aria-label',
+
+        expanded
+          ? `Close ${company} experience details`
+          : `View ${company} experience details`
+
+      );
+
+
+      // Restore focus when closing
+
+      if (
+        !expanded &&
+        restoreFocus
+      ) {
+
+        toggle.focus();
+
+      }
+
+    }
+
+
+    // --------------------------------------------------------
+    // 4. ARROW CLICK
+    // --------------------------------------------------------
+
+    toggle.addEventListener('click', () => {
+
+      const isExpanded =
+        toggle.getAttribute(
+          'aria-expanded'
+        ) === 'true';
+
+
+      // Toggle only this experience
+
+      setExpanded(!isExpanded);
+
+
+      // Responsive scrolling when opening
+
+      if (!isExpanded) {
+
+        scrollPanelOnMobile(
+          panel,
+          768,
+          'nearest'
+        );
+
+      }
+
+    });
+
+
+    // --------------------------------------------------------
+    // 5. CLOSE BUTTONS
+    // --------------------------------------------------------
+
+    closeButtons.forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        setExpanded(
+          false,
+          true
+        );
+
+      });
+
+    });
+
+
+    // --------------------------------------------------------
+    // 6. ESCAPE KEY SUPPORT
+    // --------------------------------------------------------
+
+    column.addEventListener('keydown', event => {
+
+      if (
+        event.key === 'Escape' &&
+        !panel.hidden
+      ) {
+
+        setExpanded(
+          false,
+          true
+        );
+
+      }
+
+    });
+
+
+    // --------------------------------------------------------
+    // 7. INITIAL COLLAPSED STATE
+    // --------------------------------------------------------
+
+    setExpanded(false);
+
+  });
+
+})();
+
+
+// ============================================================
+// END — AMINE MAOUHOUB PREMIUM PORTFOLIO
 // ============================================================
