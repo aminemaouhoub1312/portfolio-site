@@ -290,94 +290,199 @@ educationButtons.forEach(button => {
 // ============================================================
 
 
+
+'use strict';
+
 // ============================================================
-// 7. CISCO CERTIFICATES — PDF PREVIEW
+// 7. CERTIFICATIONS — INLINE CERTIFICATE PREVIEW
+// Cisco Networking Academy
+//
+// Three-column cards | Inline PDF | Accessible Accordion
+// Same interaction principle as Education Timeline
 // ============================================================
 
 (() => {
 
-  const certificateButtons = document.querySelectorAll(
-    '.cert-cisco-card[data-cert-pdf]'
+  // ----------------------------------------------------------
+  // 1. ELEMENT REFERENCES
+  // ----------------------------------------------------------
+
+  const section = document.getElementById(
+    'certifications'
   );
 
-  const dialog = document.getElementById(
-    'cert-preview-dialog'
-  );
+  if (!section) return;
 
-  const frame = document.getElementById(
-    'cert-preview-frame'
-  );
+  const certificateButtons = [
+    ...section.querySelectorAll(
+      '.cert-expand[data-cert-src]'
+    )
+  ];
 
-  const title = document.getElementById(
-    'cert-preview-title'
-  );
+  const certificatePanels = [
+    ...section.querySelectorAll(
+      '.cert-inline-panel'
+    )
+  ];
 
-  const closeButton = document.getElementById(
-    'cert-preview-close'
-  );
+  let lastTrigger = null;
 
-  const originalLink = document.getElementById(
-    'cert-preview-open'
-  );
-
-  if (
-    !certificateButtons.length ||
-    !dialog ||
-    !frame ||
-    !title ||
-    !closeButton ||
-    !originalLink
-  ) {
-    return;
-  }
-
-  let previousTrigger = null;
 
   // ----------------------------------------------------------
-  // OPEN CERTIFICATE
+  // 2. RESET / CLOSE CERTIFICATE PANELS
+  // ----------------------------------------------------------
+
+  function closeAllCertificates() {
+
+    certificateButtons.forEach(button => {
+
+      button.setAttribute(
+        'aria-expanded',
+        'false'
+      );
+
+      button.classList.remove(
+        'is-open'
+      );
+
+    });
+
+    certificatePanels.forEach(panel => {
+
+      panel.hidden = true;
+
+      const iframe = panel.querySelector(
+        'iframe'
+      );
+
+      if (iframe) {
+        iframe.removeAttribute('src');
+      }
+
+      const originalLink = panel.querySelector(
+        '.cert-inline-original'
+      );
+
+      if (originalLink) {
+        originalLink.removeAttribute('href');
+      }
+
+    });
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 3. OPEN CERTIFICATE BELOW ITS ROW
   // ----------------------------------------------------------
 
   function openCertificate(button) {
 
-    const pdfPath = button.dataset.certPdf;
-    const certificateTitle = button.dataset.certTitle;
+    const panelId = button.getAttribute(
+      'aria-controls'
+    );
 
-    if (!pdfPath) return;
+    const panel = panelId
+      ? document.getElementById(panelId)
+      : null;
 
-    previousTrigger = button;
-
-    title.textContent =
-      certificateTitle || 'Certificate Preview';
-
-    originalLink.href = pdfPath;
-
-    // Fallback for browsers without native dialog support.
-    if (typeof dialog.showModal !== 'function') {
-      window.open(pdfPath, '_blank', 'noopener');
+    if (!panel || !section.contains(panel)) {
       return;
     }
 
-    frame.src = pdfPath;
+    const pdfPath = button.dataset.certSrc;
+    const certificateTitle =
+      button.dataset.certTitle || 'Certificate';
 
-    if (!dialog.open) {
-      dialog.showModal();
+    if (!pdfPath) return;
+
+    const wasOpen =
+      button.getAttribute('aria-expanded') === 'true';
+
+    // Only one certificate is expanded at a time.
+    closeAllCertificates();
+
+    // Clicking an already-open card closes it.
+    if (wasOpen) {
+      return;
+    }
+
+    const title = panel.querySelector(
+      '.cert-inline-header h3'
+    );
+
+    const iframe = panel.querySelector(
+      '.cert-inline-document iframe'
+    );
+
+    const originalLink = panel.querySelector(
+      '.cert-inline-original'
+    );
+
+    if (!iframe || !originalLink) {
+      return;
+    }
+
+    // Update the certificate title.
+    if (title) {
+      title.textContent = certificateTitle;
+    }
+
+    // Load the original certificate only when requested.
+    iframe.title = `Certificate: ${certificateTitle}`;
+    iframe.src = pdfPath;
+
+    // Keep an accessible link to the original document.
+    originalLink.href = pdfPath;
+
+    // Expand the certificate panel.
+    panel.hidden = false;
+
+    button.setAttribute(
+      'aria-expanded',
+      'true'
+    );
+
+    button.classList.add(
+      'is-open'
+    );
+
+    lastTrigger = button;
+
+    // On small screens, bring the expanded document
+    // into view without opening a new page.
+    if (window.matchMedia(
+      '(max-width: 650px)'
+    ).matches) {
+
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+      window.requestAnimationFrame(() => {
+
+        panel.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+          block: 'start'
+        });
+
+      });
+
     }
 
   }
 
+
   // ----------------------------------------------------------
-  // CLOSE CERTIFICATE
+  // 4. CARD CLICK HANDLERS
   // ----------------------------------------------------------
-
-  function closeCertificate() {
-
-    if (dialog.open) {
-      dialog.close();
-    }
-
-  }
 
   certificateButtons.forEach(button => {
+
+    button.setAttribute(
+      'aria-expanded',
+      'false'
+    );
 
     button.addEventListener('click', () => {
       openCertificate(button);
@@ -385,37 +490,67 @@ educationButtons.forEach(button => {
 
   });
 
-  closeButton.addEventListener(
-    'click',
-    closeCertificate
-  );
 
-  // Close on backdrop click.
-  dialog.addEventListener('click', event => {
+  // ----------------------------------------------------------
+  // 5. CLOSE BUTTONS
+  // ----------------------------------------------------------
 
-    if (event.target === dialog) {
-      closeCertificate();
+  certificatePanels.forEach(panel => {
+
+    const closeButton = panel.querySelector(
+      '.cert-inline-close'
+    );
+
+    if (!closeButton) return;
+
+    closeButton.addEventListener('click', () => {
+
+      closeAllCertificates();
+
+      if (lastTrigger && lastTrigger.isConnected) {
+        lastTrigger.focus();
+      }
+
+    });
+
+  });
+
+
+  // ----------------------------------------------------------
+  // 6. ESCAPE KEY SUPPORT
+  // ----------------------------------------------------------
+
+  document.addEventListener('keydown', event => {
+
+    if (event.key !== 'Escape') {
+      return;
+    }
+
+    const hasOpenCertificate = certificatePanels.some(
+      panel => !panel.hidden
+    );
+
+    if (!hasOpenCertificate) {
+      return;
+    }
+
+    closeAllCertificates();
+
+    if (lastTrigger && lastTrigger.isConnected) {
+      lastTrigger.focus();
     }
 
   });
 
-  // Release PDF viewer resources when the modal closes.
-  dialog.addEventListener('close', () => {
 
-    frame.removeAttribute('src');
+  // ----------------------------------------------------------
+  // 7. INITIAL STATE
+  // ----------------------------------------------------------
 
-    if (previousTrigger?.isConnected) {
-      previousTrigger.focus();
-    }
-
-  });
-
-  // Escape is handled by the native dialog element.
+  closeAllCertificates();
 
 })();
 
 // ============================================================
-// END — CISCO CERTIFICATE PREVIEW
+// END — INLINE CERTIFICATE PREVIEW
 // ============================================================
-
-
