@@ -827,8 +827,8 @@ summary:focus-visible {
 }
 
 .chip-bottom {
-  left: -65px;
-  bottom: 13%;
+  left: -145px;
+  bottom: 7%;
 
   display: flex;
   align-items: center;
