@@ -4280,53 +4280,77 @@ summary:focus-visible {
 }
 
 /* ============================================================
-   EXPERIENCE — PROFESSIONAL ENGINEERING MISSIONS
+   EXPERIENCE — INDEPENDENT EXPANDABLE CARDS
+   N+ONE DATACENTERS / OCP GROUP
+============================================================ */
+
+
+/* ============================================================
+   01. EXPERIENCE GRID
 ============================================================ */
 
 #experience .experience-grid {
   display: grid;
+
   grid-template-columns: repeat(2, minmax(0, 1fr));
+
   gap: 18px;
-  align-items: stretch;
+
+  align-items: start;
+}
+
+
+/* Each experience has its own independent column */
+
+#experience .exp-column {
+  display: flex;
+  flex-direction: column;
+
+  align-self: start;
+
+  min-width: 0;
+  gap: 14px;
 }
 
 
 /* ============================================================
-   EXPERIENCE CARDS
+   02. COMPACT EXPERIENCE CARDS
 ============================================================ */
 
 #experience .exp-card {
   display: flex;
   flex-direction: column;
 
-  position: relative;
-
   min-width: 0;
+  min-height: 320px;
+
   padding: 34px;
 
   background: var(--panel);
   border: 1px solid var(--stroke);
 
   transition:
-    transform .25s ease,
     border-color .25s ease,
     background .25s ease;
 }
 
-#experience .exp-card:hover {
+#experience .exp-card:hover,
+#experience .exp-card.is-open {
   border-color: var(--accent);
-  transform: translateY(-4px);
+  transform: none;
 }
 
 
 /* ============================================================
-   CARD HEADER
+   03. CARD HEADER
 ============================================================ */
 
 #experience .card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  gap: 15px;
 
   margin-bottom: 25px;
 }
@@ -4336,25 +4360,62 @@ summary:focus-visible {
 
   font-family: 'DM Mono', monospace;
   font-size: 11px;
-  letter-spacing: .10em;
-}
 
-#experience .card-symbol {
-  color: var(--accent);
-  font-size: 25px;
+  letter-spacing: .10em;
 }
 
 
 /* ============================================================
-   ROLE & COMPANY
+   04. EXPAND ARROW
+============================================================ */
+
+#experience .exp-toggle {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  flex-shrink: 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--accent);
+
+  font-size: 26px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    transform .2s ease,
+    color .2s ease;
+}
+
+#experience .exp-toggle:hover {
+  transform: translateY(-3px);
+}
+
+#experience .exp-toggle[aria-expanded="true"] {
+  transform: rotate(45deg);
+}
+
+
+/* ============================================================
+   05. ROLE AND COMPANY
 ============================================================ */
 
 #experience .exp-card h3 {
   color: var(--text);
 
-  font-size: clamp(22px, 2.2vw, 29px);
-  font-weight: 800;
+  font-size: clamp(22px, 2.1vw, 28px);
 
+  font-weight: 800;
   letter-spacing: -.045em;
   line-height: 1.35;
 
@@ -4364,8 +4425,8 @@ summary:focus-visible {
 #experience .exp-company {
   color: var(--accent2);
 
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
 
   margin: 0;
 }
@@ -4383,7 +4444,7 @@ summary:focus-visible {
 
 
 /* ============================================================
-   EXPERIENCE DESCRIPTION
+   06. SHORT DESCRIPTION
 ============================================================ */
 
 #experience .card-description {
@@ -4394,93 +4455,284 @@ summary:focus-visible {
   font-size: 13px;
   line-height: 1.9;
 
-  margin: 24px 0 28px;
+  margin: 22px 0 30px;
 }
 
 
 /* ============================================================
-   SECTION LABELS
+   07. CARD FOOTER
 ============================================================ */
 
-#experience .exp-label {
-  color: var(--accent2);
+#experience .card-bottom {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: auto;
+
+  color: var(--subtle);
 
   font-family: 'DM Mono', monospace;
   font-size: 10px;
 
-  font-weight: 500;
-  letter-spacing: .12em;
-
-  margin-bottom: 12px;
+  letter-spacing: .04em;
 }
 
-
-/* ============================================================
-   TECHNICAL SKILLS & TAGS
-============================================================ */
-
-#experience .exp-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-
-  margin-bottom: 28px;
-}
-
-#experience .exp-tags span {
-  display: inline-flex;
-  align-items: center;
-
-  padding: 7px 10px;
-
-  border: 1px solid var(--stroke);
+#experience .status-tag {
+  padding: 6px 9px;
 
   color: var(--muted);
-  background: transparent;
+  border: 1px solid var(--stroke);
+
+  font-size: 10px;
+}
+
+
+/* ============================================================
+   08. INDEPENDENT EXPERIENCE PANEL
+============================================================ */
+
+#experience .exp-panel {
+  width: 100%;
+
+  min-width: 0;
+  margin: 0;
+
+  padding: 28px;
+
+  background: var(--panel);
+
+  border: 1px solid var(--stroke);
+  border-top: 2px solid var(--accent);
+
+  animation: experienceReveal .3s ease;
+
+  scroll-margin-top: 100px;
+}
+
+#experience .exp-panel[hidden] {
+  display: none !important;
+}
+
+
+/* Panel opening animation */
+
+@keyframes experienceReveal {
+
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* ============================================================
+   09. PANEL HEADER
+============================================================ */
+
+#experience .exp-panel-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+
+  border-bottom: 1px solid var(--stroke);
+}
+
+#experience .exp-label {
+  color: var(--accent);
 
   font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  line-height: 1.5;
+  font-size: 11px;
+
+  letter-spacing: .10em;
+}
+
+#experience .exp-close {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  background: transparent;
+  border: 1px solid var(--stroke);
+
+  color: var(--accent);
+
+  font-size: 23px;
+  line-height: 1;
+
+  cursor: pointer;
 
   transition:
-    color .2s ease,
     border-color .2s ease,
     background .2s ease;
 }
 
-#experience .exp-tags span:hover {
-  color: var(--text);
+#experience .exp-close:hover {
   border-color: var(--accent);
   background: rgba(197, 250, 95, .04);
 }
 
 
 /* ============================================================
-   ASSOCIATED PROJECTS
+   10. DETAILS BLOCKS
 ============================================================ */
 
-#experience .exp-projects {
-  border-top: 1px solid var(--stroke);
+#experience .exp-detail-block {
+  min-width: 0;
 
-  padding-top: 22px;
+  margin-bottom: 24px;
   padding-bottom: 24px;
 
-  margin-top: auto;
+  border-bottom: 1px solid var(--stroke);
 }
+
+#experience .exp-detail-block h4 {
+  color: var(--accent2);
+
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+
+  font-weight: 500;
+  letter-spacing: .10em;
+
+  margin: 0 0 15px;
+}
+
+#experience .exp-detail-block p {
+  color: var(--muted);
+
+  font-size: 13px;
+  line-height: 1.9;
+
+  margin: 0;
+}
+
+
+/* ============================================================
+   11. KEY CONTRIBUTIONS
+============================================================ */
+
+#experience .exp-contributions {
+  list-style: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+#experience .exp-contributions li {
+  position: relative;
+
+  padding-left: 17px;
+  margin-bottom: 12px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+#experience .exp-contributions li:last-child {
+  margin-bottom: 0;
+}
+
+#experience .exp-contributions li::before {
+  content: '';
+
+  position: absolute;
+
+  top: 9px;
+  left: 0;
+
+  width: 5px;
+  height: 5px;
+
+  background: var(--accent);
+}
+
+
+/* ============================================================
+   12. TECHNICAL FOCUS TAGS
+============================================================ */
+
+#experience .exp-tags {
+  display: flex;
+
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+#experience .exp-tags span {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 7px 10px;
+
+  background: var(--bg2);
+  border: 1px solid var(--stroke);
+
+  color: var(--muted);
+
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    border-color .2s ease,
+    color .2s ease;
+}
+
+#experience .exp-tags span:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+
+/* ============================================================
+   13. ASSOCIATED PROJECT LINKS
+============================================================ */
 
 #experience .exp-project-link {
   display: flex;
+
   align-items: center;
   justify-content: space-between;
 
   gap: 15px;
 
-  padding: 13px 15px;
-  margin-top: 9px;
-
-  border: 1px solid var(--stroke);
+  padding: 14px 15px;
+  margin-bottom: 10px;
 
   background: var(--bg2);
+  border: 1px solid var(--stroke);
 
   text-decoration: none;
 
@@ -4490,24 +4742,31 @@ summary:focus-visible {
     transform .2s ease;
 }
 
+#experience .exp-project-link:last-child {
+  margin-bottom: 0;
+}
+
 #experience .exp-project-link:hover {
   border-color: var(--accent);
+
   background: rgba(197, 250, 95, .035);
-  transform: translateX(4px);
+
+  transform: translateX(3px);
 }
 
 #experience .exp-project-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 
   min-width: 0;
+
+  gap: 4px;
 }
 
 #experience .exp-project-info strong {
   color: var(--text);
 
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -4521,119 +4780,138 @@ summary:focus-visible {
 #experience .exp-project-link > span {
   color: var(--accent);
 
-  font-size: 19px;
+  font-size: 20px;
 
   flex-shrink: 0;
 }
 
 
 /* ============================================================
-   EXPERIENCE FOOTER
+   14. CLOSE DETAILS BUTTON
 ============================================================ */
 
-#experience .card-bottom {
+#experience .exp-collapse {
   display: flex;
+
   align-items: center;
   justify-content: space-between;
 
-  flex-wrap: wrap;
-  gap: 12px;
+  width: 100%;
 
-  padding-top: 20px;
-  margin-top: 0;
+  padding: 12px 15px;
 
-  border-top: 1px solid var(--stroke);
+  background: transparent;
+  border: 1px solid var(--stroke);
 
   color: var(--muted);
 
   font-family: 'DM Mono', monospace;
   font-size: 10px;
 
-  letter-spacing: .04em;
+  letter-spacing: .07em;
+
+  cursor: pointer;
+
+  transition:
+    color .2s ease,
+    border-color .2s ease;
 }
 
-#experience .status-tag {
-  padding: 6px 9px;
-
-  border: 1px solid var(--stroke);
-
+#experience .exp-collapse span {
   color: var(--accent);
 
-  font-size: 10px;
+  font-size: 18px;
+}
+
+#experience .exp-collapse:hover {
+  border-color: var(--accent);
+  color: var(--text);
 }
 
 
 /* ============================================================
-   RESPONSIVE — TABLET
+   15. RESPONSIVE — TABLET
 ============================================================ */
 
 @media (max-width: 1024px) {
 
   #experience .exp-card {
     padding: 26px;
+
+    min-height: 340px;
+  }
+
+  #experience .exp-panel {
+    padding: 23px;
   }
 
   #experience .exp-card h3 {
     font-size: 23px;
   }
 
-  #experience .card-description {
-    font-size: 13px;
-  }
-
 }
 
 
 /* ============================================================
-   RESPONSIVE — MOBILE
+   16. RESPONSIVE — MOBILE
 ============================================================ */
 
 @media (max-width: 768px) {
 
   #experience .experience-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+
+    gap: 20px;
+  }
+
+  #experience .exp-column {
+    gap: 12px;
   }
 
   #experience .exp-card {
-    padding: 25px;
+    min-height: 270px;
+
+    padding: 24px;
   }
 
   #experience .exp-card h3 {
     font-size: 22px;
   }
 
-  #experience .exp-company {
-    font-size: 13px;
+  #experience .exp-panel {
+    padding: 22px;
   }
 
-  #experience .exp-project-link {
-    padding: 12px;
-  }
-
-  #experience .card-bottom {
-    font-size: 10px;
+  #experience .exp-detail-block p,
+  #experience .exp-contributions li {
+    font-size: 12px;
   }
 
 }
 
 
 /* ============================================================
-   RESPONSIVE — SMALL MOBILE
+   17. RESPONSIVE — SMALL MOBILE
 ============================================================ */
 
 @media (max-width: 440px) {
 
-  #experience .exp-card {
-    padding: 20px;
+  #experience .exp-card,
+  #experience .exp-panel {
+    padding: 19px;
   }
 
   #experience .exp-card h3 {
     font-size: 21px;
   }
 
+  #experience .exp-company {
+    font-size: 12px;
+  }
+
   #experience .exp-tags span {
     font-size: 9px;
+
     padding: 6px 8px;
   }
 
@@ -4645,21 +4923,31 @@ summary:focus-visible {
 
 
 /* ============================================================
-   ACCESSIBILITY — REDUCED MOTION
+   18. ACCESSIBILITY — REDUCED MOTION
 ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
 
+  #experience .exp-panel {
+    animation: none;
+  }
+
   #experience .exp-card,
+  #experience .exp-toggle,
+  #experience .exp-close,
+  #experience .exp-tags span,
   #experience .exp-project-link,
-  #experience .exp-tags span {
+  #experience .exp-collapse {
     transition: none;
   }
 
-  #experience .exp-card:hover,
   #experience .exp-project-link:hover {
     transform: none;
   }
 
 }
 
+
+/* ============================================================
+   END — INDEPENDENT EXPERIENCE CARDS
+============================================================ */
