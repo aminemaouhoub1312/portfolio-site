@@ -3664,4 +3664,51 @@ summary:focus-visible {
   }
 }
 
+/* ============================================================
+   PROJECT COVERS — UNIFIED DISPLAY
+============================================================ */
 
+#projects .project-card .project-media {
+  display: block;
+  position: relative;
+
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+
+  overflow: hidden;
+  background: #0b1115;
+}
+
+/* Display all project cover images */
+
+#projects .project-card .project-media img {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Project numbering */
+
+#projects .project-number {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 3;
+}
+
+/* Keep project covers aligned */
+
+#projects .project-card {
+  height: 100%;
+  overflow: hidden;
+}
