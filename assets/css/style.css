@@ -4279,3 +4279,387 @@ summary:focus-visible {
   #skills .toolkit-card, #skills .toolkit-toggle span { transition: none; }
 }
 
+/* ============================================================
+   EXPERIENCE — PROFESSIONAL ENGINEERING MISSIONS
+============================================================ */
+
+#experience .experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+
+/* ============================================================
+   EXPERIENCE CARDS
+============================================================ */
+
+#experience .exp-card {
+  display: flex;
+  flex-direction: column;
+
+  position: relative;
+
+  min-width: 0;
+  padding: 34px;
+
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    background .25s ease;
+}
+
+#experience .exp-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+
+/* ============================================================
+   CARD HEADER
+============================================================ */
+
+#experience .card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 25px;
+}
+
+#experience .micro-label {
+  color: var(--accent);
+
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .10em;
+}
+
+#experience .card-symbol {
+  color: var(--accent);
+  font-size: 25px;
+}
+
+
+/* ============================================================
+   ROLE & COMPANY
+============================================================ */
+
+#experience .exp-card h3 {
+  color: var(--text);
+
+  font-size: clamp(22px, 2.2vw, 29px);
+  font-weight: 800;
+
+  letter-spacing: -.045em;
+  line-height: 1.35;
+
+  margin: 0 0 7px;
+}
+
+#experience .exp-company {
+  color: var(--accent2);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  margin: 0;
+}
+
+#experience .exp-location {
+  color: var(--muted);
+
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+
+  letter-spacing: .05em;
+
+  margin: 8px 0 0;
+}
+
+
+/* ============================================================
+   EXPERIENCE DESCRIPTION
+============================================================ */
+
+#experience .card-description {
+  max-width: 100%;
+
+  color: var(--muted);
+
+  font-size: 13px;
+  line-height: 1.9;
+
+  margin: 24px 0 28px;
+}
+
+
+/* ============================================================
+   SECTION LABELS
+============================================================ */
+
+#experience .exp-label {
+  color: var(--accent2);
+
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+
+  font-weight: 500;
+  letter-spacing: .12em;
+
+  margin-bottom: 12px;
+}
+
+
+/* ============================================================
+   TECHNICAL SKILLS & TAGS
+============================================================ */
+
+#experience .exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-bottom: 28px;
+}
+
+#experience .exp-tags span {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 7px 10px;
+
+  border: 1px solid var(--stroke);
+
+  color: var(--muted);
+  background: transparent;
+
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  line-height: 1.5;
+
+  transition:
+    color .2s ease,
+    border-color .2s ease,
+    background .2s ease;
+}
+
+#experience .exp-tags span:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: rgba(197, 250, 95, .04);
+}
+
+
+/* ============================================================
+   ASSOCIATED PROJECTS
+============================================================ */
+
+#experience .exp-projects {
+  border-top: 1px solid var(--stroke);
+
+  padding-top: 22px;
+  padding-bottom: 24px;
+
+  margin-top: auto;
+}
+
+#experience .exp-project-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 13px 15px;
+  margin-top: 9px;
+
+  border: 1px solid var(--stroke);
+
+  background: var(--bg2);
+
+  text-decoration: none;
+
+  transition:
+    border-color .2s ease,
+    background .2s ease,
+    transform .2s ease;
+}
+
+#experience .exp-project-link:hover {
+  border-color: var(--accent);
+  background: rgba(197, 250, 95, .035);
+  transform: translateX(4px);
+}
+
+#experience .exp-project-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+#experience .exp-project-info strong {
+  color: var(--text);
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#experience .exp-project-info small {
+  color: var(--muted);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+#experience .exp-project-link > span {
+  color: var(--accent);
+
+  font-size: 19px;
+
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   EXPERIENCE FOOTER
+============================================================ */
+
+#experience .card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding-top: 20px;
+  margin-top: 0;
+
+  border-top: 1px solid var(--stroke);
+
+  color: var(--muted);
+
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+
+  letter-spacing: .04em;
+}
+
+#experience .status-tag {
+  padding: 6px 9px;
+
+  border: 1px solid var(--stroke);
+
+  color: var(--accent);
+
+  font-size: 10px;
+}
+
+
+/* ============================================================
+   RESPONSIVE — TABLET
+============================================================ */
+
+@media (max-width: 1024px) {
+
+  #experience .exp-card {
+    padding: 26px;
+  }
+
+  #experience .exp-card h3 {
+    font-size: 23px;
+  }
+
+  #experience .card-description {
+    font-size: 13px;
+  }
+
+}
+
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+============================================================ */
+
+@media (max-width: 768px) {
+
+  #experience .experience-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  #experience .exp-card {
+    padding: 25px;
+  }
+
+  #experience .exp-card h3 {
+    font-size: 22px;
+  }
+
+  #experience .exp-company {
+    font-size: 13px;
+  }
+
+  #experience .exp-project-link {
+    padding: 12px;
+  }
+
+  #experience .card-bottom {
+    font-size: 10px;
+  }
+
+}
+
+
+/* ============================================================
+   RESPONSIVE — SMALL MOBILE
+============================================================ */
+
+@media (max-width: 440px) {
+
+  #experience .exp-card {
+    padding: 20px;
+  }
+
+  #experience .exp-card h3 {
+    font-size: 21px;
+  }
+
+  #experience .exp-tags span {
+    font-size: 9px;
+    padding: 6px 8px;
+  }
+
+  #experience .exp-project-info small {
+    font-size: 10px;
+  }
+
+}
+
+
+/* ============================================================
+   ACCESSIBILITY — REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #experience .exp-card,
+  #experience .exp-project-link,
+  #experience .exp-tags span {
+    transition: none;
+  }
+
+  #experience .exp-card:hover,
+  #experience .exp-project-link:hover {
+    transform: none;
+  }
+
+}
+
