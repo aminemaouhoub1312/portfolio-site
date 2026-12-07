@@ -5915,5 +5915,47 @@ summary:focus-visible {
    END / ABOUT ME
 ============================================================ */
 
-
-
+/* ============================================================
+   18. CONTACT — DIRECT CONTACT & MESSAGE FORM
+   Scoped to #contact; independent from light/dark theme.
+============================================================ */
+#contact.am-contact { --contact-accent: #c5fa5f; background: var(--contact-accent); color: #10180e; padding: clamp(58px, 6vw, 100px) 0; }
+#contact .contact-layout h2 { font-size: clamp(36px, 6.8vw, 104px); margin: 20px 0; }
+#contact .contact-layout > p { max-width: 880px; margin: 0; color: #314b24; }
+#contact .am-contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(22px, 4vw, 64px); border-top: 1px solid #9bbf54; margin-top: 28px; padding-top: 28px; }
+#contact .am-contact__index { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .06em; margin-bottom: 12px; }
+#contact h3 { font-size: clamp(20px, 2vw, 28px); line-height: 1.25; letter-spacing: -.035em; margin: 0 0 15px; font-weight: 800; }
+#contact .am-contact__link { display: flex; align-items: center; gap: 14px; padding: 18px 0; border-bottom: 1px solid #a1c653; min-width: 0; }
+#contact .am-contact__link:hover[href] { background: rgba(15, 25, 10, .045); }
+#contact .am-contact__link[aria-disabled='true'] { cursor: default; }
+#contact .am-contact__link[aria-disabled='true'] .am-contact__arrow { opacity: .35; }
+#contact .am-contact__icon { width: 21px; height: 21px; flex: 0 0 21px; }
+#contact .am-contact__link-copy { flex: 1; min-width: 0; display: grid; gap: 3px; }
+#contact .am-contact__link-copy small { font: 11px 'DM Mono', monospace; color: #35472a; }
+#contact .am-contact__link-copy strong { font-size: 15px; overflow-wrap: anywhere; }
+#contact .am-contact__arrow { font-size: 17px; }
+#contact .am-contact__location { display: flex; gap: 12px; align-items: center; margin-top: 24px; font-size: 14px; }
+#contact .am-contact__panel { background: #101518; color: #f0f4ef; border-radius: 6px; padding: clamp(20px, 2.5vw, 34px); color-scheme: dark; min-width: 0; }
+#contact .am-contact__panel .am-contact__index { color: var(--contact-accent); }
+#contact .am-contact__intro { color: #b7c3c4; font-size: 14px; margin: 0 0 16px; }
+#contact #contact-fields { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 13px; }
+#contact .am-contact__field { display: grid; gap: 5px; }
+#contact .am-contact__field label { color: #dce5e4; font-size: 13px; font-weight: 700; }
+#contact .am-contact__field :is(input, select, textarea) { width: 100%; min-width: 0; padding: 11px 12px; background: #141a1d; color: #f0f4ef; border: 1px solid #414b4e; border-radius: 5px; font: inherit; font-size: 14px; line-height: 1.45; }
+#contact .am-contact__field textarea { resize: vertical; min-height: 90px; }
+#contact .am-contact__field :is(input, textarea)::placeholder { color: #9eabad; opacity: 1; }
+#contact .am-contact__field select:invalid { color: #9eabad; }
+#contact .am-contact__field select option { color: #f0f4ef; background: #141a1d; }
+#contact .am-contact__field :is(input, select, textarea):focus-visible, #contact .am-contact__panel :is(a,button):focus-visible { outline: 2px solid var(--contact-accent); outline-offset: 3px; }
+#contact .am-contact__link:focus-visible { outline: 2px solid #14250d; outline-offset: 3px; }
+#contact .am-contact__submit { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px; border: 0; border-radius: 5px; background: var(--contact-accent); color: #10180e; font-weight: 800; font-size: 13px; }
+#contact .am-contact__submit:hover:not(:disabled) { background: #d6ff94; }
+#contact .am-contact__submit:disabled { cursor: not-allowed; opacity: .65; }
+#contact .am-contact__trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#contact .am-contact__status { font-size: 13px; margin: 10px 0 0; color: #c8d3d4; overflow-wrap: anywhere; }
+#contact .am-contact__status:empty { display: none; }
+#contact .am-contact__status[data-state='success'] { color: var(--contact-accent); }
+#contact .am-contact__status[data-state='error'] { color: #ffb6ac; }
+#contact .am-contact__privacy { margin: 13px 0 0; color: #b2bec0; font-size: 11px; line-height: 1.6; }
+#contact .am-contact__privacy a { text-decoration: underline; }
+@media (max-width: 760px) { #contact .am-contact__grid { grid-template-columns: 1fr; } #contact .contact-layout h2 { overflow-wrap: anywhere; } }
