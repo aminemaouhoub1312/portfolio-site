@@ -5461,3 +5461,459 @@ summary:focus-visible {
 /* ============================================================
    END — ABOUT ME
 ============================================================ */
+
+
+
+
+
+/* ============================================================
+   ABOUT ME — FINAL LAYOUT
+   PORTFOLIO / ENGINEER × MANAGER
+   Isolated styles — Dark & Light Mode
+============================================================ */
+
+
+/* ------------------------------------------------------------
+   01 / SECTION
+------------------------------------------------------------ */
+
+.am-about.content-section {
+  padding-top: 85px;
+  padding-bottom: 85px;
+
+  background: var(--bg);
+  color: var(--text);
+}
+
+.am-about .container {
+  display: block;
+  width: min(1380px, calc(100% - 112px));
+  margin-inline: auto;
+}
+
+.am-about .section-index {
+  margin-bottom: 19px;
+
+  color: var(--accent2);
+
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .13em;
+}
+
+
+/* ------------------------------------------------------------
+   02 / INTRODUCTION
+------------------------------------------------------------ */
+
+.am-about__heading {
+  margin: 0 0 19px;
+}
+
+.am-about__heading h2 {
+  margin: 0 0 28px;
+
+  color: var(--text);
+
+  font-family: Manrope, sans-serif;
+  font-size: clamp(38px, 4.5vw, 64px);
+  font-weight: 800;
+
+  line-height: 1.12;
+  letter-spacing: -.065em;
+}
+
+.am-about__heading .text-muted {
+  color: var(--subtle);
+}
+
+.am-about__lead {
+  max-width: 1100px;
+  margin: 0;
+
+  color: var(--text);
+
+  font-family: Manrope, sans-serif;
+  font-size: clamp(17px, 1.65vw, 23px);
+  font-weight: 750;
+
+  line-height: 1.55;
+  letter-spacing: -.025em;
+}
+
+.am-about__bio {
+  max-width: 1050px;
+
+  margin-top: 18px;
+  margin-bottom: 34px;
+}
+
+.am-about__bio p {
+  margin: 0 0 15px;
+
+  color: var(--muted);
+
+  font-family: Manrope, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  line-height: 1.85;
+}
+
+.am-about__bio p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ------------------------------------------------------------
+   03 / TWO CARDS
+------------------------------------------------------------ */
+
+.am-about__grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+  align-items: stretch;
+
+  margin-top: 34px;
+}
+
+
+/* ------------------------------------------------------------
+   04 / CARD FOUNDATION
+------------------------------------------------------------ */
+
+.am-about__card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 315px;
+
+  padding: 27px 30px;
+
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 5px;
+
+  transition:
+    border-color .2s ease,
+    transform .2s ease;
+}
+
+.am-about__card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+
+/* ------------------------------------------------------------
+   05 / CARD HEADER
+------------------------------------------------------------ */
+
+.am-about__card-header {
+  margin-bottom: 15px;
+}
+
+.am-about__card-index {
+  color: var(--accent);
+
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .065em;
+
+  line-height: 1.6;
+}
+
+.am-about__card-title {
+  margin: 0 0 5px;
+
+  color: var(--text);
+
+  font-family: Manrope, sans-serif;
+  font-size: clamp(23px, 2.3vw, 32px);
+  font-weight: 800;
+
+  line-height: 1.2;
+  letter-spacing: -.05em;
+}
+
+.am-about__card-title span {
+  color: var(--accent);
+}
+
+.am-about__card-subtitle {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-family: Manrope, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.75;
+}
+
+
+/* ------------------------------------------------------------
+   06 / DIVIDER
+------------------------------------------------------------ */
+
+.am-about__card-divider {
+  height: 1px;
+  width: 100%;
+
+  margin: 16px 0 12px;
+
+  background: var(--stroke);
+}
+
+
+/* ------------------------------------------------------------
+   07 / CARD COMPETENCIES
+------------------------------------------------------------ */
+
+.am-about__card-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  padding: 0;
+  margin: 0 0 25px;
+
+  list-style: none;
+  list-style-type: none;
+}
+
+.am-about__card-list li {
+  padding: 0;
+  margin: 0;
+
+  color: var(--text);
+
+  font-family: Manrope, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.65;
+}
+
+.am-about__card-list li::marker {
+  content: "";
+}
+
+.am-about__card-list li::before {
+  content: none;
+}
+
+
+/* ------------------------------------------------------------
+   08 / CARD FOOTER
+------------------------------------------------------------ */
+
+.am-about__card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+
+  gap: 7px 15px;
+
+  margin-top: auto;
+  padding-top: 14px;
+
+  border-top: 1px solid var(--stroke-soft);
+}
+
+.am-about__card-footer span {
+  color: var(--accent);
+
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+
+  line-height: 1.7;
+  letter-spacing: .025em;
+}
+
+.am-about__card-footer small {
+  color: var(--subtle);
+
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  font-weight: 400;
+
+  line-height: 1.7;
+}
+
+
+/* ------------------------------------------------------------
+   09 / ACADEMIC INDICATOR
+------------------------------------------------------------ */
+
+.am-about__academic {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 25px;
+
+  margin-top: 28px;
+  padding-top: 24px;
+
+  border-top: 1px solid var(--stroke);
+}
+
+.am-about__academic-main {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+  min-width: 0;
+}
+
+.am-about__academic-number {
+  color: var(--accent);
+
+  font-family: Manrope, sans-serif;
+  font-size: clamp(43px, 5vw, 65px);
+  font-weight: 800;
+
+  line-height: 1;
+  letter-spacing: -.07em;
+
+  white-space: nowrap;
+}
+
+.am-about__academic-number span {
+  color: var(--text);
+}
+
+.am-about__academic-copy strong {
+  display: block;
+
+  color: var(--text);
+
+  font-family: Manrope, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+
+  line-height: 1.6;
+}
+
+.am-about__academic-copy p {
+  margin: 3px 0 0;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.am-about__academic-period {
+  flex-shrink: 0;
+
+  color: var(--accent2);
+
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: .07em;
+}
+
+
+/* ------------------------------------------------------------
+   10 / RESPONSIVE
+------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+
+  .am-about .container {
+    width: calc(100% - 64px);
+  }
+
+  .am-about__card {
+    min-height: 310px;
+    padding: 22px;
+  }
+
+  .am-about__heading h2 {
+    font-size: 42px;
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .am-about.content-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .am-about .container {
+    width: calc(100% - 36px);
+  }
+
+  .am-about__heading h2 {
+    font-size: 39px;
+  }
+
+  .am-about__lead {
+    font-size: 19px;
+  }
+
+  .am-about__bio p {
+    font-size: 12px;
+  }
+
+  .am-about__grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .am-about__card {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .am-about__academic {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .am-about__academic-number {
+    font-size: 54px;
+  }
+
+}
+
+
+/* ------------------------------------------------------------
+   11 / ACCESSIBILITY
+------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .am-about__card {
+    transition: none;
+  }
+
+  .am-about__card:hover {
+    transform: none;
+  }
+
+}
+
+/* ============================================================
+   END / ABOUT ME
+============================================================ */
+
+
+
