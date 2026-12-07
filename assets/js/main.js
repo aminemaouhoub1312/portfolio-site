@@ -1208,9 +1208,6 @@ function scrollPanelOnMobile(
 // ============================================================
 (() => {
   const config = {
-    // Public contact details; update only after verifying the number.
-    phone: '', // French mobile: +33 followed by 9 digits (6 or 7 first).
-
     // Temporary direct integration. The URL is visible to every visitor.
     // Set enableDirectForm to false before publishing if not protected.
     enableDirectForm: true,
@@ -1219,25 +1216,6 @@ function scrollPanelOnMobile(
 
   const section = document.getElementById('contact');
   if (!section) return;
-
-  const phone = config.phone.trim().replace(/^00/, '+').replace(/[\s().-]/g, '');
-  if (/^\+33[67]\d{8}$/.test(phone)) {
-    const phoneLink = section.querySelector('#contact-phone');
-    const whatsappLink = section.querySelector('#contact-whatsapp');
-    if (phoneLink) {
-      phoneLink.href = 'tel:' + phone;
-      phoneLink.querySelector('[data-contact-value]').textContent = config.phone;
-      phoneLink.hidden = false;
-      phoneLink.removeAttribute('aria-disabled');
-    }
-    if (whatsappLink) {
-      whatsappLink.href = 'https://wa.me/' + phone.slice(1);
-      whatsappLink.target = '_blank';
-      whatsappLink.rel = 'noopener noreferrer';
-      whatsappLink.hidden = false;
-      whatsappLink.removeAttribute('aria-disabled');
-    }
-  }
 
   const form = section.querySelector('#contact-form');
   const fields = section.querySelector('#contact-fields');
