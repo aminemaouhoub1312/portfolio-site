@@ -5959,3 +5959,14 @@ summary:focus-visible {
 #contact .am-contact__privacy { margin: 13px 0 0; color: #b2bec0; font-size: 11px; line-height: 1.6; }
 #contact .am-contact__privacy a { text-decoration: underline; }
 @media (max-width: 760px) { #contact .am-contact__grid { grid-template-columns: 1fr; } #contact .contact-layout h2 { overflow-wrap: anywhere; } }
+
+/* ============================================================
+   19. CONTACT — FINAL INTEGRATION
+============================================================ */
+#services[hidden], #contact .am-contact__link[hidden] { display: none !important; }
+#contact .am-contact__panel form[aria-busy="true"] .am-contact__submit { cursor: progress; }
+#contact .contact-layout h2 .period { color: #182b0e; -webkit-text-stroke: 0; }
+@media (max-width: 480px) {
+  #contact .am-contact__field :is(input, select, textarea) { font-size: 16px; }
+  #contact .am-contact__panel { padding: 18px; }
+}
