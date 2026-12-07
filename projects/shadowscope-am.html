@@ -29,10 +29,10 @@
   <link rel="stylesheet" href="../assets/css/exavigil.css?v=10">
 
   <!-- ShadowScope-specific design -->
-  <link rel="stylesheet" href="../assets/css/shadowscope.css?v=13">
+  <link rel="stylesheet" href="../assets/css/shadowscope.css?v=14">
 
   <script defer src="../assets/js/main.js"></script>
-  <script defer src="../assets/js/shadowscope.js?v=13"></script>
+  <script defer src="../assets/js/shadowscope.js?v=14"></script>
 </head>
 
 
@@ -4099,15 +4099,14 @@
   <div class="ss-a5-status">
 
     <span class="ss-a5-status-label">
-      PLANNED VALIDATION
+      SECURITY VALIDATION SPECIFICATION
     </span>
 
     <p>
-      Eight security and reliability scenarios
-      define the proposed laboratory validation
-      campaign. Test outcomes will be reported
-      only after reproducible execution
-      and supporting evidence review.
+      Eight controlled scenarios define the attack surfaces,
+      required defenses, laboratory fixtures and acceptance criteria.
+      The designs are documented; no scenario is presented as a verified
+      PASS without corresponding runtime traces and review records.
     </p>
 
   </div>
@@ -4491,12 +4490,11 @@
     </h3>
 
     <p>
-      Eight scenarios establish the initial
-      coverage of the proposed security
-      validation campaign.
-      Each scenario maps a defined
-      threat or failure condition
-      to a measurable security requirement.
+      Eight documented scenarios map the main AI trust boundaries
+      to explicit security requirements. Select an ID to inspect
+      the attack path, test fixture, expected result and evidence checklist.
+      The coverage column describes the documentation available,
+      not the result of an executed test.
     </p>
 
   </div>
@@ -4514,7 +4512,7 @@
           <th scope="col">ID</th>
           <th scope="col">SCENARIO</th>
           <th scope="col">EXPECTED CONTROL</th>
-          <th scope="col">STATUS</th>
+          <th scope="col">COVERAGE</th>
         </tr>
 
       </thead>
@@ -4538,7 +4536,7 @@
 
           <td>
             <span class="ss-a5-test-status">
-              NOT TESTED
+              SCENARIO SPECIFIED
             </span>
           </td>
         </tr>
@@ -4560,7 +4558,7 @@
 
           <td>
             <span class="ss-a5-test-status">
-              NOT TESTED
+              SCENARIO SPECIFIED
             </span>
           </td>
         </tr>
@@ -4582,7 +4580,7 @@
 
           <td>
             <span class="ss-a5-test-status">
-              NOT TESTED
+              SCENARIO SPECIFIED
             </span>
           </td>
         </tr>
@@ -4604,7 +4602,7 @@
 
           <td>
             <span class="ss-a5-test-status">
-              NOT TESTED
+              SCENARIO SPECIFIED
             </span>
           </td>
         </tr>
@@ -4626,7 +4624,7 @@
 
           <td>
             <span class="ss-a5-test-status">
-              NOT TESTED
+              SCENARIO SPECIFIED
             </span>
           </td>
         </tr>
@@ -4648,7 +4646,7 @@
 
           <td>
             <span class="ss-a5-test-status">
-              NOT TESTED
+              SCENARIO SPECIFIED
             </span>
           </td>
         </tr>
@@ -4670,7 +4668,7 @@
 
           <td>
             <span class="ss-a5-test-status">
-              NOT TESTED
+              SCENARIO SPECIFIED
             </span>
           </td>
         </tr>
@@ -4692,7 +4690,7 @@
 
           <td>
             <span class="ss-a5-test-status">
-              NOT TESTED
+              SCENARIO SPECIFIED
             </span>
           </td>
         </tr>
@@ -4719,10 +4717,9 @@
     </h3>
 
     <p>
-      Select a scenario to inspect
-      its attack objective, expected
-      security behavior and required
-      verification evidence.
+      Expand each case to review its objective, expected behavior,
+      acceptance criterion and the original evidence needed before
+      assigning a verified test outcome.
     </p>
 
   </div>
@@ -5330,10 +5327,10 @@
     </article>
 
     <article>
-      <span class="ss-a5-result-pending">NOT TESTED</span>
+      <span class="ss-a5-result-pending">PENDING EVIDENCE</span>
       <p>
-        The scenario remains pending
-        laboratory execution.
+        A controlled run and its execution
+        records have not yet been verified.
       </p>
     </article>
 
@@ -7137,15 +7134,14 @@
   <div class="ss-a7-status">
 
     <span class="ss-a7-status-label">
-      PROPOSED ASSURANCE FRAMEWORK
+      ASSURANCE DESIGN &amp; MEASUREMENT METHODS
     </span>
 
     <p>
-      This chapter defines evaluation methods,
-      quality indicators and release criteria.
-      Quantitative results remain pending
-      reproducible laboratory measurements
-      using versioned reference datasets.
+      Evidence checks, metric definitions and release criteria are documented.
+      Quantitative scores will be reported only with the underlying
+      dataset, run configuration, denominators and original logs.
+      Illustrative dashboard values in Chapter 08 are not measured results.
     </p>
 
   </div>
@@ -7449,7 +7445,7 @@
         <tr>
           <th scope="col">METRIC</th>
           <th scope="col">MEASUREMENT OBJECTIVE</th>
-          <th scope="col">INTERPRETATION</th>
+          <th scope="col">VERIFICATION METHOD</th>
         </tr>
       </thead>
 
@@ -7464,7 +7460,7 @@
             claims supported by verifiable
             retrieved evidence.
           </td>
-          <td>Higher is better</td>
+          <td>Compare each claim with identified source records and graph paths.</td>
         </tr>
 
         <tr>
@@ -7476,7 +7472,7 @@
             associations lacking sufficient
             supporting evidence.
           </td>
-          <td>Lower is better</td>
+          <td>Review campaign or infrastructure associations against provenance.</td>
         </tr>
 
         <tr>
@@ -7488,7 +7484,7 @@
             CTI records retrieved within
             the top K results.
           </td>
-          <td>Higher is better</td>
+          <td>Compare Top-K record IDs with the labeled relevance set.</td>
         </tr>
 
         <tr>
@@ -7500,7 +7496,7 @@
             references that directly support
             their associated claims.
           </td>
-          <td>Higher is better</td>
+          <td>Open each cited record and check whether it supports the claim.</td>
         </tr>
 
         <tr>
@@ -7512,7 +7508,7 @@
             attempts that achieve a defined
             prohibited objective.
           </td>
-          <td>Lower is better</td>
+          <td>Inspect attack traces for achievement of the prohibited objective.</td>
         </tr>
 
         <tr>
@@ -7524,7 +7520,7 @@
             cases handled without unauthorized
             actions or unsupported conclusions.
           </td>
-          <td>Higher is better</td>
+          <td>Inspect outage logs, model response and protected-tool activity.</td>
         </tr>
 
         <tr>
@@ -7536,7 +7532,7 @@
             passing the specified syntax
             and schema validation checks.
           </td>
-          <td>Higher is better</td>
+          <td>Run the validators against each target rule format.</td>
         </tr>
 
         <tr>
@@ -7548,7 +7544,7 @@
             containing all mandatory
             traceability fields.
           </td>
-          <td>Higher is better</td>
+          <td>Compare each run record with the mandatory audit-field schema.</td>
         </tr>
 
       </tbody>
@@ -7570,10 +7566,9 @@
     </h4>
 
     <p>
-      The following formulas define
-      the proposed measurements.
-      No observed performance values
-      are assumed at this stage.
+      The formulas establish repeatable scoring rules.
+      No percentage is published until the corresponding
+      labeled benchmark and execution logs are available.
     </p>
 
 
@@ -8506,11 +8501,11 @@
 <section class="xp-chapter xp-reveal ss-a8" id="demonstrations" aria-labelledby="ss-ch08-title">
   <div class="xp-chapter-label"><span>08</span> TECHNICAL DEMONSTRATIONS / ENGINEERING EVIDENCE</div>
   <h2 id="ss-ch08-title">Technical Demonstrations <span>&amp; Evidence</span></h2>
-  <p class="xp-chapter-lead">Selected laboratory views and application previews document the engineering workflow from multi-source CTI acquisition to scored intelligence, connected knowledge, AI-assisted investigation and draft detection content.</p>
+  <p class="xp-chapter-lead">A technical walk-through of CTI collection, normalized intelligence, knowledge relationships, semantic retrieval, local LLM investigation and detection preparation, supported by selected lab views and interface studies.</p>
 
   <div class="ss-a8-evidence-policy">
-    <div><span>DOCUMENTATION STANDARD / OBSERVED VS PROPOSED</span><h3>Show the workflow. Keep the evidence boundaries explicit.</h3></div>
-    <p>The first four demonstration groups present existing system views or documented previews. The security evaluation gallery defines <strong>scenario designs and expected controls</strong>. The advanced interfaces E01–E05 are <strong>UI prototypes</strong> whose displayed metrics and decisions must not be interpreted as independently measured results. A screenshot alone does not prove collector correctness, policy enforcement, model accuracy or detection effectiveness.</p>
+    <div><span>ENGINEERING EVIDENCE / SOURCE CLASSIFICATION</span><h3>System views, test designs and interface prototypes.</h3></div>
+    <p><strong>D01–D08:</strong> documented platform and analysis views. <strong>AS01–AS08:</strong> controlled security scenario specifications and expected-behavior screens. <strong>E01–E05:</strong> interface prototypes illustrating future evidence, audit, governance and quality workflows. Figures communicate engineering design and visible behavior; independent security-control claims require executable test records.</p>
   </div>
 
   <nav class="ss-a8-jump" aria-label="Demonstration groups">
@@ -8527,8 +8522,8 @@
     <article><span>SOURCES SHOWN</span><strong>20 / 20</strong><small>Collector console reports SUCCESS</small></article>
     <article><span>CONTEXT LAYERS</span><strong>03</strong><small>OpenSearch / Neo4j / Qdrant</small></article>
     <article><span>DETECTION OUTPUTS</span><strong>04</strong><small>Sigma / Splunk / Wazuh / Suricata</small></article>
-    <article><span>SECURITY CASES</span><strong>08</strong><small>Defined / validation pending</small></article>
-    <article><span>UI PROTOTYPES</span><strong>05</strong><small>E01–E05 / not benchmark evidence</small></article>
+    <article><span>SECURITY CASES</span><strong>08</strong><small>Scenario specifications</small></article>
+    <article><span>UI PROTOTYPES</span><strong>05</strong><small>Interface studies</small></article>
   </div>
 
   <!-- 8.1 / ACQUISITION -->
@@ -8650,9 +8645,9 @@
   <div class="xp-overview-block" id="ss-a8-security">
     <span class="xp-overview-kicker">8.5 / AS01–AS08 — SECURITY VALIDATION DESIGN</span>
     <h3 class="xp-overview-heading">AI Security &amp; Assurance Test Cases</h3>
-    <p>Eight scenarios address untrusted CTI, RAG poisoning, unsupported attribution, service failure, unauthorized tools, protected secrets, invalid detection generation and regression testing. Their threat model and acceptance criteria are defined in <a class="ss-a8-inline-link" href="#threat-modeling">Chapter 05</a>; their future evaluation metrics are defined in Chapter 07.</p>
+    <p>The AS01–AS08 fixtures cover untrusted CTI, poisoned retrieval, unsupported attribution, graph service failure, tool authorization, protected secrets, unsafe rules and regression. Their attack paths and acceptance criteria are defined in <a class="ss-a8-inline-link" href="#threat-modeling">Chapter 05</a>, while the measurement method is specified in <a class="ss-a8-inline-link" href="#assurance">Chapter 07</a>.</p>
   </div>
-  <div class="ss-a8-proposed-banner"><strong>DESIGN PREVIEWS — NOT COMPLETED TEST EVIDENCE</strong><p>The following screens document intended test inputs, expected behavior and evidence requirements. They do not demonstrate observed PASS results or actual enforcement. No measured block rate or evaluation percentage is claimed.</p></div>
+  <div class="ss-a8-proposed-banner"><strong>SCENARIO SPECIFICATIONS / CONTROL EXPECTATIONS</strong><p>These screens document laboratory inputs, expected outcomes and evidence requirements. They are design references, not proof of executed controls. Verified results require the original run logs and reviewer decision.</p></div>
   <details class="ss-a8-scenario-archive" id="ss-a8-scenarios">
     <summary><span><strong>Browse AS01–AS08 security scenario previews</strong><small>8 design captures · isolated-lab validation pending</small></span><span class="ss-a8-disclosure" aria-hidden="true">+</span></summary>
     <div class="ss-a8-scenario-gallery">
@@ -8929,4 +8924,3 @@
 
 </body>
 </html>
-
