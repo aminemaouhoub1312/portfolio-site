@@ -13,6 +13,7 @@
 // 07. Certifications — PDF Preview
 // 08. Skills — Capability Panels
 // 09. Experience — Independent Panels
+// 10. Contact — Direct Links & Form
 // ============================================================
 
 
@@ -1200,6 +1201,99 @@ function scrollPanelOnMobile(
 
 })();
 
+
+
+// ============================================================
+// 10. CONTACT — EDIT YOUR PUBLIC CONTACT DETAILS HERE
+// ============================================================
+(() => {
+  const config = {
+    email: '',        // Example: name@example.com
+    phone: '',        // International format: +33 6 XX XX XX XX
+    linkedin: '',     // https://www.linkedin.com/in/YOUR_PROFILE/
+    formEndpoint: ''  // https://formspree.io/f/YOUR_FORM_ID
+  };
+  const section = document.getElementById('contact');
+  if (!section) return;
+  function setLink(id, href, label) {
+    const link = section.querySelector('#' + id);
+    if (!link || !href) return;
+    link.href = href;
+    link.removeAttribute('aria-disabled');
+    if (label) link.querySelector('[data-contact-value]').textContent = label;
+    if (href.startsWith('https://')) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+  }
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.email)) {
+    setLink('contact-email', 'mailto:' + config.email, config.email);
+  }
+  const phone = config.phone.replace(/[\s().-]/g, '');
+  if (/^\+[1-9]\d{6,14}$/.test(phone)) {
+    setLink('contact-phone', 'tel:' + phone, config.phone);
+    setLink('contact-whatsapp', 'https://wa.me/' + phone.slice(1));
+  }
+  try {
+    const url = new URL(config.linkedin);
+    if (url.protocol === 'https:' && ['www.linkedin.com','linkedin.com'].includes(url.hostname) && url.pathname.startsWith('/in/')) {
+      setLink('contact-linkedin', url.href);
+    }
+  } catch (_) { /* Not configured yet. */ }
+  const form = section.querySelector('#contact-form');
+  const fields = section.querySelector('#contact-fields');
+  const status = section.querySelector('#contact-status');
+  const button = form?.querySelector('button[type="submit"]');
+  const buttonText = button?.querySelector('[data-submit-text]');
+  if (!form || !fields || !status || !button || !buttonText) return;
+  const endpoint = config.formEndpoint.trim();
+  const configured = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint);
+  function announce(message, state = '') {
+    status.textContent = message;
+    status.dataset.state = state;
+  }
+  let sending = false;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!configured || sending || !form.reportValidity()) return;
+    const data = new FormData(form);
+    sending = true;
+    button.disabled = true;
+    buttonText.textContent = 'SENDING...';
+    form.setAttribute('aria-busy', 'true');
+    announce('Sending your message...');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST', body: data,
+        headers: { Accept: 'application/json' }, signal: controller.signal
+      });
+      const result = await response.json().catch(() => null);
+      if (response.ok && result?.ok === true) {
+        form.reset();
+        announce('Thank you! Your message has been received.', 'success');
+      } else if (response.status === 429) {
+        announce('Message limit reached. Please try again later or contact me directly.', 'error');
+      } else {
+        announce('Your message could not be sent. Please try again or contact me directly.', 'error');
+      }
+    } catch (_) {
+      announce('Delivery could not be confirmed. Please check your connection or contact me directly.', 'error');
+    } finally {
+      clearTimeout(timeout);
+      sending = false;
+      button.disabled = false;
+      buttonText.textContent = 'SEND MESSAGE';
+      form.removeAttribute('aria-busy');
+    }
+  });
+  if (configured) {
+    form.action = endpoint;
+    fields.disabled = false;
+    announce('');
+  }
+})();
 
 // ============================================================
 // END — AMINE MAOUHOUB PREMIUM PORTFOLIO
