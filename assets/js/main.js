@@ -1204,94 +1204,132 @@ function scrollPanelOnMobile(
 
 
 // ============================================================
-// 10. CONTACT — EDIT YOUR PUBLIC CONTACT DETAILS HERE
+// 10. CONTACT — MAKE WEBHOOK INTEGRATION
 // ============================================================
 (() => {
   const config = {
-    email: '',        // Example: name@example.com
-    phone: '',        // International format: +33 6 XX XX XX XX
-    linkedin: '',     // https://www.linkedin.com/in/YOUR_PROFILE/
-    formEndpoint: ''  // https://formspree.io/f/YOUR_FORM_ID
+    // Public contact details; update only after verifying the number.
+    phone: '', // French mobile: +33 followed by 9 digits (6 or 7 first).
+
+    // Temporary direct integration. The URL is visible to every visitor.
+    // Set enableDirectForm to false before publishing if not protected.
+    enableDirectForm: true,
+    formEndpoint: 'https://hook.eu1.make.com/rcjtrati7rtmf398rrmk7mfdcqe8n69c'
   };
+
   const section = document.getElementById('contact');
   if (!section) return;
-  function setLink(id, href, label) {
-    const link = section.querySelector('#' + id);
-    if (!link || !href) return;
-    link.href = href;
-    link.removeAttribute('aria-disabled');
-    if (label) link.querySelector('[data-contact-value]').textContent = label;
-    if (href.startsWith('https://')) {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+
+  const phone = config.phone.trim().replace(/^00/, '+').replace(/[\s().-]/g, '');
+  if (/^\+33[67]\d{8}$/.test(phone)) {
+    const phoneLink = section.querySelector('#contact-phone');
+    const whatsappLink = section.querySelector('#contact-whatsapp');
+    if (phoneLink) {
+      phoneLink.href = 'tel:' + phone;
+      phoneLink.querySelector('[data-contact-value]').textContent = config.phone;
+      phoneLink.hidden = false;
+      phoneLink.removeAttribute('aria-disabled');
+    }
+    if (whatsappLink) {
+      whatsappLink.href = 'https://wa.me/' + phone.slice(1);
+      whatsappLink.target = '_blank';
+      whatsappLink.rel = 'noopener noreferrer';
+      whatsappLink.hidden = false;
+      whatsappLink.removeAttribute('aria-disabled');
     }
   }
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.email)) {
-    setLink('contact-email', 'mailto:' + config.email, config.email);
-  }
-  const phone = config.phone.replace(/[\s().-]/g, '');
-  if (/^\+[1-9]\d{6,14}$/.test(phone)) {
-    setLink('contact-phone', 'tel:' + phone, config.phone);
-    setLink('contact-whatsapp', 'https://wa.me/' + phone.slice(1));
-  }
-  try {
-    const url = new URL(config.linkedin);
-    if (url.protocol === 'https:' && ['www.linkedin.com','linkedin.com'].includes(url.hostname) && url.pathname.startsWith('/in/')) {
-      setLink('contact-linkedin', url.href);
-    }
-  } catch (_) { /* Not configured yet. */ }
+
   const form = section.querySelector('#contact-form');
   const fields = section.querySelector('#contact-fields');
   const status = section.querySelector('#contact-status');
   const button = form?.querySelector('button[type="submit"]');
   const buttonText = button?.querySelector('[data-submit-text]');
   if (!form || !fields || !status || !button || !buttonText) return;
+
   const endpoint = config.formEndpoint.trim();
-  const configured = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint);
+  const configured = config.enableDirectForm && /^https:\/\/hook(?:\.[a-z0-9-]+)?\.make\.com\/[a-zA-Z0-9_-]+$/.test(endpoint);
+  const subjects = new Set([
+    'Career Opportunity', 'Professional Collaboration', 'Technical Discussion',
+    'Project Feedback', 'Portfolio Feedback', 'Other Inquiry'
+  ]);
+  let sending = false;
+  let lastSuccess = 0;
+
   function announce(message, state = '') {
     status.textContent = message;
     status.dataset.state = state;
   }
-  let sending = false;
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!configured || sending || !form.reportValidity()) return;
+
     const data = new FormData(form);
+    const payload = Object.fromEntries(['name', 'email', 'subject', 'message'].map(
+      key => [key, String(data.get(key) || '').trim()]
+    ));
+
+    // Basic browser checks only; these do not secure a public webhook.
+    if (String(data.get('_gotcha') || '').trim()) {
+      announce('Unable to submit. Please contact me by email.', 'error');
+      return;
+    }
+    if (!payload.name || payload.name.length > 120 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) || payload.email.length > 254 ||
+        !subjects.has(payload.subject) || !payload.message || payload.message.length > 3000) {
+      announce('Please check all fields and try again.', 'error');
+      return;
+    }
+    if (Date.now() - lastSuccess < 30000) {
+      announce('Please wait 30 seconds before sending another message.', 'error');
+      return;
+    }
+
     sending = true;
-    button.disabled = true;
+    fields.disabled = true;
     buttonText.textContent = 'SENDING...';
     form.setAttribute('aria-busy', 'true');
     announce('Sending your message...');
+
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
+    const timeout = setTimeout(() => controller.abort(), 45000);
     try {
+      // Make supports URL-encoded POST fields. Avoid a JSON preflight request.
       const response = await fetch(endpoint, {
-        method: 'POST', body: data,
-        headers: { Accept: 'application/json' }, signal: controller.signal
+        method: 'POST',
+        body: new URLSearchParams(payload),
+        headers: { Accept: 'application/json' },
+        credentials: 'omit',
+        redirect: 'error',
+        signal: controller.signal
       });
       const result = await response.json().catch(() => null);
-      if (response.ok && result?.ok === true) {
+      // A generic HTTP 200 / Accepted alone is not delivery confirmation.
+      if (response.ok && result?.success === true) {
         form.reset();
+        lastSuccess = Date.now();
         announce('Thank you! Your message has been received.', 'success');
       } else if (response.status === 429) {
-        announce('Message limit reached. Please try again later or contact me directly.', 'error');
+        announce('Message limit reached. Please try again later or contact me by email.', 'error');
       } else {
-        announce('Your message could not be sent. Please try again or contact me directly.', 'error');
+        announce('Delivery could not be confirmed. Please contact me by email to avoid sending duplicates.', 'error');
       }
     } catch (_) {
-      announce('Delivery could not be confirmed. Please check your connection or contact me directly.', 'error');
+      announce('Delivery could not be confirmed. Please contact me by email to avoid sending duplicates.', 'error');
     } finally {
       clearTimeout(timeout);
       sending = false;
-      button.disabled = false;
+      fields.disabled = false;
       buttonText.textContent = 'SEND MESSAGE';
       form.removeAttribute('aria-busy');
     }
   });
+
   if (configured) {
-    form.action = endpoint;
     fields.disabled = false;
     announce('');
+  } else {
+    announce('The online form is temporarily unavailable. Please contact me by email or LinkedIn.');
   }
 })();
 
