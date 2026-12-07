@@ -5970,3 +5970,10 @@ summary:focus-visible {
   #contact .am-contact__field :is(input, select, textarea) { font-size: 16px; }
   #contact .am-contact__panel { padding: 18px; }
 }
+/* CONTACT — responsive layout guard */
+#contact .am-contact__direct, #contact .am-contact__panel { min-width: 0; }
+#contact .am-contact__link-copy strong { overflow-wrap: anywhere; }
+#contact .am-contact__submit { width: 100%; }
+@media (max-width: 760px) {
+  #contact .container { width: calc(100% - 36px); }
+}
