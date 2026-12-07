@@ -208,16 +208,26 @@
       let focusedBefore = null;
 
       function showImage(index) {
-        active = (index + imageLinks.length) % imageLinks.length;
-        const link = imageLinks[active];
+        // Missing files are excluded from keyboard / button navigation.
+        const valid = imageLinks
+          .map((link, position) => ({ link, position }))
+          .filter(({ link }) => {
+            const img = link.querySelector('img');
+            return img && img.dataset.missing !== 'true' && img.naturalWidth > 0;
+          });
+        if (!valid.length) return;
+        const normalized = ((index % imageLinks.length) + imageLinks.length) % imageLinks.length;
+        const available = valid.find(item => item.position >= normalized) || valid[0];
+        active = available.position;
+        const { link } = available;
         const source = link.querySelector('img');
-        if (!source || source.dataset.missing === 'true') return;
         const figure = link.closest('figure');
         label.textContent = figure?.querySelector('h3,h4')?.textContent.trim() || 'ShadowScope AM — Engineering Figure';
         image.src = source.currentSrc || source.src;
         image.alt = source.alt || label.textContent;
         original.href = link.href;
-        counter.textContent = `FIGURE ${String(active + 1).padStart(2, '0')} / ${String(imageLinks.length).padStart(2, '0')}`;
+        const shown = valid.findIndex(item => item.position === active) + 1;
+        counter.textContent = `FIGURE ${String(shown).padStart(2, '0')} / ${String(valid.length).padStart(2, '0')}`;
       }
       imageLinks.forEach((link, index) => {
         link.addEventListener('click', (event) => {
@@ -232,13 +242,25 @@
           close.focus();
         });
       });
-      previous.addEventListener('click', () => showImage(active - 1));
-      next.addEventListener('click', () => showImage(active + 1));
+      function stepImage(direction) {
+        const valid = imageLinks
+          .map((link, position) => ({ link, position }))
+          .filter(({ link }) => {
+            const img = link.querySelector('img');
+            return img && img.dataset.missing !== 'true' && img.naturalWidth > 0;
+          });
+        if (!valid.length) return;
+        const position = valid.findIndex(item => item.position === active);
+        const nextPosition = (position + direction + valid.length) % valid.length;
+        showImage(valid[nextPosition].position);
+      }
+      previous.addEventListener('click', () => stepImage(-1));
+      next.addEventListener('click', () => stepImage(1));
       close.addEventListener('click', () => dialog.close());
       dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
       dialog.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowLeft') { event.preventDefault(); showImage(active - 1); }
-        if (event.key === 'ArrowRight') { event.preventDefault(); showImage(active + 1); }
+        if (event.key === 'ArrowLeft') { event.preventDefault(); stepImage(-1); }
+        if (event.key === 'ArrowRight') { event.preventDefault(); stepImage(1); }
       });
       dialog.addEventListener('close', () => {
         document.body.classList.remove('ss-lightbox-open');
